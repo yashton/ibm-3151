@@ -1,0 +1,327 @@
+ibm3151-mods|IBM 3151 with all modifications,
+## Values read from the control commands for my setup:
+### Control 1 '\E 7@^D'
+### Control 2 '\E!7)J^D'
+### Control 3 '\E"7,0^D'
+### Control 4 '\E#7H^D'
+### Control 5 '\E$7/;0\136^D'
+### Control 6 '\E%7/##A^D'
+### Control 7 '\E&7 /@^D'
+	key_clear@,
+	key_ppage=\EL^D,
+	key_eol@,
+	key_npage=\EI,
+	use=ibm3151+attn+eot,
+	use=ibm3151-s,
+
+ibm3151-25w-mods|IBM 3151 with all modifications,
+	use=ibm3151-mods,
+	use=ibm3151-25w,
+
+ibm3151|IBM 3151 display,
+	lines#24,
+	columns#80,
+	bell=^G,
+	carriage_return=^M,
+	xon_xoff,
+# This is Setup>General>Line Wrap=ON
+	auto_right_margin,
+	auto_left_margin,
+	move_standout_mode,
+# This is used by tack, grab model info
+	u8=\E 6T\r,
+	u9=\E 6,
+# Tabs
+	init_tabs#8,
+	back_tab=\E2,
+	clear_all_tabs=\E 1,
+	set_tab=\E0,
+	tab=^I,
+## I don't see these mapped to any key, see appendix C
+	.key_ctab=\E1,
+	.key_catab=\E 1,
+	.key_stab=\E0,
+# Cursor control
+## Original 80 wide version
+##	cursor_address=\EY%p1%' '%+%c%p2%' '%+%c,
+## Decoded:
+## %p1 push parameter 1
+## %' ' write space char (0x20)
+## %+ addition
+## %c pop
+	cursor_address=\EY%p1%' '%+%c%p2%' '%+%c,
+	cursor_down=\EB,
+	cursor_home=\EH,
+	cursor_left=\ED,
+	cursor_right=\EC,
+	cursor_up=\EA,
+	delete_character=\EQ,
+	delete_line=\EO,
+	insert_null_glitch,
+## General>Forcing Insert setup should be OFF
+	insert_character=\EP,
+	insert_line=\EN,
+## Original file has move home then clear EOP rather than \EL clear page command
+	clear_screen=\EH\EJ,
+#	clear_screen=\EL,
+	clr_eol=\EI,
+	clr_eos=\EJ,
+	scroll_forward=^J,
+# Charsets
+	enter_alt_charset_mode=\E<B\E>A,
+	exit_alt_charset_mode=\E<@\E>B,
+## ACS_RARROW    +\334    arrow pointing right
+## ACS_LARROW    ,\336    arrow pointing left
+## ACS_UARROW    -\322    arrow pointing up
+## ACS_DARROW    .\321    arrow pointing down
+## ACS_BLOCK     0\376    solid square block
+## ACS_DIAMOND   `\274    diamond
+## ACS_CKBOARD   a        checker board (stipple)
+## ACS_DEGREE    f\060    degree symbol
+## ACS_PLMINUS   g\333    plus/minus
+## ACS_BOARD     h        board of squares
+## ACS_LANTERN   i\047    lantern symbol
+## ACS_LRCORNER  j\352    lower right corner
+## ACS_URCORNER  k\353    upper right corner
+## ACS_ULCORNER  l\354    upper left corner
+## ACS_LLCORNER  m\355    lower left corner
+## ACS_PLUS      n\356    large plus or crossover
+## ACS_S1        o\057    scan line 1
+## ACS_S3        p\055    scan line 3
+## ACS_HLINE     q\361    horizontal line
+## ACS_S7        r        scan line 7
+## ACS_S9        s\300    scan line 9
+## ACS_LTEE      t\364    tee pointing right
+## ACS_RTEE      u\365    tee pointing left
+## ACS_BTEE      v\366    tee pointing up
+## ACS_TTEE      w\367    tee pointing down
+## ACS_VLINE     x\370    vertical line
+## ACS_LEQUAL    y        less-than-or-equal-to
+## ACS_GEQUAL    z        greater-than-or-equal-to
+## ACS_PI        {        greek pi
+## ACS_NEQUAL    |        not-equal
+## ACS_STERLING  }\043    UK pound sign
+## ACS_BULLET    ~\067    bullet
+	acs_chars=+\334\054\336-\322.\321\060\376`\274f\060g\333i\047j\352k\353l\354m\355n\356o\057p\055q\361s\300t\364u\365v\366w\367x\370\175\043\176\067,
+	set0_des_seq=\E>B,
+	set1_des_seq=\E>A,
+	enter_ca_mode=\E>B,
+	exit_ca_mode=\E>B,
+# Character attributes
+	enter_blink_mode=\E4$a,
+	enter_bold_mode=\E4(a,
+	enter_reverse_mode=\E4\041a,
+	enter_secure_mode=\E40a,
+	enter_standout_mode=\E4\041a,
+	exit_standout_mode=\E4>b,
+	enter_underline_mode=\E4"a,
+	exit_underline_mode=\E4=b,
+	set_attributes=\E4%'@'%?%p1%t%'A'%|%;%?%p2%t%'B'%|%;%?%p3%t%'A'%|%;%?%p4%t%'D'%|%;%?%p5%t%'@'%|%;%?%p6%t%'H'%|%;%?%p7%t%'P'%|%;%c%?%p9%t\E>A%e\E>B%;,
+	exit_attribute_mode=\E4@\E>B,
+# Printer
+	prtr_off=^P^T,
+	prtr_on=^P^R,
+# Initialization
+	reset_2string=\E S$<1000>,
+	init_2string=\E<@\E>B,
+## This is the current values from querying the system.
+# Keys
+## Insert (navigation top left)
+	key_ic=\EP \010,
+## Ins Ln (Ctrl + navigation top left)
+	key_il=\EN,
+## Home (navigation top middle)
+	key_home=\EH,
+## Clear (navigation top right)
+	key_clear=\EL\r,
+## Er Inp (Ctrl + navigation top right)
+	key_undo=\EK,
+## Delete (navigation bottom left)
+	key_dc=\EQ,
+## Del Ln (Ctrl + navigation bottom left)
+	key_dl=\EO,
+## Backtab (navigation bottom middle)
+	key_btab=\E2,
+## Erase EOF (navigation bottom right)
+	key_eol=\EI,
+## Er EOP (Ctrl + navigation bottom right)
+	key_eos=\EJ,
+## Function keys
+	key_f1=\Ea\r,
+	key_f2=\Eb\r,
+	key_f3=\Ec\r,
+	key_f4=\Ed\r,
+	key_f5=\Ee\r,
+	key_f6=\Ef\r,
+	key_f7=\Eg\r,
+	key_f8=\Eh\r,
+	key_f9=\Ei\r,
+	key_f10=\Ej\r,
+	key_f11=\Ek\r,
+	key_f12=\El\r,
+	key_f13=\E\041a\r,
+	key_f14=\E\041b\r,
+	key_f15=\E\041c\r,
+	key_f16=\E\041d\r,
+	key_f17=\E\041e\r,
+	key_f18=\E\041f\r,
+	key_f19=\E\041g\r,
+	key_f20=\E\041h\r,
+	key_f21=\E\041i\r,
+	key_f22=\E\041j\r,
+	key_f23=\E\041k\r,
+	key_f24=\E\041l\r,
+	key_f25=\E"a\r,
+	key_f26=\E"b\r,
+	key_f27=\E"c\r,
+	key_f28=\E"d\r,
+	key_f29=\E"e\r,
+	key_f30=\E"f\r,
+	key_f31=\E"g\r,
+	key_f32=\E"h\r,
+	key_f33=\E"i\r,
+	key_f34=\E"j\r,
+	key_f35=\E"k\r,
+	key_f36=\E"l\r,
+## Standard keyboard
+	key_backspace=^H,
+	key_down=\EB,
+	key_left=\ED,
+	key_right=\EC,
+	key_up=\EA,
+## SendLine (Send key)
+	key_enter=\E!8\r,
+## SendPg (PF3),
+	key_message=\E8\r,
+## SendMsg (Ctrl+PF3)
+	key_smessage=\E 8\r,
+## PA1,
+	key_previous=\E!m\r,
+## PA2,
+	key_beg=\E!n\r,
+## PA3,
+	key_next=\E!o\r,
+## Jump Partition (PF1)
+	key_move=\E"A,
+
+ibm3151-s|IBM 3151 with status,
+    has_status_line,
+    to_status_line=\E=,
+    from_status_line=\E=\E#;,
+    dis_status_line=\E#\:,
+    use=ibm3151,
+
+ibm3151-w|IBM 3151 display wide 24x132,
+	cols#132,
+	cursor_address=\Ey%p1%{32}%/%{32}%+%c%p1%{32}%m%{32}%+%c%p2%{32}%/%{32}%+%c%p2%{32}%m%{64}%+%c,
+# 132 wide operations
+# %{32} push 32
+# %p1 push parameter 1
+# %/ divide p1/32
+# %{32}
+# %+ add 32
+# %c
+# %{32} push 32
+# %p1 push parameter 1
+# %m modulo
+# %{32}
+# %+ add
+# %c pop
+# %{32} push 32
+# %p2 push parameter 2
+# %/ divide p2/32
+# %{32}
+# %+ add 32
+# %c
+# %{32} push 32
+# %p1 push parameter 1
+# %m modulo
+# %{64}
+# %+ add
+# %c pop
+	use=ibm3151,
+
+ibm3151-25|IBM 3151 display 25x80,
+	lines#25,
+	use=ibm3151,
+
+ibm3151-25w|IBM 3151 display 25x132,
+	lines#25,
+	use=ibm3151-w,
+
+ibm3151+eot|IBM 3151 display EOT as LTA,
+# This is used by tack
+	u8=\E 6T^D,
+# SendPg (PF3),
+	key_message=\E8^D,
+# SendMsg (Ctrl+PF3)
+	key_smessage=\E 8^D,
+# PA1
+	key_previous=\E!m^D,
+# PA2
+	key_beg=\E!n^D,
+# PA3
+	key_next=\E!o^D,
+	key_enter=\E!8^D,
+	key_f1=\Ea^D,
+	key_f2=\Eb^D,
+	key_f3=\Ec^D,
+	key_f4=\Ed^D,
+	key_f5=\Ee^D,
+	key_f6=\Ef^D,
+	key_f7=\Eg^D,
+	key_f8=\Eh^D,
+	key_f9=\Ei^D,
+	key_f10=\Ej^D,
+	key_f11=\Ek^D,
+	key_f12=\El^D,
+	key_f13=\E\041a^D,
+	key_f14=\E\041b^D,
+	key_f15=\E\041c^D,
+	key_f16=\E\041d^D,
+	key_f17=\E\041e^D,
+	key_f18=\E\041f^D,
+	key_f19=\E\041g^D,
+	key_f20=\E\041h^D,
+	key_f21=\E\041i^D,
+	key_f22=\E\041j^D,
+	key_f23=\E\041k^D,
+	key_f24=\E\041l^D,
+	key_f25=\E"a^D,
+	key_f26=\E"b^D,
+	key_f27=\E"c^D,
+	key_f28=\E"d^D,
+	key_f29=\E"e^D,
+	key_f30=\E"f^D,
+	key_f31=\E"g^D,
+	key_f32=\E"h^D,
+	key_f33=\E"i^D,
+	key_f34=\E"j^D,
+	key_f35=\E"k^D,
+	key_f36=\E"l^D,
+	use=ibm3151,
+
+ibm3151+attn|IBM 3151 display with print and reset attention,
+    init_3string=\E)\072\E(\072,
+    reset_3string=\E)\072\E(\072,
+# Print
+	key_print=\EW\r,
+# Trace (Ctrl + Print)
+	key_sprint=\E W\r,
+# Print Line
+	key_redo=\EU\r,
+# Print Msg
+	key_sredo=\EV\r,
+# Reset key
+	key_cancel=\E!z\r,
+	use=ibm3151,
+
+ibm3151+attn+eot|IBM 3151 display with print and reset attention EOT as LTA,
+    init_3string=\E)\072\E(\072,
+    reset_3string=\E)\072\E(\072,
+	key_print=\EW^D,
+	key_sprint=\E W^D,
+	key_redo=\EU^D,
+	key_sredo=\EV^D,
+	key_cancel=\E!z^D,
+	use=ibm3151+eot,
