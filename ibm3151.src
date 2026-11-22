@@ -57,6 +57,7 @@ ibm3151|IBM 3151 display,
 	cursor_up=\EA,
 	delete_character=\EQ,
 	delete_line=\EO,
+## This should be set according to the description of insert behavior in the man page.
 	insert_null_glitch,
 ## General>Forcing Insert setup should be OFF
 	insert_character=\EP,
