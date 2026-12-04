@@ -57,14 +57,12 @@ ibm3151|IBM 3151 display,
 	cursor_up=\EA,
 	delete_character=\EQ,
 	delete_line=\EO,
-## This should be set according to the description of insert behavior in the man page.
-	insert_null_glitch,
-## General>Forcing Insert setup should be OFF
-	insert_character=\EP,
+## General>Forcing Insert setup should be BOTH
+	insert_character=\EP \010,
 	insert_line=\EN,
 ## Original file has move home then clear EOP rather than \EL clear page command
+## Clear page also resets tab stops
 	clear_screen=\EH\EJ,
-#	clear_screen=\EL,
 	clr_eol=\EI,
 	clr_eos=\EJ,
 	scroll_forward=^J,
@@ -106,19 +104,52 @@ ibm3151|IBM 3151 display,
 	acs_chars=+\334\054\336-\322.\321\060\376`\274f\060g\333i\047j\352k\353l\354m\355n\356o\057p\055q\361s\300t\364u\365v\366w\367x\370\175\043\176\067,
 	set0_des_seq=\E>B,
 	set1_des_seq=\E>A,
-	enter_ca_mode=\E>B,
-	exit_ca_mode=\E>B,
+
 # Character attributes
+## \E4 set character attribute
+## If using operator specifier
+# 5 '0' Normal/Non-Display
+# 4 '(' Normal/High intensity
+# 3 '$' Blink off/on
+# 2 '"' underline off/on
+# 1 '!' normal/reverse
+## Operation specifier:
+## ` Replacement
+## a OR
+## b AND
+
+## If not using operator specifier
+#   '@' blank param prefix
+# 5 'P' Normal/Non-Display p7
+# 4 'H' Normal/High intensity p6
+# 3 'D' Blink off/on p4
+# 2 'B' underline off/on p2
+# 1 'A' normal/reverse p3 or p1
+## Expression ORs each flag based on parameters
+# \E4
+# %'@'
+# %? %p1 %t %'A' %| %;
+# %? %p2 %t %'B' %| %;
+# %? %p3 %t %'A' %| %;
+# %? %p4 %t %'D' %| %;
+# %? %p6 %t %'H' %| %;
+# %? %p7 %t %'P' %| %;
+# %c
+	set_attributes=\E4%'@'%?%p1%t%'A'%|%;%?%p2%t%'B'%|%;%?%p3%t%'A'%|%;%?%p4%t%'D'%|%;%?%p6%t%'H'%|%;%?%p7%t%'P'%|%;%c,
+## Sets all attributes to default 0
+	exit_attribute_mode=\E4@,
 	enter_blink_mode=\E4$a,
+#exit_blink_mode=\E4;b
 	enter_bold_mode=\E4(a,
+#exit_bold_mode=\E47;,
 	enter_reverse_mode=\E4\041a,
+#exit_reverse_mode=\E4>b
 	enter_secure_mode=\E40a,
+## Standout mode is reverse video
 	enter_standout_mode=\E4\041a,
 	exit_standout_mode=\E4>b,
 	enter_underline_mode=\E4"a,
 	exit_underline_mode=\E4=b,
-	set_attributes=\E4%'@'%?%p1%t%'A'%|%;%?%p2%t%'B'%|%;%?%p3%t%'A'%|%;%?%p4%t%'D'%|%;%?%p5%t%'@'%|%;%?%p6%t%'H'%|%;%?%p7%t%'P'%|%;%c%?%p9%t\E>A%e\E>B%;,
-	exit_attribute_mode=\E4@\E>B,
 # Printer
 	prtr_off=^P^T,
 	prtr_on=^P^R,
