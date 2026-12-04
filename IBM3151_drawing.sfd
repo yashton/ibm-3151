@@ -1,0 +1,2364 @@
+SplineFontDB: 3.2
+FontName: IBM3151
+FullName: IBM3151
+FamilyName: IBM3151
+Weight: Regular
+Copyright: 
+UComments: "2026-11-23: Created with FontForge (http://fontforge.org)"
+Version: 001.000
+ItalicAngle: 0
+UnderlinePosition: -100
+UnderlineWidth: 50
+Ascent: 800
+Descent: 200
+InvalidEm: 0
+LayerCount: 2
+Layer: 0 0 "Back" 1
+Layer: 1 0 "Fore" 0
+XUID: [1021 974 -1025894333 15135323]
+FSType: 0
+OS2Version: 0
+OS2_WeightWidthSlopeOnly: 0
+OS2_UseTypoMetrics: 1
+CreationTime: 1795472547
+ModificationTime: 1795630601
+PfmFamily: 17
+TTFWeight: 400
+TTFWidth: 5
+LineGap: 90
+VLineGap: 0
+OS2TypoAscent: 0
+OS2TypoAOffset: 1
+OS2TypoDescent: 0
+OS2TypoDOffset: 1
+OS2TypoLinegap: 0
+OS2WinAscent: 0
+OS2WinAOffset: 1
+OS2WinDescent: 0
+OS2WinDOffset: 1
+HheadAscent: 0
+HheadAOffset: 1
+HheadDescent: 0
+HheadDOffset: 1
+OS2Vendor: 'PfEd'
+MarkAttachClasses: 1
+DEI: 91125
+Encoding: ISO8859-1
+UnicodeInterp: none
+NameList: AGL For New Fonts
+DisplaySize: 15
+AntiAlias: 1
+FitToEm: 0
+WinInfo: 0 16 18
+OnlyBitmaps: 1
+BeginPrivate: 0
+EndPrivate
+BeginChars: 256 256
+
+StartChar: A
+Encoding: 65 65 0
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: B
+Encoding: 66 66 1
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: C
+Encoding: 67 67 2
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: uni0000
+Encoding: 0 0 3
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: uni0001
+Encoding: 1 1 4
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: uni0002
+Encoding: 2 2 5
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: uni0003
+Encoding: 3 3 6
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: uni0004
+Encoding: 4 4 7
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: uni0005
+Encoding: 5 5 8
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: uni0006
+Encoding: 6 6 9
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: uni0007
+Encoding: 7 7 10
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: uni0008
+Encoding: 8 8 11
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: uni0009
+Encoding: 9 9 12
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: uni000A
+Encoding: 10 10 13
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: uni000B
+Encoding: 11 11 14
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: uni000C
+Encoding: 12 12 15
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: uni000D
+Encoding: 13 13 16
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: uni000E
+Encoding: 14 14 17
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: uni000F
+Encoding: 15 15 18
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: uni0010
+Encoding: 16 16 19
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: uni0011
+Encoding: 17 17 20
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: uni0012
+Encoding: 18 18 21
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: uni0013
+Encoding: 19 19 22
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: uni0014
+Encoding: 20 20 23
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: uni0015
+Encoding: 21 21 24
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: uni0016
+Encoding: 22 22 25
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: uni0017
+Encoding: 23 23 26
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: uni0018
+Encoding: 24 24 27
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: uni0019
+Encoding: 25 25 28
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: uni001A
+Encoding: 26 26 29
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: uni001B
+Encoding: 27 27 30
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: uni001C
+Encoding: 28 28 31
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: uni001D
+Encoding: 29 29 32
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: uni001E
+Encoding: 30 30 33
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: uni001F
+Encoding: 31 31 34
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: space
+Encoding: 32 32 35
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: exclam
+Encoding: 33 33 36
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: quotedbl
+Encoding: 34 34 37
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: numbersign
+Encoding: 35 35 38
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: dollar
+Encoding: 36 36 39
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: percent
+Encoding: 37 37 40
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: ampersand
+Encoding: 38 38 41
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: quotesingle
+Encoding: 39 39 42
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: parenleft
+Encoding: 40 40 43
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: parenright
+Encoding: 41 41 44
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: asterisk
+Encoding: 42 42 45
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: plus
+Encoding: 43 43 46
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: comma
+Encoding: 44 44 47
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: hyphen
+Encoding: 45 45 48
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: period
+Encoding: 46 46 49
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: slash
+Encoding: 47 47 50
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: zero
+Encoding: 48 48 51
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: one
+Encoding: 49 49 52
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: two
+Encoding: 50 50 53
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: three
+Encoding: 51 51 54
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: four
+Encoding: 52 52 55
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: five
+Encoding: 53 53 56
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: six
+Encoding: 54 54 57
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: seven
+Encoding: 55 55 58
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: eight
+Encoding: 56 56 59
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: nine
+Encoding: 57 57 60
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: colon
+Encoding: 58 58 61
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: semicolon
+Encoding: 59 59 62
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: less
+Encoding: 60 60 63
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: equal
+Encoding: 61 61 64
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: greater
+Encoding: 62 62 65
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: question
+Encoding: 63 63 66
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: at
+Encoding: 64 64 67
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: D
+Encoding: 68 68 68
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: E
+Encoding: 69 69 69
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: F
+Encoding: 70 70 70
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: G
+Encoding: 71 71 71
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: H
+Encoding: 72 72 72
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: I
+Encoding: 73 73 73
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: J
+Encoding: 74 74 74
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: K
+Encoding: 75 75 75
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: L
+Encoding: 76 76 76
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: M
+Encoding: 77 77 77
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: N
+Encoding: 78 78 78
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: O
+Encoding: 79 79 79
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: P
+Encoding: 80 80 80
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: Q
+Encoding: 81 81 81
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: R
+Encoding: 82 82 82
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: S
+Encoding: 83 83 83
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: T
+Encoding: 84 84 84
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: U
+Encoding: 85 85 85
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: V
+Encoding: 86 86 86
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: W
+Encoding: 87 87 87
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: X
+Encoding: 88 88 88
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: Y
+Encoding: 89 89 89
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: Z
+Encoding: 90 90 90
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: bracketleft
+Encoding: 91 91 91
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: backslash
+Encoding: 92 92 92
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: bracketright
+Encoding: 93 93 93
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: asciicircum
+Encoding: 94 94 94
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: underscore
+Encoding: 95 95 95
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: grave
+Encoding: 96 96 96
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: a
+Encoding: 97 97 97
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: b
+Encoding: 98 98 98
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: c
+Encoding: 99 99 99
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: d
+Encoding: 100 100 100
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: e
+Encoding: 101 101 101
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: f
+Encoding: 102 102 102
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: g
+Encoding: 103 103 103
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: h
+Encoding: 104 104 104
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: i
+Encoding: 105 105 105
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: j
+Encoding: 106 106 106
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: k
+Encoding: 107 107 107
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: l
+Encoding: 108 108 108
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: m
+Encoding: 109 109 109
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: n
+Encoding: 110 110 110
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: o
+Encoding: 111 111 111
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: p
+Encoding: 112 112 112
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: q
+Encoding: 113 113 113
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: r
+Encoding: 114 114 114
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: s
+Encoding: 115 115 115
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: t
+Encoding: 116 116 116
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: u
+Encoding: 117 117 117
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: v
+Encoding: 118 118 118
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: w
+Encoding: 119 119 119
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: x
+Encoding: 120 120 120
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: y
+Encoding: 121 121 121
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: z
+Encoding: 122 122 122
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: braceleft
+Encoding: 123 123 123
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: bar
+Encoding: 124 124 124
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: braceright
+Encoding: 125 125 125
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: asciitilde
+Encoding: 126 126 126
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: uni007F
+Encoding: 127 127 127
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: uni0080
+Encoding: 128 128 128
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: uni0081
+Encoding: 129 129 129
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: uni0082
+Encoding: 130 130 130
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: uni0083
+Encoding: 131 131 131
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: uni0084
+Encoding: 132 132 132
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: uni0085
+Encoding: 133 133 133
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: uni0086
+Encoding: 134 134 134
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: uni0087
+Encoding: 135 135 135
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: uni0088
+Encoding: 136 136 136
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: uni0089
+Encoding: 137 137 137
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: uni008A
+Encoding: 138 138 138
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: uni008B
+Encoding: 139 139 139
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: uni008C
+Encoding: 140 140 140
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: uni008D
+Encoding: 141 141 141
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: uni008E
+Encoding: 142 142 142
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: uni008F
+Encoding: 143 143 143
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: uni0090
+Encoding: 144 144 144
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: uni0091
+Encoding: 145 145 145
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: uni0092
+Encoding: 146 146 146
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: uni0093
+Encoding: 147 147 147
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: uni0094
+Encoding: 148 148 148
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: uni0095
+Encoding: 149 149 149
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: uni0096
+Encoding: 150 150 150
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: uni0097
+Encoding: 151 151 151
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: uni0098
+Encoding: 152 152 152
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: uni0099
+Encoding: 153 153 153
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: uni009A
+Encoding: 154 154 154
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: uni009B
+Encoding: 155 155 155
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: uni009C
+Encoding: 156 156 156
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: uni009D
+Encoding: 157 157 157
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: uni009E
+Encoding: 158 158 158
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: uni009F
+Encoding: 159 159 159
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: uni00A0
+Encoding: 160 160 160
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: exclamdown
+Encoding: 161 161 161
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: cent
+Encoding: 162 162 162
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: sterling
+Encoding: 163 163 163
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: currency
+Encoding: 164 164 164
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: yen
+Encoding: 165 165 165
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: brokenbar
+Encoding: 166 166 166
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: section
+Encoding: 167 167 167
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: dieresis
+Encoding: 168 168 168
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: copyright
+Encoding: 169 169 169
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: ordfeminine
+Encoding: 170 170 170
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: guillemotleft
+Encoding: 171 171 171
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: logicalnot
+Encoding: 172 172 172
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: uni00AD
+Encoding: 173 173 173
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: registered
+Encoding: 174 174 174
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: macron
+Encoding: 175 175 175
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: degree
+Encoding: 176 176 176
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: plusminus
+Encoding: 177 177 177
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: uni00B2
+Encoding: 178 178 178
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: uni00B3
+Encoding: 179 179 179
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: acute
+Encoding: 180 180 180
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: mu
+Encoding: 181 181 181
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: paragraph
+Encoding: 182 182 182
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: periodcentered
+Encoding: 183 183 183
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: cedilla
+Encoding: 184 184 184
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: uni00B9
+Encoding: 185 185 185
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: ordmasculine
+Encoding: 186 186 186
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: guillemotright
+Encoding: 187 187 187
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: onequarter
+Encoding: 188 188 188
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: onehalf
+Encoding: 189 189 189
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: threequarters
+Encoding: 190 190 190
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: questiondown
+Encoding: 191 191 191
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: Agrave
+Encoding: 192 192 192
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: Aacute
+Encoding: 193 193 193
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: Acircumflex
+Encoding: 194 194 194
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: Atilde
+Encoding: 195 195 195
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: Adieresis
+Encoding: 196 196 196
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: Aring
+Encoding: 197 197 197
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: AE
+Encoding: 198 198 198
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: Ccedilla
+Encoding: 199 199 199
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: Egrave
+Encoding: 200 200 200
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: Eacute
+Encoding: 201 201 201
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: Ecircumflex
+Encoding: 202 202 202
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: Edieresis
+Encoding: 203 203 203
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: Igrave
+Encoding: 204 204 204
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: Iacute
+Encoding: 205 205 205
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: Icircumflex
+Encoding: 206 206 206
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: Idieresis
+Encoding: 207 207 207
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: Eth
+Encoding: 208 208 208
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: Ntilde
+Encoding: 209 209 209
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: Ograve
+Encoding: 210 210 210
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: Oacute
+Encoding: 211 211 211
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: Ocircumflex
+Encoding: 212 212 212
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: Otilde
+Encoding: 213 213 213
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: Odieresis
+Encoding: 214 214 214
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: multiply
+Encoding: 215 215 215
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: Oslash
+Encoding: 216 216 216
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: Ugrave
+Encoding: 217 217 217
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: Uacute
+Encoding: 218 218 218
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: Ucircumflex
+Encoding: 219 219 219
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: Udieresis
+Encoding: 220 220 220
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: Yacute
+Encoding: 221 221 221
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: Thorn
+Encoding: 222 222 222
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: germandbls
+Encoding: 223 223 223
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: agrave
+Encoding: 224 224 224
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: aacute
+Encoding: 225 225 225
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: acircumflex
+Encoding: 226 226 226
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: atilde
+Encoding: 227 227 227
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: adieresis
+Encoding: 228 228 228
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: aring
+Encoding: 229 229 229
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: ae
+Encoding: 230 230 230
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: ccedilla
+Encoding: 231 231 231
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: egrave
+Encoding: 232 232 232
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: eacute
+Encoding: 233 233 233
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: ecircumflex
+Encoding: 234 234 234
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: edieresis
+Encoding: 235 235 235
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: igrave
+Encoding: 236 236 236
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: iacute
+Encoding: 237 237 237
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: icircumflex
+Encoding: 238 238 238
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: idieresis
+Encoding: 239 239 239
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: eth
+Encoding: 240 240 240
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: ntilde
+Encoding: 241 241 241
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: ograve
+Encoding: 242 242 242
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: oacute
+Encoding: 243 243 243
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: ocircumflex
+Encoding: 244 244 244
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: otilde
+Encoding: 245 245 245
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: odieresis
+Encoding: 246 246 246
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: divide
+Encoding: 247 247 247
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: oslash
+Encoding: 248 248 248
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: ugrave
+Encoding: 249 249 249
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: uacute
+Encoding: 250 250 250
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: ucircumflex
+Encoding: 251 251 251
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: udieresis
+Encoding: 252 252 252
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: yacute
+Encoding: 253 253 253
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: thorn
+Encoding: 254 254 254
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+
+StartChar: ydieresis
+Encoding: 255 255 255
+Width: 533
+Flags: W
+LayerCount: 2
+EndChar
+EndChars
+BitmapFont: 15 257 11 4 1
+BDFChar: 0 65 8 0 6 0 8
+&1BquK)U@RJcGcN
+BDFChar: 1 66 8 0 6 0 8
+pd@G:GXOkdp](9o
+BDFChar: 2 67 8 0 6 0 8
+*$RXuJ:Km/)uos=
+BDFChar: 3 0 8 2 4 2 4
+i1T!.
+BDFChar: 4 1 8 0 6 -3 9
+E/9$`#`*FD,!I1p+ohTC
+BDFChar: 5 2 8 0 6 -3 9
+E/9$`#`*FD'F5Bs+ohTC
+BDFChar: 6 3 8 0 6 -3 9
+pjdnaJ:RD='F5Bs+ohTC
+BDFChar: 7 4 8 0 6 -3 9
+pjdnaJ:RDY#RC\A#QOi)
+BDFChar: 8 5 8 0 6 -3 9
+pjdnaJ:RD7+sJKV!WW3#
+BDFChar: 9 6 8 0 6 -3 9
++AdmhLkm6#-nm%p+ohTC
+BDFChar: 10 7 8 0 6 -3 9
+n47Lh8FR`E+<VdL4obQ_
+BDFChar: 11 8 8 0 6 -3 9
+n47Lh8FRTC+<1G,)uos=
+BDFChar: 12 9 8 0 6 -3 9
+Lkpl^LkpjN#RC\A#QOi)
+BDFChar: 13 10 8 0 6 -3 9
+J:N0#J:RDY+?Ubh+92BA
+BDFChar: 14 11 8 0 6 -3 9
+Lkpj`:`plE#RC\A#QOi)
+BDFChar: 15 12 8 0 6 -3 9
+pjdnaJ:P?V+?Ubh+92BA
+BDFChar: 16 13 8 0 6 -3 9
+0M$_E82*.M,!78!+ohTC
+BDFChar: 17 14 8 0 6 -3 9
+E/9$`#`*F>+sJ3T)uos=
+BDFChar: 18 15 8 0 6 -3 9
+E/9$`#`*F0"9\i1%KHJ/
+BDFChar: 19 16 8 0 6 -3 9
+n46)@8FR`E+<VdL4obQ_
+BDFChar: 20 17 8 0 5 -3 9
+n46)@8FQ`j"9\i1"98E%
+BDFChar: 21 18 8 0 6 -3 9
+n46)@8FRTC!X&c?4obQ_
+BDFChar: 22 19 8 0 6 -3 9
+n46)@8FSeG$j$JS)uos=
+BDFChar: 23 20 8 0 6 -3 9
+n46)@8FQ`j'I5jF"98E%
+BDFChar: 24 21 8 0 6 -3 9
+LrcN^Lkm6#-nm%p+ohTC
+BDFChar: 25 22 8 0 6 -3 9
+E/9$`#`*FD'F4sM#QOi)
+BDFChar: 26 23 8 0 6 -3 9
+pjdnaJ:RDW&f_Ms49,?]
+BDFChar: 27 24 8 0 6 -3 9
+0M$_EJ4M@<1+FUp+ohTC
+BDFChar: 28 25 8 0 6 -3 9
+pjdnaJ:RD=2C]mp+ohTC
+BDFChar: 29 26 8 0 6 0 8
+3(/?`+:o(a&-)\1
+BDFChar: 30 27 8 0 6 -3 9
+pjdnaJ:RD'&g/;0$ig8-
+BDFChar: 31 28 8 0 6 -3 9
+pjhjaJ:JU`+<1G,)uos=
+BDFChar: 32 29 8 0 6 -3 9
+0M$_]82)#-+<1G,)uos=
+BDFChar: 33 30 8 0 6 -3 9
+n;-S,OGFl#+<1G,)uos=
+BDFChar: 34 31 8 0 6 -3 9
+LkpkCLi==X+<1G,)uos=
+BDFChar: 35 32 8 1 1 0 0
+z
+BDFChar: 36 33 8 3 3 0 9
+J:N0#J:N.M!.Y%L
+BDFChar: 37 34 8 1 4 7 9
+OH>P(
+BDFChar: 38 35 8 0 5 3 8
+8Gl"Lr($ef
+BDFChar: 39 36 8 0 6 -1 9
+&.j5NOF.ZRr"'D>
+BDFChar: 40 37 8 0 6 -1 9
+5bLFH#S8+DKF.h^
+BDFChar: 41 38 8 0 6 -1 8
+@$$J3@%rmAF92FB
+BDFChar: 42 39 8 3 3 7 9
+J:N.M
+BDFChar: 43 40 8 2 4 0 8
++@(I-J:N/8+92BA
+BDFChar: 44 41 8 2 4 0 8
+J3Y5"+<VdlJ,fQL
+BDFChar: 45 42 8 0 6 2 8
+&<^!@<0@dm
+BDFChar: 46 43 8 0 6 1 7
+&.fEP&.fBQ
+BDFChar: 47 44 8 1 4 -2 1
+0JHnM
+BDFChar: 48 45 8 1 5 4 4
+p](9o
+BDFChar: 49 46 8 2 3 0 1
+^q]pM
+BDFChar: 50 47 8 0 6 1 7
+!X&c?+@(GW
+BDFChar: 51 48 8 0 6 0 9
+3(/@MP*1EK6oY/H
+BDFChar: 52 49 8 1 3 0 9
++CLib+<VdL+<UXa
+BDFChar: 53 50 8 0 6 0 9
+4@4W$":,P]5lL``
+BDFChar: 54 51 8 0 6 0 9
+IKBWX(^'mAKQmIs
+BDFChar: 55 52 8 0 6 0 9
+$kssTKS9=-"9\])
+BDFChar: 56 53 8 0 6 0 9
+rd]Oo"9JW+"S_rs
+BDFChar: 57 54 8 0 6 0 9
++@(I-\AWuN6oY/H
+BDFChar: 58 55 8 0 6 0 9
+rW33.&0N)<+<UXa
+BDFChar: 59 56 8 0 6 0 9
+3(-/&3(/@M6oY/H
+BDFChar: 60 57 8 0 6 0 9
+4@4XSMK/b"!X&K'
+BDFChar: 61 58 8 2 3 0 6
+^q]pM!5QAM
+BDFChar: 62 59 8 1 4 -2 6
+0JEJ,!&-*7^]4?7
+BDFChar: 63 60 8 1 5 0 8
+#S8+DJ3Y4g#QOi)
+BDFChar: 64 61 8 0 6 3 6
+rVurt
+BDFChar: 65 62 8 1 5 0 8
+J3Y4g#S8+DJ,fQL
+BDFChar: 66 63 8 1 6 0 9
+G_C_U&0N(q!$D7A
+BDFChar: 67 64 8 0 6 0 9
+I"Hs=WiE^^J:7Iu
+BDFChar: 68 68 8 0 6 0 8
+pd@G86:+",p](9o
+BDFChar: 69 69 8 0 6 0 8
+rd]NLpjdmFrVuou
+BDFChar: 70 70 8 0 6 0 8
+rd]NLr.'<JJ,fQL
+BDFChar: 71 71 8 0 6 0 8
+3(/:IJ=_E^49,?]
+BDFChar: 72 72 8 0 6 0 8
+JqAT+rdo`RJcGcN
+BDFChar: 73 73 8 2 4 0 8
+i'9Om5X7S"huE`W
+BDFChar: 74 74 8 0 5 0 8
+*!cfU#RH6BDu]k<
+BDFChar: 75 75 8 0 6 0 8
+JqSrAT[8LJJcGcN
+BDFChar: 76 76 8 0 6 0 8
+J:N0#J:N0#rVuou
+BDFChar: 77 77 8 0 6 0 8
+K#XgRP(J:;JcGcN
+BDFChar: 78 78 8 0 6 0 8
+K#47FMM?_7JcGcN
+BDFChar: 79 79 8 0 6 0 8
+I"Hs%JqAT+HiO-H
+BDFChar: 80 80 8 0 6 0 8
+pk46NK_U(JJ,fQL
+BDFChar: 81 81 8 0 6 -2 8
+3(/@MJqASR3!99_
+BDFChar: 82 82 8 0 6 0 8
+r.9NPr/c_fJcGcN
+BDFChar: 83 83 8 0 6 0 8
+I"6`T&.AVlHiO-H
+BDFChar: 84 84 8 0 6 0 8
+rX]VP&.fBa&-)\1
+BDFChar: 85 85 8 0 6 0 8
+JqAT+JqAT+HiO-H
+BDFChar: 86 86 8 0 6 0 8
+Jq?BY6msGp&-)\1
+BDFChar: 87 87 8 0 6 0 8
+JqAT+P*2!.6i[2e
+BDFChar: 88 88 8 0 6 0 8
+Jq?B=&1BquJcGcN
+BDFChar: 89 89 8 0 6 0 8
+Jj_!u&.fBa&-)\1
+BDFChar: 90 90 8 0 6 0 8
+rW33.&0O5grVuou
+BDFChar: 91 91 8 2 4 -1 9
+i.-?.J:N0#J:QPX
+BDFChar: 92 92 8 0 6 1 7
+J3Y4g#Qt2/
+BDFChar: 93 93 8 2 4 -1 9
+i#j-b+<VdL+<]SB
+BDFChar: 94 94 8 1 5 7 9
++Adjo
+BDFChar: 95 95 8 0 6 -1 -1
+rVuou
+BDFChar: 96 96 8 2 4 7 9
+J3Y4W
+BDFChar: 97 97 8 0 6 0 6
+GQ\.sKS4dS
+BDFChar: 98 98 8 0 5 0 9
+J:N1>LkLG7M!tBE
+BDFChar: 99 99 8 0 5 0 6
+4@"FIJ3Z3s
+BDFChar: 100 100 8 0 5 0 9
+"9\ii7"g5H6p(GL
+BDFChar: 101 101 8 0 5 0 6
+G_CbJJ:N"I
+BDFChar: 102 102 8 0 5 0 9
+*$?C!+<VdL+<UXa
+BDFChar: 103 103 8 0 6 -2 6
+4@4XO7QLT;49,?]
+BDFChar: 104 104 8 0 5 0 9
+J:N0[`.WesKS0=*
+BDFChar: 105 105 8 3 3 0 9
+J,fS"J:N0#J:IV"
+BDFChar: 106 106 8 1 5 -2 9
+#QOi1#RC\A#RH6*
+BDFChar: 107 107 8 1 5 0 9
+J:N0+OJ'C^OGEl:
+BDFChar: 108 108 8 3 4 0 9
+J:N0#J:N0#JA;-b
+BDFChar: 109 109 8 0 6 0 6
+Cm'sEP*1t.
+BDFChar: 110 110 8 0 6 0 6
+]L"qO6:+!=
+BDFChar: 111 111 8 0 5 0 6
+G_Ca'KS4RM
+BDFChar: 112 112 8 0 5 -2 6
+n;)aNKS],JJ,fQL
+BDFChar: 113 113 8 0 6 -2 6
+4@FjU6p(ST"onW'
+BDFChar: 114 114 8 0 6 0 6
+S74`K5X7R7
+BDFChar: 115 115 8 0 5 0 6
+G_A=9#_[F&
+BDFChar: 116 116 8 1 5 0 9
++<Vg%+<VdL+><cq
+BDFChar: 117 117 8 0 6 0 6
+KS5#3KS4XO
+BDFChar: 118 118 8 0 6 0 6
+Jq?BY-n#W,
+BDFChar: 119 119 8 0 6 0 6
+JqAT;P,^nM
+BDFChar: 120 120 8 0 6 0 6
+Jj_!u-q&Xe
+BDFChar: 121 121 8 0 5 -2 6
+KS5#36mrTh5QCca
+BDFChar: 122 122 8 0 6 0 6
+rWEK<+@,o+
+BDFChar: 123 123 8 2 5 -1 9
+0L.lg5_)*b5X7"'
+BDFChar: 124 124 8 3 3 -2 10
+J:N0#J:N0#J:N0#J,fQL
+BDFChar: 125 125 8 1 4 -1 9
+^`XaB+:oY<+<\H"
+BDFChar: 126 126 8 0 6 7 9
+@$1ou
+BDFChar: 127 127 8 1 6 -2 8
+W)T]pW)T]pW)T\q
+BDFChar: 128 128 8 2 4 2 4
+i1T!.
+BDFChar: 129 129 8 0 6 -3 9
+E/9$`#`*FD,!I1p+ohTC
+BDFChar: 130 130 8 0 6 -3 9
+E/9$`#`*FD'F5Bs+ohTC
+BDFChar: 131 131 8 0 6 -3 9
+pjdnaJ:RD='F5Bs+ohTC
+BDFChar: 132 132 8 0 6 -3 9
+pjdnaJ:RDY#RC\A#QOi)
+BDFChar: 133 133 8 0 6 -3 9
+pjdnaJ:RD7+sJKV!WW3#
+BDFChar: 134 134 8 0 6 -3 9
++AdmhLkm6#-nm%p+ohTC
+BDFChar: 135 135 8 0 6 -3 9
+n47Lh8FR`E+<VdL4obQ_
+BDFChar: 136 136 8 0 6 -3 9
+n47Lh8FRTC+<1G,)uos=
+BDFChar: 137 137 8 0 6 -3 9
+Lkpl^LkpjN#RC\A#QOi)
+BDFChar: 138 138 8 0 6 -3 9
+J:N0#J:RDY+?Ubh+92BA
+BDFChar: 139 139 8 0 6 -3 9
+Lkpj`:`plE#RC\A#QOi)
+BDFChar: 140 140 8 0 6 -3 9
+pjdnaJ:P?V+?Ubh+92BA
+BDFChar: 141 141 8 0 6 -3 9
+0M$_E82*.M,!78!+ohTC
+BDFChar: 142 142 8 0 6 -3 9
+E/9$`#`*F>+sJ3T)uos=
+BDFChar: 143 143 8 0 6 -3 9
+E/9$`#`*F0"9\i1%KHJ/
+BDFChar: 144 144 8 0 6 -3 9
+n46)@8FR`E+<VdL4obQ_
+BDFChar: 145 145 8 0 5 -3 9
+n46)@8FQ`j"9\i1"98E%
+BDFChar: 146 146 8 0 6 -3 9
+n46)@8FRTC!X&c?4obQ_
+BDFChar: 147 147 8 0 6 -3 9
+n46)@8FSeG$j$JS)uos=
+BDFChar: 148 148 8 0 6 -3 9
+n46)@8FQ`j'I5jF"98E%
+BDFChar: 149 149 8 0 6 -3 9
+LrcN^Lkm6#-nm%p+ohTC
+BDFChar: 150 150 8 0 6 -3 9
+E/9$`#`*FD'F4sM#QOi)
+BDFChar: 151 151 8 0 6 -3 9
+pjdnaJ:RDW&f_Ms49,?]
+BDFChar: 152 152 8 0 6 -3 9
+0M$_EJ4M@<1+FUp+ohTC
+BDFChar: 153 153 8 0 6 -3 9
+pjdnaJ:RD=2C]mp+ohTC
+BDFChar: 154 154 8 0 6 0 8
+3(/?`+:o(a&-)\1
+BDFChar: 155 155 8 0 6 -3 9
+pjdnaJ:RD'&g/;0$ig8-
+BDFChar: 156 156 8 0 6 -3 9
+pjhjaJ:JU`+<1G,)uos=
+BDFChar: 157 157 8 0 6 -3 9
+0M$_]82)#-+<1G,)uos=
+BDFChar: 158 158 8 0 6 -3 9
+n;-S,OGFl#+<1G,)uos=
+BDFChar: 159 159 8 0 6 -3 9
+LkpkCLi==X+<1G,)uos=
+BDFChar: 160 160 8 0 1 0 1
+z
+BDFChar: 161 161 8 1 5 7 9
++Adjo
+BDFChar: 162 162 8 2 4 7 9
+J3Y4W
+BDFChar: 163 163 8 0 6 -1 8
+Jj_!urX]Y?&.egA
+BDFChar: 164 164 8 0 6 -1 8
+I"Hs%JqAT+K)P`M
+BDFChar: 165 165 8 0 6 -1 8
+I"Jr@]"5J)rr)lt
+BDFChar: 166 166 8 0 6 1 8
+K#VUd3,HTd
+BDFChar: 167 167 8 1 1 0 0
+z
+BDFChar: 168 168 8 0 1 0 1
+z
+BDFChar: 169 169 8 0 1 0 1
+z
+BDFChar: 170 170 8 0 1 0 1
+z
+BDFChar: 171 171 8 0 1 0 1
+z
+BDFChar: 172 172 8 0 1 0 1
+z
+BDFChar: 173 173 8 0 1 0 1
+z
+BDFChar: 174 174 8 0 1 0 1
+z
+BDFChar: 175 175 8 0 1 0 1
+z
+BDFChar: 176 176 8 2 5 4 9
+@$$J3OC/%g
+BDFChar: 177 177 8 3 4 4 9
+5eoWM5X5;L
+BDFChar: 178 178 8 2 5 4 9
+@#tpB5k"aR
+BDFChar: 179 179 8 2 5 4 9
+n/u*MOC/%g
+BDFChar: 180 180 8 2 6 4 9
+0Mml+&.egA
+BDFChar: 181 181 8 2 5 4 9
+n:9F.OC/%g
+BDFChar: 182 182 8 2 5 4 9
+@"@0sOC/%g
+BDFChar: 183 183 8 2 5 4 9
+n.6^-5X5;L
+BDFChar: 184 184 8 2 5 4 9
+@$"cXOC/%g
+BDFChar: 185 185 8 2 5 4 9
+@$$Ih&7>J<
+BDFChar: 186 186 8 1 1 0 0
+z
+BDFChar: 187 187 8 1 1 0 0
+z
+BDFChar: 188 188 8 0 4 0 6
+JAC[LnA'PS
+BDFChar: 189 189 8 2 6 0 6
+#T.g]GSg\d
+BDFChar: 190 190 8 0 6 -2 4
+&3)XsI/a*F
+BDFChar: 191 191 8 0 6 3 9
+rr.:m3&hHL
+BDFChar: 192 192 8 0 6 -1 -1
+rVuou
+BDFChar: 193 193 8 0 6 -1 7
+!Wj#2rq[6/!WW3#
+BDFChar: 194 194 8 0 6 -1 8
+r\tGl"=/BmHlrCh
+BDFChar: 195 195 8 0 6 -2 1
+&3,(:
+BDFChar: 196 196 8 0 6 -1 8
+r\tGj&pf"Q&cr%5
+BDFChar: 197 197 8 1 6 0 7
+"9\iQI/J@7
+BDFChar: 198 198 8 1 6 0 8
+r1K^UTV.sNqu?]s
+BDFChar: 199 199 8 1 6 0 8
+r"KhZ'GM5qqu?]s
+BDFChar: 200 200 8 1 5 -1 7
++<VeGpi%>u+92BA
+BDFChar: 201 201 8 0 6 0 8
+rdq_U\tYpnrVuou
+BDFChar: 202 202 8 0 6 3 8
+rd6[:!<)ru
+BDFChar: 203 203 8 0 6 1 8
+q"Qg.rd6[:
+BDFChar: 204 204 8 0 6 0 8
+4@4RKJ3l?urVuou
+BDFChar: 205 205 8 0 6 0 8
+JqAT+P,^nMrVuou
+BDFChar: 206 206 8 1 5 1 6
+E;95'pi$35
+BDFChar: 207 207 8 0 6 -1 8
+&gU#0OH>Pp,SC(W
+BDFChar: 208 208 8 0 6 -1 8
+O@UW0&eYg&8<<fO
+BDFChar: 209 209 8 0 6 1 8
+3&ilWrd6[:
+BDFChar: 210 210 8 0 6 1 8
+&3,(:3&ilW
+BDFChar: 211 211 8 0 6 5 8
+rd6[:
+BDFChar: 212 212 8 0 6 -1 9
+&.nb;;LDA?r"'D>
+BDFChar: 213 213 8 0 6 -1 9
+&.ni&OSk3%rX]V@
+BDFChar: 214 214 8 0 6 -3 -1
+rW)ot
+BDFChar: 215 215 8 0 4 -1 7
+JAC+4q!d4WJ,fQL
+BDFChar: 216 216 8 0 5 0 5
+":Q84I/EsE
+BDFChar: 217 217 8 1 5 1 8
++<^G%+S['%
+BDFChar: 218 218 8 0 6 1 8
+Jj_Rd6o[Sd
+BDFChar: 219 219 8 1 5 2 8
++<^G%+9;0:
+BDFChar: 220 220 8 0 6 0 6
+&/b?Er"otF
+BDFChar: 221 221 8 0 6 0 8
+rdp<5U8jB.rVuou
+BDFChar: 222 222 8 0 6 0 6
+&28S4IP;<5
+BDFChar: 223 223 8 2 5 -1 8
+nF5r:nF5r:nF-DX
+BDFChar: 224 224 8 2 5 -2 3
+@$$J3OC/%g
+BDFChar: 225 225 8 3 4 -2 3
+5eoWM5X5;L
+BDFChar: 226 226 8 2 5 -2 3
+@#tpB5k"aR
+BDFChar: 227 227 8 2 5 -2 3
+n/u*MOC/%g
+BDFChar: 228 228 8 2 6 -2 3
+0Mml+&.egA
+BDFChar: 229 229 8 2 5 -2 3
+n:9F.OC/%g
+BDFChar: 230 230 8 2 5 -2 3
+@"@0sOC/%g
+BDFChar: 231 231 8 2 5 -2 3
+n.6^-5X5;L
+BDFChar: 232 232 8 2 5 -2 3
+@$"cXOC/%g
+BDFChar: 233 233 8 2 5 -2 3
+@$$Ih&7>J<
+BDFChar: 234 234 8 0 3 3 10
+&.fBa&.fEB
+BDFChar: 235 235 8 0 3 -4 3
+n.6-B&.fBa
+BDFChar: 236 236 8 3 7 -4 3
+pjdmFJ:N0#
+BDFChar: 237 237 8 3 7 3 10
+J:N0#J:N1F
+BDFChar: 238 238 8 0 7 -4 10
+&.fBa&.fEQ&.fBa&.fBQ
+BDFChar: 239 239 8 0 3 -4 10
+nF5r:nF5r:nF5r:nF5oI
+BDFChar: 240 240 8 4 7 -4 10
+nF5r:nF5r:nF5r:nF5oI
+BDFChar: 241 241 8 0 7 3 3
+rr<$!
+BDFChar: 242 242 8 0 7 -4 3
+s8W-!s8W-!
+BDFChar: 243 243 8 0 7 3 10
+s8W-!s8W-!
+BDFChar: 244 244 8 3 7 -4 10
+J:N0#J:N1FJ:N0#J:N.M
+BDFChar: 245 245 8 0 3 -4 10
+&.fBa&.fEB&.fBa&.fBQ
+BDFChar: 246 246 8 0 7 3 10
+&.fBa&.fEQ
+BDFChar: 247 247 8 0 7 -4 3
+rt#_Q&.fBa
+BDFChar: 248 248 8 3 3 -4 10
+J:N0#J:N0#J:N0#J:N.M
+BDFChar: 249 249 8 0 0 0 0
+z
+BDFChar: 250 250 8 0 3 -4 3
+^`X1"&.fBa
+BDFChar: 251 251 8 0 3 3 10
+&.fBa&.fu"
+BDFChar: 252 252 8 3 7 3 10
+J:N0#J:KmE
+BDFChar: 253 253 8 3 7 -4 3
+3'`"EJ:N0#
+BDFChar: 254 254 8 0 7 -4 10
+s8W-!s8W-!s8W-!s8W*!
+BDFChar: 255 255 8 1 6 -2 8
+W)T]pW)T]pW)T\q
+EndBitmapFont
+EndSplineFont
