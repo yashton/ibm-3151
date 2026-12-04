@@ -102,8 +102,9 @@ ibm3151|IBM 3151 display,
 ## ACS_STERLING  }\043    UK pound sign
 ## ACS_BULLET    ~\067    bullet
 	acs_chars=+\334\054\336-\322.\321\060\376`\274f\060g\333i\047j\352k\353l\354m\355n\356o\057p\055q\361s\300t\364u\365v\366w\367x\370\175\043\176\067,
-	set0_des_seq=\E>B,
+	set0_des_seq=\E<@,
 	set1_des_seq=\E>A,
+	set2_des_seq=\E>B,
 
 # Character attributes
 ## \E4 set character attribute
