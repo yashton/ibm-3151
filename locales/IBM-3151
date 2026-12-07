@@ -1,7 +1,6 @@
-<code_set_name> IBM3151
+<code_set_name> IBM-3151
 <comment_char> %
 <escape_char> /
-<mb_cur_max> 7
 % version: 1.0
 % source: IBM 3151 reference manual
 CHARMAP
@@ -245,4 +244,4 @@ CHARMAP
 <U2570>     /xFC         BOX DRAWINGS LIGHT ARC UP AND RIGHT
 <U256D>     /xFD         BOX DRAWINGS LIGHT ARC DOWN AND RIGHT
 <U2588>     /xFE         FULL BLOCK
-ND CHARMAP
+END CHARMAP
