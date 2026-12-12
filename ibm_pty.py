@@ -6,7 +6,7 @@ unicode_to_ibm = {
     0x00A5:     0xA3, #         YEN SIGN
     0x25A1:     0xA4, #         WHITE SQUARE
     0x25A3:     0xA5, #         WHITE SQUARE CONTAINING BLACK SMALL SQUARE
-    0x274C:     0xA6, #         MULTIPLICATION SIGN
+    0x274C:     0xA6, #         CROSS MARK
     0x2070:     0xB0, #         SUPERSCRIPT ZERO
     0x00B9:     0xB1, #         SUPERSCRIPT ONE
     0x00B2:     0xB2, #         SUPERSCRIPT TWO
@@ -173,14 +173,14 @@ def convert_to_ibm(unicode):
         if point < 0xA0 or point == 0xFF:
             yield point
         elif point in unicode_to_ibm:
-            if not alternate:
-                alternate = True
-                yield from b'0x1b>A'
+            if alternate:
+                alternate = False
+                yield from b'\x1b>A'
             yield unicode_to_ibm[point]
         elif point < 0xFF:
             if not alternate:
-                alternate = False
-                yield from b'0x1b>B'
+                alternate = True
+                yield from b'\x1b>B'
             yield point
         else:
             yield 0x1a
@@ -191,21 +191,27 @@ def convert_to_unicode(byte):
     else:
         return chr(ibm_to_unicode.get(byte, 0xFFFD))
 
-with open("in.log", "w") as input:
-    with open("out.log", "wb") as output:
+debug = True
+if debug:
+    input = open("in.log", "w")
+    output = open("out.log", "wb")
         
-        def to_terminal(fd):
-            with os.fdopen(fd, encoding="utf-8", closefd=False) as f:
-                data = f.read(1024)
-                converted = bytes(convert_to_ibm(data))
-                output.write(converted)
-                return converted
+def to_terminal(fd):
+    with os.fdopen(fd, encoding="utf-8", closefd=False, newline='') as f:
+        data = f.read(1024)
+        converted = bytes(convert_to_ibm(data))
+        if debug:
+            output.write(converted)
+            output.flush()
+        return converted
 
-        def from_terminal(fd):
-            data = os.read(fd, 1024)
-            stream = ''.join(convert_to_unicode(byte) for byte in data)
-            input.write(stream)
-            return stream.encode("utf-8")
+def from_terminal(fd):
+    data = os.read(fd, 1024)
+    stream = ''.join(convert_to_unicode(byte) for byte in data)
+    if debug:
+        input.write(stream)
+        input.flush()
+    return stream.encode("utf-8")
 
-        pty.spawn(sys.argv[1:], to_terminal, from_terminal)
+pty.spawn(sys.argv[1:], to_terminal, from_terminal)
 
