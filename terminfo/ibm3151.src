@@ -40,7 +40,6 @@ ibm3151-simple|IBM 3151 limited,
 	key_ppage=\EL^D,
 	key_eol@,
 	key_npage=\EI,
-	init_2string=\E<@\E>A,
 	u8@,
 	u9@,
 	smacs@,
@@ -74,7 +73,6 @@ ibm3151-mods|IBM 3151 with all modifications,
 	key_ppage=\EL^D,
 	key_eol@,
 	key_npage=\EI,
-	init_2string=\E<@\E>A,
 	smacs=\E<B\E>B,
 	rmacs=\E<@\E>A,
 	use=ibm3151+attn+eot,
@@ -95,18 +93,23 @@ ibm3151|IBM 3151 display,
 	auto_left_margin,
 	move_standout_mode,
 # This is used by tack, grab model info
-	.u8=\E 6T\r,
-	.u9=\E 6,
+	u8=\E 6T\r,
+	u9=\E 6,
 # Tabs
+# Tab behavior
+# clear page (\EL) and clear all (\E!L) clear all tab stops
+# Reset terminal clears all tab stops
+# if all tabs are cleared, hitting tab always takes you to 1,1
+# hitting tab on the last tab stop moves to the first tab stop on the next line
+# backtab at the first tab stop on the first line inserts a blank line then moves back
+# tab on the last tabs stop on the last line inserts a new line
+# see page 7-22
 	init_tabs#8,
 	back_tab=\E2,
 	clear_all_tabs=\E 1,
 	set_tab=\E0,
+	clear_tab=\E1,
 	tab=^I,
-## I don't see these mapped to any key, see appendix C
-	.key_ctab=\E1,
-	.key_catab=\E 1,
-	.key_stab=\E0,
 # Cursor control
 ## Original 80 wide version
 ##	cursor_address=\EY%p1%' '%+%c%p2%' '%+%c,
@@ -222,9 +225,11 @@ ibm3151|IBM 3151 display,
 # Printer
 	prtr_off=^P^T,
 	prtr_on=^P^R,
+	print_screen=\E W,
 # Initialization
 	reset_2string=\E S$<1000>,
-	init_2string=\E<@\E>B,
+# Clears all, sets tab stops every 8
+	init_2string=\E!L\EY (\E0\EY 0\E0\EY 8\E0\EY @\E0\EY H\E0\EY P\E0\EY X\E0\EY `\E0\EY h\E0\EH,
 ## This is the current values from querying the system.
 # Keys
 ## Insert (navigation top left)
