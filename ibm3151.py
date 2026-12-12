@@ -270,10 +270,6 @@ class Command():
     def command(self, *args, **kargs):
         return self.prefix
 
-    def __repr__(self):
-        return self.__class__.__name__ + ' ' +repr(self.command())
-
-
 ################ Control ################
 
 ################ Control: Setup ################
