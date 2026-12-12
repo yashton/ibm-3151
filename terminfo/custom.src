@@ -1,0 +1,62 @@
+ibm3151-mods|IBM 3151 with all modifications,
+## Values read from the control commands for my setup:
+### Control 1 '\E 7@^D'
+### Control 2 '\E!7)J^D'
+### Control 3 '\E"7,0^D'
+### Control 4 '\E#7H^D'
+### Control 5 '\E$7/;0\136^D'
+### Control 6 '\E%7/##A^D'
+### Control 7 '\E&7 /@^D'
+	key_clear@,
+	key_ppage=\EL^D,
+	key_eol@,
+	key_npage=\EI,
+	set2_des_seq=\E<B,
+	use=ibm3151-s,
+	use=ibm3151+extended,
+	use=ibm3151+attn+eot,
+	use=ibm3151-8bit,
+
+ibm3151-25w-mods|IBM 3151 with all modifications,
+	use=ibm3151-mods,
+	use=ibm3151-25w,
+
+
+ibm3151+extended|IBM3151 non-standard control codes,
+	enter_transparent=^P^B,
+	exit_transparent=^P^C,
+	enable_oia_line=\E*:,
+	disble_oia_line=\E*;,
+	read_cursor_address=\E5,
+	read_status=\E6,
+	read_model=\E 6,
+	read_model_extended=\E"6,
+	read_terminal_id=\E!6,
+	read_control_1=\E 7,
+	read_control_2=\E!7,
+	read_control_3=\E"7,
+	read_control_4=\E#7,
+	read_control_5=\E$7,
+	read_control_6=\E%7,
+	read_control_7=\E&7,
+	read_page=\E8,
+	read_message=\E 8,
+	read_line=\E!8,
+	read_all=\E#8,
+	keyboard_lock=\E:,
+	keyboard_unlock=\E;,
+	begin_trace=\E :,
+	end_trace=\E ;,
+	clear_page=\EL,
+	clear_all=\E!L,
+	next_line=\EM,
+	forward_index=\E M,
+	reverse_index=\E!M,
+	cancel=\ES,
+	default_function_keys=\E t,
+	exit_blink_mode=\E4;b
+	exit_bold_mode=\E47b,
+	exit_reverse_mode=\E4>b
+	use=ibm3151,
+
+

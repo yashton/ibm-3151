@@ -1,59 +1,3 @@
-ibm3151+extended|IBM3151 non-standard control codes,
-	enter_transparent=^P^B,
-	exit_transparent=^P^C,
-	enable_oia_line=\E*:,
-	disble_oia_line=\E*;,
-	read_cursor_address=\E5,
-	read_status=\E6,
-	read_model=\E 6,
-	read_model_extended=\E"6,
-	read_terminal_id=\E!6,
-	read_control_1=\E 7,
-	read_control_2=\E!7,
-	read_control_3=\E"7,
-	read_control_4=\E#7,
-	read_control_5=\E$7,
-	read_control_6=\E%7,
-	read_control_7=\E&7,
-	read_page=\E8,
-	read_message=\E 8,
-	read_line=\E!8,
-	read_all=\E#8,
-	keyboard_lock=\E:,
-	keyboard_unlock=\E;,
-	begin_trace=\E :,
-	end_trace=\E ;,
-	clear_page=\EL,
-	clear_all=\E!L,
-	next_line=\EM,
-	forward_index=\E M,
-	reverse_index=\E!M,
-	cancel=\ES,
-	default_function_keys=\E t,
-	use=ibm3151-mods,
-
-ibm3151-mods|IBM 3151 with all modifications,
-## Values read from the control commands for my setup:
-### Control 1 '\E 7@^D'
-### Control 2 '\E!7)J^D'
-### Control 3 '\E"7,0^D'
-### Control 4 '\E#7H^D'
-### Control 5 '\E$7/;0\136^D'
-### Control 6 '\E%7/##A^D'
-### Control 7 '\E&7 /@^D'
-	key_clear@,
-	key_ppage=\EL^D,
-	key_eol@,
-	key_npage=\EI,
-	smacs=\E<B\E>B,
-	rmacs=\E<@\E>A,
-	use=ibm3151+attn+eot,
-	use=ibm3151-s,
-
-ibm3151-25w-mods|IBM 3151 with all modifications,
-	use=ibm3151-mods,
-	use=ibm3151-25w,
-
 ibm3151|IBM 3151 display,
 	lines#24,
 	columns#80,
@@ -80,7 +24,6 @@ ibm3151|IBM 3151 display,
 	back_tab=\E2,
 	clear_all_tabs=\E 1,
 	set_tab=\E0,
-	clear_tab=\E1,
 	tab=^I,
 # Cursor control
 ## Original 80 wide version
@@ -108,45 +51,43 @@ ibm3151|IBM 3151 display,
 	clr_eos=\EJ,
 	scroll_forward=^J,
 # Charsets
-	enter_alt_charset_mode=\E<B\E>A,
-	exit_alt_charset_mode=\E<@\E>B,
-## ACS_RARROW    +\334    arrow pointing right
-## ACS_LARROW    ,\336    arrow pointing left
-## ACS_UARROW    -\322    arrow pointing up
-## ACS_DARROW    .\321    arrow pointing down
-## ACS_BLOCK     0\376    solid square block
-## ACS_DIAMOND   `\274    diamond
+	enter_alt_charset_mode=^O,
+	exit_alt_charset_mode=^N,
+## ACS_RARROW    +\134    arrow pointing right
+## ACS_LARROW    ,\136    arrow pointing left
+## ACS_UARROW    -\122    arrow pointing up
+## ACS_DARROW    .\121    arrow pointing down
+## ACS_BLOCK     0\176    solid square block
+## ACS_DIAMOND   `\i074    diamond
 ## ACS_CKBOARD   a        checker board (stipple)
-## ACS_DEGREE    f\060    degree symbol
-## ACS_PLMINUS   g\333    plus/minus
+## ACS_DEGREE    f\       degree symbol
+## ACS_PLMINUS   g\133    plus/minus
 ## ACS_BOARD     h        board of squares
-## ACS_LANTERN   i\047    lantern symbol
-## ACS_LRCORNER  j\352    lower right corner
-## ACS_URCORNER  k\353    upper right corner
-## ACS_ULCORNER  l\354    upper left corner
-## ACS_LLCORNER  m\355    lower left corner
-## ACS_PLUS      n\356    large plus or crossover
-## ACS_S1        o\057    scan line 1
-## ACS_S3        p\055    scan line 3
-## ACS_HLINE     q\361    horizontal line
+## ACS_LANTERN   i\       lantern symbol
+## ACS_LRCORNER  j\152    lower right corner
+## ACS_URCORNER  k\153    upper right corner
+## ACS_ULCORNER  l\154    upper left corner
+## ACS_LLCORNER  m\155    lower left corner
+## ACS_PLUS      n\156    large plus or crossover
+## ACS_S1        o        scan line 1
+## ACS_S3        p        scan line 3
+## ACS_HLINE     q\161    horizontal line
 ## ACS_S7        r        scan line 7
-## ACS_S9        s\300    scan line 9
-## ACS_LTEE      t\364    tee pointing right
-## ACS_RTEE      u\365    tee pointing left
-## ACS_BTEE      v\366    tee pointing up
-## ACS_TTEE      w\367    tee pointing down
-## ACS_VLINE     x\370    vertical line
+## ACS_S9        s\100    scan line 9
+## ACS_LTEE      t\164    tee pointing right
+## ACS_RTEE      u\165    tee pointing left
+## ACS_BTEE      v\166    tee pointing up
+## ACS_TTEE      w\167    tee pointing down
+## ACS_VLINE     x\170    vertical line
 ## ACS_LEQUAL    y        less-than-or-equal-to
 ## ACS_GEQUAL    z        greater-than-or-equal-to
 ## ACS_PI        {        greek pi
 ## ACS_NEQUAL    |        not-equal
-## ACS_STERLING  }\043    UK pound sign
-## ACS_BULLET    ~\067    bullet
-	acs_chars=+\334\054\336-\322.\321\060\376`\274f\060g\333i\047j\352k\353l\354m\355n\356o\057p\055q\361s\300t\364u\365v\366w\367x\370\175\043\176\067,
-	set0_des_seq=\E<@,
-	set1_des_seq=\E<A,
-	set2_des_seq=\E<B,
-
+## ACS_STERLING  }        UK pound sign
+## ACS_BULLET    ~        bullet
+	acs_chars=+\334\054\336-\322.\321\060\376`\274g\333i\047j\352k\353l\354m\355n\356q\361s\300t\364u\365v\366w\367x\370,
+	set0_des_seq=^O,
+	set1_des_seq=^N,
 
 # Character attributes
 ## \E4 set character attribute
@@ -183,11 +124,8 @@ ibm3151|IBM 3151 display,
 ## Sets all attributes to default 0
 	exit_attribute_mode=\E4@,
 	enter_blink_mode=\E4$a,
-	exit_blink_mode=\E4;b
 	enter_bold_mode=\E4(a,
-	exit_bold_mode=\E47b,
 	enter_reverse_mode=\E4\041a,
-	exit_reverse_mode=\E4>b
 	enter_secure_mode=\E40a,
 ## Standout mode is reverse video
 	enter_standout_mode=\E4\041a,
@@ -198,7 +136,7 @@ ibm3151|IBM 3151 display,
 	prtr_off=^P^T,
 	prtr_on=^P^R,
 	print_screen=\E W,
-# Initialization
+# Initialization, reset terminal and set the required options using set control sequences
 	reset_2string=\E S$<1000>\E 9@\E!99Z\E"9.O\E#9E,
 # Clears all, sets tab stops every 8
 	init_2string=\E!L\EY (\E0\EY 0\E0\EY 8\E0\EY @\E0\EY H\E0\EY P\E0\EY X\E0\EY `\E0\EY h\E0\EH,
@@ -281,6 +219,92 @@ ibm3151|IBM 3151 display,
 	key_f39=\E!o^C,
 ## Jump Partition (PF1)
 	key_move=\E"A,
+
+ibm3151+latin|IBM3151 with ISO-8859-1 characters from the DEC catridge,
+	init_3string=\E<@\E>B,
+	enter_alt_charset_mode=\E<A,
+	exit_alt_charset_mode=\E<@,
+	use=ibm3151,
+
+ibm3151-8bit+latin|IBM3151 with ISO-8859-1 characters from the DEC cartridge,
+# Charsets
+	init_3string=\E<@\E>B,
+	enter_alt_charset_mode=\E<B\E>A,
+	exit_alt_charset_mode=\E<@\E>B,
+## ACS_RARROW    +\334    arrow pointing right
+## ACS_LARROW    ,\336    arrow pointing left
+## ACS_UARROW    -\322    arrow pointing up
+## ACS_DARROW    .\321    arrow pointing down
+## ACS_BLOCK     0\376    solid square block
+## ACS_DIAMOND   `\274    diamond
+## ACS_CKBOARD   a        checker board (stipple)
+## ACS_DEGREE    f\060    degree symbol
+## ACS_PLMINUS   g\333    plus/minus
+## ACS_BOARD     h        board of squares
+## ACS_LANTERN   i\047    lantern symbol
+## ACS_LRCORNER  j\352    lower right corner
+## ACS_URCORNER  k\353    upper right corner
+## ACS_ULCORNER  l\354    upper left corner
+## ACS_LLCORNER  m\355    lower left corner
+## ACS_PLUS      n\356    large plus or crossover
+## ACS_S1        o\057    scan line 1
+## ACS_S3        p\055    scan line 3
+## ACS_HLINE     q\361    horizontal line
+## ACS_S7        r        scan line 7
+## ACS_S9        s\300    scan line 9
+## ACS_LTEE      t\364    tee pointing right
+## ACS_RTEE      u\365    tee pointing left
+## ACS_BTEE      v\366    tee pointing up
+## ACS_TTEE      w\367    tee pointing down
+## ACS_VLINE     x\370    vertical line
+## ACS_LEQUAL    y        less-than-or-equal-to
+## ACS_GEQUAL    z        greater-than-or-equal-to
+## ACS_PI        {        greek pi
+## ACS_NEQUAL    |        not-equal
+## ACS_STERLING  }\043    UK pound sign
+## ACS_BULLET    ~\067    bullet
+	acs_chars=+\334\054\336-\322.\321\060\376`\274f\060g\333i\047j\352k\353l\354m\355n\356o\057p\055q\361s\300t\364u\365v\366w\367x\370\175\043\176\067,
+	set0_des_seq=\E<@,
+	set1_des_seq=\E<A,
+	set2_des_seq=\E<B,
+	use=ibm3151-8bit,
+
+ibm3151-8bit|IBM3151 in 8-bit character mode,
+## ACS_RARROW    +\334    arrow pointing right
+## ACS_LARROW    ,\336    arrow pointing left
+## ACS_UARROW    -\322    arrow pointing up
+## ACS_DARROW    .\321    arrow pointing down
+## ACS_BLOCK     0\376    solid square block
+## ACS_DIAMOND   `\274    diamond
+## ACS_CKBOARD   a        checker board (stipple)
+## ACS_DEGREE    f\060    degree symbol
+## ACS_PLMINUS   g\333    plus/minus
+## ACS_BOARD     h        board of squares
+## ACS_LANTERN   i\047    lantern symbol
+## ACS_LRCORNER  j\352    lower right corner
+## ACS_URCORNER  k\353    upper right corner
+## ACS_ULCORNER  l\354    upper left corner
+## ACS_LLCORNER  m\355    lower left corner
+## ACS_PLUS      n\356    large plus or crossover
+## ACS_S1        o\057    scan line 1
+## ACS_S3        p\055    scan line 3
+## ACS_HLINE     q\361    horizontal line
+## ACS_S7        r        scan line 7
+## ACS_S9        s\300    scan line 9
+## ACS_LTEE      t\364    tee pointing right
+## ACS_RTEE      u\365    tee pointing left
+## ACS_BTEE      v\366    tee pointing up
+## ACS_TTEE      w\367    tee pointing down
+## ACS_VLINE     x\370    vertical line
+## ACS_LEQUAL    y        less-than-or-equal-to
+## ACS_GEQUAL    z        greater-than-or-equal-to
+## ACS_PI        {        greek pi
+## ACS_NEQUAL    |        not-equal
+## ACS_STERLING  }\043    UK pound sign
+## ACS_BULLET    ~\067    bullet
+	acs_chars=+\334\054\336-\322.\321\060\376`\274g\333j\352k\353l\354m\355n\356q\361s\300t\364u\365v\366w\367x\370,
+	set0_des_seq=\E<@,
+	set1_des_seq=\E<A,
 
 ibm3151-s|IBM 3151 with status,
     has_status_line,
@@ -441,9 +465,9 @@ ibm3151+attn|IBM 3151 display with print and reset attention,
 # Trace (Ctrl + Print)
 	key_sprint=\E W^C,
 # Print Line
-	key_redo=\EU^C,
+	key_f40=\EU^C,
 # Print Msg
-	key_sredo=\EV^C,
+	key_f41=\EV^C,
 # Reset key
 	key_cancel=\E!z^C,
 	use=ibm3151,
@@ -452,8 +476,8 @@ ibm3151+attn+eot|IBM 3151 display with print and reset attention using EOT as LT
     init_3string=\E)\072\E(\072,
 	key_print=\EW^D,
 	key_sprint=\E W^D,
-	key_redo=\EU^D,
-	key_sredo=\EV^D,
+	key_f40=\EU^D,
+	key_f41=\EV^D,
 	key_cancel=\E!z^D,
 	use=ibm3151+eot,
 
@@ -461,7 +485,7 @@ ibm3151+attn+cr|IBM 3151 display with print and reset attention using CR as LTA,
     init_3string=\E)\072\E(\072,
 	key_print=\EW\r,
 	key_sprint=\E W\r,
-	key_redo=\EU\r,
-	key_sredo=\EV\r,
+	key_f40=\EU\r,
+	key_f41=\EV\r,
 	key_cancel=\E!z\r,
 	use=ibm3151+cr,
