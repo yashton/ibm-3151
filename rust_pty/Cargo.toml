@@ -1,0 +1,8 @@
+[package]
+name = "rust_pty"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+rustix-openpty = "0.2.0"
+utf8-chars = "3.0.7"
