@@ -21,7 +21,6 @@ ibm3151-25w-mods|IBM 3151 with all modifications,
 	use=ibm3151-mods,
 	use=ibm3151-25w,
 
-
 ibm3151+extended|IBM3151 non-standard control codes,
 	enter_transparent=^P^B,
 	exit_transparent=^P^C,
@@ -58,5 +57,3 @@ ibm3151+extended|IBM3151 non-standard control codes,
 	exit_bold_mode=\E47b,
 	exit_reverse_mode=\E4>b
 	use=ibm3151,
-
-

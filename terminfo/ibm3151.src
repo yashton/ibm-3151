@@ -139,7 +139,7 @@ ibm3151|IBM 3151 display,
 # Initialization, reset terminal and set the required options using set control sequences
 	reset_2string=\E S$<1000>\E 9@\E!99Z\E"9.O\E#9E,
 # Clears all, sets tab stops every 8
-	init_2string=\E!L\EY (\E0\EY 0\E0\EY 8\E0\EY @\E0\EY H\E0\EY P\E0\EY X\E0\EY `\E0\EY h\E0\EH,
+	init_2string=\E!L\EY (\E0\EY 0\E0\EY 8\E0\EY @\E0\EY H\E0\EY P\E0\EY X\E0\EY `\E0\EY h\E0\EH\E>A\E<@,
 ## This is the current values from querying the system.
 # Keys
 ## Insert (navigation top left)
