@@ -12,11 +12,11 @@ struct Translator {
 }
 
 impl Translator {
-    const to_latin: [u8; 3] = [0x1b, b'>', b'B'];
-    const to_symbol: [u8; 3] = [0x1b, b'>', b'A'];
+    const TO_LATIN: [u8; 3] = [0x1b, b'>', b'B'];
+    const TO_SYMBOL: [u8; 3] = [0x1b, b'>', b'A'];
 
     fn reset(&mut self) -> impl Iterator<Item=u8> {
-        Translator::to_symbol.into_iter()
+        Translator::TO_SYMBOL.into_iter()
     }
 
     fn to_terminal(&mut self, point: char) -> Box<dyn Iterator<Item=u8>> {
@@ -28,7 +28,7 @@ impl Translator {
                     let once: iter::Once<u8> = iter::once(*byte);
                     if self.latin_mode {
                         self.latin_mode = false;
-                        Box::new(Translator::to_symbol.into_iter().chain(once))
+                        Box::new(Translator::TO_SYMBOL.into_iter().chain(once))
                     } else {
                         Box::new(once)
                     }
@@ -37,7 +37,7 @@ impl Translator {
                     Ok(byte) => {
                         let once: iter::Once<u8> = iter::once(byte);
                         if !self.latin_mode {
-                            Box::new(Translator::to_latin.into_iter().chain(once))
+                            Box::new(Translator::TO_LATIN.into_iter().chain(once))
                         } else {
                             Box::new(once)
                         }
