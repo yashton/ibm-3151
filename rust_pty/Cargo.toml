@@ -1,8 +1,15 @@
 [package]
-name = "rust_pty"
+name = "ibm_pty"
 version = "0.1.0"
 edition = "2024"
 
 [dependencies]
 rustix-openpty = "0.2.0"
-utf8-chars = "3.0.7"
+# utf8-chars = "3.0.7"
+tokio = { version = "1", features = ["full"] }
+utf8-tokio = "0.3.0"
+tokio-util = { version = "0.7.20", features = ["codec"] }
+rust-pty = "0.6.1"
+futures = "0.3.34"
+# tokio-stream = "0.1"
+# tokio-file-unix = "0.6.0"
