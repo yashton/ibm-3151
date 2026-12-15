@@ -9,3 +9,7 @@ tokio-util = { version = "0.7.20", features = ["codec"] }
 utf8-tokio = "0.3.0"
 futures = "0.3.34"
 rust-pty = "0.6.1"
+termios = "0.3.3"
+crossterm = { version = "0.29.0", features = ["event-stream", "filedescriptor", "serde"] }
+termini = "1.0.0"
+rustix = "1.1.6"
