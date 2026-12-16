@@ -166,33 +166,6 @@ ibm_to_unicode = {
     0xFE:     0x2588, #         FULL BLOCK
 }
 
-alternate = False
-def convert_to_ibm(unicode):
-    global alternate
-    for char in unicode:
-        point = ord(char)
-        # C0, ASCII, and C1
-        if point < 0xA0 or point == 0xFF:
-            yield point
-        elif point in unicode_to_ibm:
-            if alternate:
-                alternate = False
-                yield from b'\x1b>A'
-            yield unicode_to_ibm[point]
-        elif point < 0xFF:
-            if not alternate:
-                alternate = True
-                yield from b'\x1b>B'
-            yield point
-        else:
-            yield 0x1a
-
-def convert_to_unicode(byte):
-    if byte < 0xA0 or byte == 0xFF:
-        return chr(byte)
-    else:
-        return chr(ibm_to_unicode.get(byte, 0xFFFD))
-
 class Translator():
     def __init__(self, log_ibm_in, log_ibm_out, log_pty_in, log_pty_out):
         if log_ibm_in:
@@ -211,11 +184,37 @@ class Translator():
             self.log_pty_out = open(log_pty_out, "w")
         else:
             self.log_pty_out = None
-        
+        self.alternate = False
+
+    def convert_to_ibm(self, unicode):
+        for char in unicode:
+            point = ord(char)
+            # C0, ASCII, and C1
+            if point < 0xA0 or point == 0xFF:
+                yield point
+            elif point in unicode_to_ibm:
+                if self.alternate:
+                    self.alternate = False
+                    yield from b'\x1b>A'
+                yield unicode_to_ibm[point]
+            elif point < 0xFF:
+                if not self.alternate:
+                    self.alternate = True
+                    yield from b'\x1b>B'
+                yield point
+            else:
+                yield 0x1a
+
+    def convert_to_unicode(self, byte):
+        if byte < 0xA0 or byte == 0xFF:
+            return chr(byte)
+        else:
+            return chr(ibm_to_unicode.get(byte, 0xFFFD))
+
     def to_terminal(self, fd):
         with os.fdopen(fd, encoding="utf-8", closefd=False, newline='') as f:
             data = f.read(1024)
-            converted = bytes(convert_to_ibm(data))
+            converted = bytes(self.convert_to_ibm(data))
             if self.log_ibm_in:
                 self.log_ibm_in.write(data)
                 self.log_ibm_in.flush()
@@ -226,7 +225,7 @@ class Translator():
 
     def from_terminal(self, fd):
         data = os.read(fd, 1024)
-        stream = ''.join(convert_to_unicode(byte) for byte in data)
+        stream = ''.join(self.convert_to_unicode(byte) for byte in data)
         if self.log_pty_in:
             self.log_pty_in.write(data)
             self.log_pty_in.flush()
