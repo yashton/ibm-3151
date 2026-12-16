@@ -1,0 +1,17 @@
+[build-system]
+requires = ["hatchling >= 1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ibm3151"
+version = "1.0.0"
+authors = [
+  {name = "Ashton Snelgrove", email = "ashton@snelgrove.science"}
+]
+description = "Scripts for testing and interacting with the IBM 3151 terminal"
+dependencies = [
+  "pyserial"
+]
+
+[project.scripts]
+ibm_pty = "ibm3151:ibm_pty"
