@@ -118,7 +118,7 @@ impl IbmCodec {
             ('\u{27E7}',     0xC7), //         MATHEMATICAL RIGHT WHITE SQUARE BRACKET
             ('\u{237F}',     0xC8), //         VERTICAL LINE WITH MIDDLE DOT
             ('\u{E0C9}',     0xC9), //
-            ('\u{2973}',     0xCA), //         LEFTWARDS ARROW ABOVE TILDE OPERATOR
+            ('\u{2B73}',     0xCA), //         LEFTWARDS ARROW ABOVE TILDE OPERATOR
             ('\u{21B4}',     0xCB), //         RIGHTWARDS ARROW WITH CORNER DOWNWARDS
             ('\u{E0CC}',     0xCC), //
             ('\u{E0CD}',     0xCD), //
@@ -130,12 +130,14 @@ impl IbmCodec {
             ('\u{25BE}',     0xD3), //         BLACK DOWN-POINTING SMALL TRIANGLE
             ('\u{0E3F}',     0xD4), //         THAI CURRENCY SYMBOL BAHT
             ('\u{20AC}',     0xD5), //         EURO SIGN
+            ('\u{2017}',     0xD6), //         DOUBLE LOW LINE
             ('\u{25BA}',     0xD7), //         BLACK RIGHT-POINTING POINTER
             ('\u{25E2}',     0xD8), //         BLACK LOWER RIGHT TRIANGLE
             ('\u{2021}',     0xD9), //         DOUBLE DAGGER
             ('\u{00A4}',     0xDA), //         CURRENCY SIGN
             ('\u{00B1}',     0xDB), //         PLUS-MINUS SIGN
             ('\u{2B95}',     0xDC), //         RIGHTWARDS BLACK ARROW
+            ('\u{E0DD}',     0xDD), //
             ('\u{2B05}',     0xDE), //         LEFTWARDS BLACK ARROW
             ('\u{25AE}',     0xDF), //         BLACK VERTICAL RECTANGLE
             ('\u{2080}',     0xE0), //         SUBSCRIPT ZERO
@@ -199,7 +201,7 @@ impl IbmCodec {
             (0xC7u8,     '\u{27E7}'), //         MATHEMATICAL RIGHT WHITE SQUARE BRACKET
             (0xC8u8,     '\u{237F}'), //         VERTICAL LINE WITH MIDDLE DOT
             (0xC9u8,     '\u{E0C9}'), //
-            (0xCAu8,     '\u{2973}'), //         LEFTWARDS ARROW ABOVE TILDE OPERATOR
+            (0xCAu8,     '\u{2B73}'), //         LEFTWARDS ARROW ABOVE TILDE OPERATOR
             (0xCBu8,     '\u{21B4}'), //         RIGHTWARDS ARROW WITH CORNER DOWNWARDS
             (0xCCu8,     '\u{E0CC}'), //
             (0xCDu8,     '\u{E0CD}'), //
@@ -211,12 +213,14 @@ impl IbmCodec {
             (0xD3u8,     '\u{25BE}'), //         BLACK DOWN-POINTING SMALL TRIANGLE
             (0xD4u8,     '\u{0E3F}'), //         THAI CURRENCY SYMBOL BAHT
             (0xD5u8,     '\u{20AC}'), //         EURO SIGN
+            (0xD6u8,     '\u{2017}'), //         DOUBLE LOW LINE
             (0xD7u8,     '\u{25BA}'), //         BLACK RIGHT-POINTING POINTER
             (0xD8u8,     '\u{25E2}'), //         BLACK LOWER RIGHT TRIANGLE
             (0xD9u8,     '\u{2021}'), //         DOUBLE DAGGER
             (0xDAu8,     '\u{00A4}'), //         CURRENCY SIGN
             (0xDBu8,     '\u{00B1}'), //         PLUS-MINUS SIGN
             (0xDCu8,     '\u{2B95}'), //         RIGHTWARDS BLACK ARROW
+            (0xDDu8,     '\u{E0DD}'), //
             (0xDEu8,     '\u{2B05}'), //         LEFTWARDS BLACK ARROW
             (0xDFu8,     '\u{25AE}'), //         BLACK VERTICAL RECTANGLE
             (0xE0u8,     '\u{2080}'), //         SUBSCRIPT ZERO
