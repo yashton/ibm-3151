@@ -461,15 +461,15 @@ ibm3151+etx|IBM 3151 display using ETX as LTA,
 ibm3151+attn|IBM 3151 display with print and reset attention,
     init_3string=\E)\072\E(\072,
 # Print
-	key_print=\EW^C,
+	key_print=\EW\r,
 # Trace (Ctrl + Print)
-	key_sprint=\E W^C,
+	key_sprint=\E W\r,
 # Print Line
-	key_f40=\EU^C,
+	key_f40=\EU\r,
 # Print Msg
-	key_f41=\EV^C,
+	key_f41=\EV\r,
 # Reset key
-	key_cancel=\E!z^C,
+	key_cancel=\E!z\r,
 	use=ibm3151,
 
 ibm3151+attn+eot|IBM 3151 display with print and reset attention using EOT as LTA,
@@ -488,4 +488,4 @@ ibm3151+attn+etx|IBM 3151 display with print and reset attention using ETX as LT
 	key_f40=\EU^C,
 	key_f41=\EV^C,
 	key_cancel=\E!z^C,
-	use=ETX +etx,
+	use=ibm3151+etx,
