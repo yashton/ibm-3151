@@ -1,614 +1,599 @@
-struct Character;
-impl IbmMessage for Character {
-
+pub Charbank {
+    G0,
+    G1
 }
 
-struct Unknown;
-impl IbmMessage for Unknown {
-
-}
-
-struct ReadControl1Response {
-    mode: ConfigOperatingMode,
-    machine: ConfigMachineMode,
-
+pub struct MessageCodec {
+    lta: LTA,
+    insert: InsertMode
 };
-impl IbmMessage for ReadControl1Response {
-    const PREFIX [u8; 3] = b'\x1b 7';
-    fn decode(&mut self, r: &mut BytesMut) -> io::Result<Option<&[u8]>> {
+
+impl Decoder for MessageCodec {
+    type Item = IbmMessage;
+    type Error = Error;
+    fn decode(&mut self, buf: &mut BytesMut) -> Result<Option<Self::Item>, Self::Error> {
+        let avail = buf.len();
+        if buf.len() == 0 {
+            buf.reserve(1);
+            Ok(None)
+        } else match buf[0] {
+            b'\x1b' => self.decode_escape(buf)
+            _ => buf.advance(1); buf.reserve(1); Character(buf[0])
+        }
+    }
+
+    fn decode_escape(&self, buf: &mut BytesMut) -> Results<Option<Self::Item>, Self::Error> {
+        if buf.len() == 1 {
+            avail.reserve(2);
+            return Ok(None)
+        }
+
+        match buf[1] {
+            b'0' => buf.advance(2); Ok(SetTab),
+            b'1' => buf.advance(2); Ok(ClearTab),
+            b'2' => buf.advance(2); Ok(BackTab),
+            b'3' => self.decode_set_field_attribute(buf),
+            b'4' => self.decode_set_character_attribute(buf),
+            b'6' => self.decode_read_status(buf),
+            b'8' => self.decode_lta_attn(2, SendPage),
+            b'A' => buf.advance(2); Ok(CursorUp),
+            b'B' => buf.advance(2); Ok(CursorDown),
+            b'C' => buf.advance(2); Ok(CursorRight),
+            b'D' => buf.advance(2); Ok(CursorLeft),
+            b'E' => buf.advance(2); Ok(WriteSendMark),
+            b'H' => buf.advance(2); Ok(CursorHome),
+            b'I' => buf.advance(2); Ok(EraseEOL),
+            b'J' => buf.advance(2); Ok(EraseEOP),
+            b'K' => buf.advance(2); Ok(EraseInput),
+            b'L' => self.decode_lta_attn(2, buf, Clear),
+            b'M' => buf.advance(2); Ok(NextLine),
+            b'N' => buf.advance(2); Ok(InsertLine),
+            b'O' => buf.advance(2); Ok(DeleteLine),
+            b'P' => buf.decode_insert(buf),
+            b'Q' => buf.advance(2); Ok(Delete),
+            b'S' => buf.advance(2); Ok(Cancel), ,
+            b'U' => self.decode_lta_attn(2, buf, PrintLineAttention),
+            b'V' => self.decode_lta_attn(2, buf, PrintMsgAttention),
+            b'W' => self.decode_lta_attn(2, buf, PrintAttention),
+            b'X' => self.decode_buffer_address(buf),
+            b'x' => self.decode_extended_buffer_address(buf),
+            b'Y' => self.decode_cursor_address(buf),
+            b'y' => self.decode_extended_cursor_address(buf),
+            b'a' => self.decode_func_key(2, buf, F1)),
+            b'b' => self.decode_func_key(2, buf, F2)),
+            b'c' => self.decode_func_key(2, buf, F3)),
+            b'd' => self.decode_func_key(2, buf, F4)),
+            b'e' => self.decode_func_key(2, buf, F5)),
+            b'f' => self.decode_func_key(2, buf, F6)),
+            b'g' => self.decode_func_key(2, buf, F7)),
+            b'h' => self.decode_func_key(2, buf, F8)),
+            b'i' => self.decode_func_key(2, buf, F9)),
+            b'j' => self.decode_func_key(2, buf, F10)),
+            b'k' => self.decode_func_key(2, buf, F11)),
+            b'l' => self.decode_func_key(2, buf, F12)),
+            b' ' => self.decode_escape_space(buf),
+            b'!' => self.decode_escape_exclamation(buf),
+            b'"' => self.decode_escape_dquote(buf),
+            b'&' => self.decode_escape_ampersand(buf),
+            b'#' => self.decode_escape_hash(buf),
+            b'%' => self.decode_escape_percent(buf),
+            b'$' => self.decode_escape_dollar(buf),
+            b'>' => self.decode_charset(Charbank::G0, buf),
+            b'<' => self.decode_charset(Charbank::G1, buf),
+            _ => buf.advance(1); Escape(buf[0])
+        }
+    }
+
+    fn decode_charset(&self, bank: Charbank, buf: &mut BytesMut) -> Results<Option<Self::Item>, Self::Error> {
+        if buf.len() == 2 {
+            avail.reserve(3);
+            Ok(None)
+        } else {
+            match buf[2] {
+                b'@': buf.advance(3); Ok(SetCharbank(bank, Charset::ASCII)),
+                b'A': buf.advance(3); Ok(SetCharbank(bank, Charset::Graphics)),
+                b'B': buf.advance(3); Ok(SetCharbank(bank, Charset::ISO))
+                _: buf.advance(1); Ok(Character(buf[0]))
+            }
+        }
+    }
+
+    fn decode_insert(&self, buf: &mut BytesMut) -> Results<Option<Self::Item>, Self::Error> {
+        match self.insert_mode {
+            Mode => {
+                if buf.len() < 3 {
+                    buf.reserve(3);
+                    Ok(None)
+                } else {
+                    buf.advance(3);
+                    Ok(Insert(buf[0]))
+                }
+            },
+            Character => {
+                if buf.len() < 4 {
+                    buf.reserve(4);
+                    Ok(None)
+                } else buf[2:3] == b' \x08' {
+                    buf.advance(4);
+                    Ok(InsertKey)
+                } else {
+                    buf.advance(1);
+                    Ok(Character(buf[0]))
+                }
+            }
+        }
+    }
+
+    fn decode_set_field_attribute(&self, buf: &mut BytesMut) -> Results<Option<Self::Item>, Self::Error> {
+        if buf.len() < 4 {
+            buf.reserve(4);
+            Ok(None)
+        } else {
+            let pa1 = buf[2] as SetAttributeParam;
+            let pa2 = buf[3] as SetFieldAttributeParam;
+            buf.advance(4);
+            Ok(SetFieldAttribute(pa1.display, pa1.intensity, pa1.blink,
+                                  pa1.underline, pa1.video,
+                                  pa2.numeric, pa2.protected, pa2.modified_tag))
+        }
+    }
+
+    fn decode_set_field_attribute(&self, buf: &mut BytesMut) -> Results<Option<Self::Item>, Self::Error> {
+        if buf.len() < 3 {
+            buf.reserve(3);
+            Ok(None)
+        } else {
+            let pa1 = buf[2] as SetAttributeParam;
+            buf.advance(3);
+            Ok(SetCharacterAttribute(pa1.display, pa1.intensity, pa1.blink,
+                                      pa1.underline, pa1.video)
+        }
+    }
+
+    fn decode_lta_attn(&self, len: u8, &mut BytesMut, wrap: Self::Item) -> Results<Option<Self::Item>, Self::Error> {
+        if buf.len() < len+1 {
+            buf.reserve(len+1);
+            Ok(None)
+        } else match buf[len] {
+            self.LTA => buf.advance(len+1); Ok(wrap()),
+            _ => buf.advance(1); Ok(Character(buf[0]))
+        }
+    }
+
+    fn decode_func_key(&self, len: u8, &mut BytesMut, wrap: FunctionKey) -> Results<Option<Self::Item>, Self::Error> {
+        self.decode_lta_attn(len, FunctionKeyAttn(wrap))
+    }
+
+    fn decode_buffer_address(&self, buf: &mut BytesMut) -> Results<Option<Self::Item>, Self::Error> {
+        buf.advance(4);
+        Ok(None)
+    }
+
+    fn decode_cursor_address(&self, buf: &mut BytesMut) -> Results<Option<Self::Item>, Self::Error> {
+        buf.advance(4);
+        Ok(None)
+    }
+    fn decode_extended_buffer_address(&self, buf: &mut BytesMut) -> Results<Option<Self::Item>, Self::Error> {
+        buf.advance(6);
+        Ok(None)
+    }
+    fn decode_extended_cursor_address(&self, buf: &mut BytesMut) -> Results<Option<Self::Item>, Self::Error> {
+
+        buf.advance(6);
+        Ok(None)
+    }
+
+    fn decode_host_partion(&self, buf: &mut BytesMut) -> Results<Option<Self::Item>, Self::Error>  {
+        buf.advance(4);
+        Ok(None)
+        // SelectHostPartition {
+    }
+
+    fn decode_read_model(&self, buf: &mut BytesMut) -> Results<Option<Self::Item>, Self::Error>  {
+        buf.advance(5);
+        Ok(None)
+    }
+
+    fn decode_extended_model(&self, buf: &mut BytesMut) -> Results<Option<Self::Item>, Self::Error>  {
+        buf.advance(9);
+        Ok(None)
+    }
+
+    fn decode_read_status(&self, buf: &mut BytesMut) -> Results<Option<Self::Item>, Self::Error> {
+        if buf.len() < 4 {
+            buf.reserve(4);
+            Ok(None)
+        } else {
+            let pa1 = buf[2] as ReadStatusParam1;
+            let pa2 = buf[3] as ReadStatusParam2;
+            buf.advance(4);
+            Ok(ReadStatus(pa1.buffer_overrun,
+                            pa1.parity_error,
+                            pa1.command_error,
+                            pa2.printing,
+                            pa2.dtr,
+                            pa2.connection))
+        }
+    }
+
+    fn decode_escape_hash(&self, buf: &mut BytesMut) -> Results<Option<Self::Item>, Self::Error> {
+        if buf.len() < 3 {
+            avail.reserve(3);
+            Ok(None)
+        } else match buf[2] {
+            b';' => buf.advance(3); Ok(DisplayHostMessage),
+            b':' => buf.advance(3); Ok(DisplayMachineStatus),
+            b'7' => self.decode_control4(buf),
+            _ => buf.advance(1); Ok(Character(buf[0]))
+        }
+    }
+
+    fn decode_escape_dollar(&self, buf: &mut BytesMut) -> Results<Option<Self::Item>, Self::Error> {
+        if buf.len() < 3 {
+            avail.reserve(3);
+            Ok(None)
+        } else match buf[2] {
+            b'7' => self.decode_control5(buf),
+            _ => buf.advance(1); Ok(Character(buf[0]))
+        }
+    }
+
+    fn decode_escape_percent(&self, buf: &mut BytesMut) -> Results<Option<Self::Item>, Self::Error> {
+        if buf.len() < 3 {
+            avail.reserve(3);
+            Ok(None)
+        } else match buf[2] {
+            b'7' => self.decode_control6(buf),
+            _ => buf.advance(1); Ok(Character(buf[0]))
+        }
+    }
+
+    fn decode_escape_ampersand(&self, buf: &mut BytesMut) -> Results<Option<Self::Item>, Self::Error> {
+        if buf.len() < 3 {
+            avail.reserve(3);
+            Ok(None)
+        } else match buf[2] {
+            b'7' => self.decode_control7(buf),
+            _ => buf.advance(1); Ok(Character(buf[0]))
+        }
+    }
+
+    fn decode_escape_exclamation(&self, buf: &mut BytesMut) -> Results<Option<Self::Item>, Self::Error> {
+        if buf.len() < 3 {
+            avail.reserve(3);
+            Ok(None)
+        } else match buf[2] {
+            b'6' => self.decode_terminal_id(buf),
+            b'7' => self.decode_control2(buf),
+            b'8' => self.decode_lta_attn(3, SendLine),
+            b'L' => buf.advance(3); Ok(ClearAll),
+            b'M' => buf.advance(3); Ok(ReverseIndex),
+            b'a' => self.decode_func_key(3, buf, F13)),
+            b'b' => self.decode_func_key(3, buf, F14)),
+            b'c' => self.decode_func_key(3, buf, F15)),
+            b'd' => self.decode_func_key(3, buf, F16)),
+            b'e' => self.decode_func_key(3, buf, F17)),
+            b'f' => self.decode_func_key(3, buf, F18)),
+            b'g' => self.decode_func_key(3, buf, F19)),
+            b'h' => self.decode_func_key(3, buf, F20)),
+            b'i' => self.decode_func_key(3, buf, F21)),
+            b'j' => self.decode_func_key(3, buf, F23)),
+            b'k' => self.decode_func_key(3, buf, F23)),
+            b'l' => self.decode_func_key(3, buf, F24)),
+            b'm' => self.decode_lat_attn(3, PA1Attention),
+            b'n' => self.decode_lat_attn(3, PA2Attention),
+            b'o' => self.decode_lat_attn(3, PA3Attention),
+            b'q' => self.decode_active_partition(buf)
+            b'z' =>  buf.advance(3); ResetKey,
+            _ => buf.advance(1); Ok(Character(buf[0]))
+        }
+    }
+
+    fn decode_escape_dquote(&self, buf: &mut BytesMut) -> Results<Option<Self::Item>, Self::Error> {
+        if buf.len() < 3 {
+            avail.reserve(3);
+            Ok(None)
+        } else match buf[2] {
+            b'6' => self.decode_extended_model(buf),
+            b'7' => self.decode_control3(buf),
+            b'A' => buf.advance(3); Ok(Jump),
+            b'a' => self.decode_func_key(3, buf, F25)),
+            b'b' => self.decode_func_key(3, buf, F26)),
+            b'c' => self.decode_func_key(3, buf, F27)),
+            b'd' => self.decode_func_key(3, buf, F28)),
+            b'e' => self.decode_func_key(3, buf, F29)),
+            b'f' => self.decode_func_key(3, buf, F30)),
+            b'g' => self.decode_func_key(3, buf, F31)),
+            b'h' => self.decode_func_key(3, buf, F33)),
+            b'i' => self.decode_func_key(3, buf, F33)),
+            b'j' => self.decode_func_key(3, buf, F34)),
+            b'k' => self.decode_func_key(3, buf, F35)),
+            b'l' => self.decode_func_key(3, buf, F36)),
+            _ => buf.advance(1); Ok(Character(buf[0])),
+        }
+    }
+
+    fn decode_escape_space(&self, buf: &mut BytesMut) -> Results<Option<Self::Item>, Self::Error>  {
+        if buf.len() < 3 {
+            avail.reserve(3);
+            Ok(None)
+        } else match buf[2] {
+            b'1' => buf.advance(3); Ok(ClearAllTabs),
+            b'6' => self.decode_read_model(buf),
+            b'7' => self.decode_control1(buf),
+            b'8' => self.decode_lta_attn(3, SendMessage),
+            b'M' => buf.advance(3); Ok(Index),
+            b'q' => self.decode_host_partion(buf),
+            b'W' => self.decode_lta_attn(2, PrintShiftKeyAttention),
+            _ => buf.advance(1); Ok(Character(buf[0])),
+        }
+    }
+
+    fn decode_control1(&self, buf: &mut BytesMut) -> Results<Option<Self::Item>, Self::Error> {
+        if buf.len() < 6 {
+            buf.reserve(6);
+            Ok(None)
+        } else {
+            buf.advance(6);
+            Ok(ReadControl1())
+        }
+    }
+    fn decode_control2(&self, buf: &mut BytesMut) -> Results<Option<Self::Item>, Self::Error> {
+        if buf.len() < 6 {
+            buf.reserve(6);
+            Ok(None)
+        } else {
+            buf.advance(6);
+            Ok(ReadControl2())
+        }
+    }
+
+    fn decode_control3(&self, buf: &mut BytesMut) -> Results<Option<Self::Item>, Self::Error> {
+        if buf.len() < 6 {
+            buf.reserve(6);
+            Ok(None)
+        } else {
+            buf.advance(6);
+            Ok(ReadControl3())
+        }
+
+    }
+
+    fn decode_control4(&self, buf: &mut BytesMut) -> Results<Option<Self::Item>, Self::Error> {
+        if buf.len() < 5 {
+            buf.reserve(5);
+            Ok(None)
+        } else {
+            buf.advance(5);
+            Ok(ReadControl4())
+        }
+    }
+
+    fn decode_control5(&self, buf: &mut BytesMut) -> Results<Option<Self::Item>, Self::Error> {
+        if buf.len() < 8 {
+            buf.reserve(8);
+            Ok(None)
+        } else match [y] {
+            self.lta => {
+                buf.advance(8)
+                Ok(ReadControl5())
+            },
+            _ => buf.advance(1); Character(buf[0]);
+        }
+
+    }
+
+    fn decode_control6(&self, buf: &mut BytesMut) -> Results<Option<Self::Item>, Self::Error> {
+        if buf.len() < 8 {
+            buf.reserve(8);
+            Ok(None)
+        } else match [y] {
+            self.lta => {
+                buf.advance(8)
+                Ok(ReadControl6())
+            },
+            _ => buf.advance(1); Character(buf[0]);
+        }
+    }
+
+    fn decode_control7(&self, buf: &mut BytesMut) -> Results<Option<Self::Item>, Self::Error> {
+        if buf.len() < 8 {
+            buf.reserve(8);
+            Ok(None)
+        } else match [y] {
+            self.lta => {
+                buf.advance(8)
+                Ok(ReadControl7())
+            },
+            _ => buf.advance(1); Character(buf[0]);
+        }
     }
 }
 
-struct ReadControl2Response{
-    forcing_insert_line: ConfigForcingInsert,
-    enter_key: ConfigEnterKeyFunc,
-    Configcrt_saver: ConfigCRTSaver,
-    Configoperator_transparent: ConfigOperatorTransparentMode,
-    return_key: ConfigReturnKeyChar,
-};
-impl IbmMessage for ReadControl2Response {
-    const PREFIX [u8; 3] = b'\x1b!7';
-    fn decode(&mut self, r: &mut BytesMut) -> io::Result<Option<&[u8]>> {
-    }
+enum Charset {
+    ASCII = 64,
+    ISO = 65
+    Graphics = 66
 }
 
-struct ReadControl3Response {
-    scroll_temporary: ConfigScroll,
-    line_wrap: ConfigLineWrap,
-    auto_lf: ConfigAutoLF,
-    ascii_lf_char: ConfigAsciiLFChar,
-    scroll_permanent: ConfigScroll,
-    insert: ConfigInsertType,
-    tab_key: ConfigTabKeyFunc,
-    return_key_func: ConfigReturnKeyFunc,
-};
-impl IbmMessage for ReadControl3Response {
-    const PREFIX [u8; 3] = b'\x1b"7';
-    fn decode(&mut self, r: &mut BytesMut) -> io::Result<Option<&[u8]>> {
-    }
+struct CommandError {
+    Fine = 0,
+    Error = 1
+    Undef1 = 2,
+    Undef2 = 3
 }
-
-struct ReadControl4Response {
-    send_key: ConfigSendFunc,
-    null_suppress: ConfigNullSuppress,
-    lock_keyboard: LockKeyboardMDT,
-    send_data: ConfigSendDataFormat,
-};
-impl IbmMessage for ReadControl4Response {
-    const PREFIX [u8; 3] = b'\x1b#7';
-    fn decode(&mut self, r: &mut BytesMut) -> io::Result<Option<&[u8]>> {
-    }
-}
-
-struct ReadControl5Response {
-    line_speed: ConfigLineSpeed,
-    interface: ConfigLineInterface,
-    word_length: ConfigWordLength,
-    parity: ConfigParity,
-    line_control: ConfigLineControl,
-    outbound_pacing: ConfigPacing,
-    inbound_pacing: ConfigPacing,
-    break: ConfigBreakSignal,
-};
-impl IbmMessage for ReadControl5Response {
-    const PREFIX [u8; 3] = b'\x1b$7';
-    fn decode(&mut self, r: &mut BytesMut) -> io::Result<Option<&[u8]>> {
-    }
-}
-
-struct ReadControl6Response {
-    line_speed: ConfigLineSpeed,
-    interface: ConfigLineInterface,
-    word_length: ConfigWordLength,
-    parity: ConfigParity,
-    outbound_pacing: ConfigPacing,
-    inbound_pacing: ConfigPacing,
-    inbound_passthrough: ConfigInboundPassthrough
-};
-impl IbmMessage for ReadControl6Response {
-    const PREFIX [u8; 3] = b'\x1b%7';
-    fn decode(&mut self, r: &mut BytesMut) -> io::Result<Option<&[u8]>> {
-    }
-}
-
-struct ReadControl7Response {
-    print_screen: bool,
-    no_time_fill_char: bool,
-    crlf_line_end: bool,
-    null_suppression: bool,
-    print_eol: bool,
-    printer_charset: ConfigPrinterCharset,
-    monitor_dtr: ConfigPrinterMonitor
-};
-impl IbmMessage for ReadControl7Response {
-    const PREFIX [u8; 3] = b'\x1b&7';
-    fn decode(&mut self, r: &mut BytesMut) -> io::Result<Option<&[u8]>> {
-    }
-}
-
-struct PrintShiftKeyAttention;
-impl IbmMessage for PrintShiftKeyAttention {
-    const PREFIX [u8; 3] = b'\x1b W';
-    fn decode(&mut self, r: &mut BytesMut) -> io::Result<Option<&[u8]>> {
-    }
-}
-
-struct ResetKey;
-impl IbmMessage for ResetKey {
-    const PREFIX [u8; 3] = b'\x1b!z';
-    fn decode(&mut self, r: &mut BytesMut) -> io::Result<Option<&[u8]>> {
-    }
-}
-
-enum ModelKeyboard {
-    WithNumericKeypad = 0,
-    WithoutNumericKeypad = 1
-}
-
-enum ModelCommunication {
-    RS232 = 0,
-    RS232_RS422 = 1
-}
-struct ReadModelResponse {
-    keyboard: ModelKeyboard,
-    communication: ModelCommunication
-};
-impl IbmMessage for ReadModelResponse {
-    const PREFIX [u8; 3] = b'\x1b 6';
-    fn decode(&mut self, r: &mut BytesMut) -> io::Result<Option<&[u8]>> {
-    }
-}
-
-enum ModelType {
-    Model11 = 5,
-    Model31 = 6
-}
-
-enum ModelLogicCard {
-    Stage1 = 0,
-    Stage2 = 1
-}
-
-enum ModelCartridge {
-    None = 0,
-    DEC = 2,
-    WYSE = 3
-}
-struct ExtendedReadModelResponse {
-    type: ModelType
-    logic_card: ModelLogicCard,
-    keyboard: ModelKeyboard,
-    cartridge: ModelCartridge,
-    communication: ModelCommuication,
-    microcode_version: u8
-};
-impl IbmMessage for ExtendedReadModelResponse {
-    const PREFIX [u8; 3] = b'\x1b"6';
-    fn decode(&mut self, r: &mut BytesMut) -> io::Result<Option<&[u8]>> {
-    }
-}
-
-struct ReadStatusResponse {
+struct ReadStatusParam1 (
+    #[6..=7] type: ParameterType,
+    #[5]
     buffer_overrun: bool,
+    #[4]
     parity_error: bool,
-    command_error: bool,
-    printing: bool,
-    dtr_off: bool,
-    local: bool
-};
-impl IbmMessage for ReadStatusResponse {
-    const PREFIX [u8; 2] = b'\x1b6';
-    fn decode(&mut self, r: &mut BytesMut) -> io::Result<Option<&[u8]>> {
-    }
-}
-
-struct ReadTerminalIDResponse {
-    id: [u8; 20]
-};
-impl IbmMessage for ReadTerminalIDResponse {
-    const PREFIX [u8; 3] = b'\x1b!6';
-    fn decode(&mut self, r: &mut BytesMut) -> io::Result<Option<&[u8]>> {
-    }
-}
-
-struct CursorHome;
-impl IbmMessage for CursorHome {
-    const PREFIX [u8; 2] = b'\x1bH';
-    fn decode(&mut self, r: &mut BytesMut) -> io::Result<Option<&[u8]>> {
-    }
-}
-
-struct Cur
-impl IbmMessage for CursorUp {
-    const PREFIX [u8; 2] = b'\x1bA';
-    fn decode(&mut self, r: &mut BytesMut) -> io::Result<Option<&[u8]>> {
-    }
-}
-
-struct Curn;
-impl IbmMessage for CursorDown {
-    const PREFIX [u8; 2] = b'\x1bB';
-    fn decode(&mut self, r: &mut BytesMut) -> io::Result<Option<&[u8]>> {
-    }
-}
-
-struct CursorRight;
-impl IbmMessage for CursorRight {
-    const PREFIX [u8; 2] = b'\x1bC';
-    fn decode(&mut self, r: &mut BytesMut) -> io::Result<Option<&[u8]>> {
-    }
-}
-
-struct CursorLeft;
-impl IbmMessage for CursorLeft {
-    const PREFIX [u8; 2] = b'\x1bD';
-    fn decode(&mut self, r: &mut BytesMut) -> io::Result<Option<&[u8]>> {
-    }
-}
-struct SetBufferAddressResponse {
-    row: u16,
-    column: u16
-};
-impl IbmMessage for SetBufferAddressResponse {
-    const PREFIX [u8; 2] = b'\x1bX';
-}
-
-struct SetCursorAddressResponse {
-    row: u16,
-    column: u16
-};
-impl IbmMessage for SetCursorAddressResponse {
-    const PREFIX [u8; 2] = b'\x1bY';
-}
-struct SetBufferExtendedAddressResponse {
-    row: u16,
-    column: u16
-};
-impl IbmMessage for SetBufferExtendedAddressResponse {
-    const PREFIX [u8; 2] = b'\x1bx';
-}
-struct SetCursorExtendedAddressResponse {
-    row: u16,
-    column: u16
-};
-impl IbmMessage for SetCursorExtendedAddressResponse {
-    const PREFIX [u8; 2] = b'\x1by';
-}
-
-struct BackTab;
-impl IbmMessage for BackTab {
-    const PREFIX [u8; 2] = b'\x1b2';
-    fn decode(&mut self, r: &mut BytesMut) -> io::Result<Option<&[u8]>> {
-    }
-}
-
-struct Clear;
-impl IbmMessage for Clear {
-    const PREFIX [u8; 2] = b'\x1bL';
-    fn decode(&mut self, r: &mut BytesMut) -> io::Result<Option<&[u8]>> {
-    }
-}
-
-struct EraseEOL;
-impl IbmMessage for EraseEOL {
-    const PREFIX [u8; 2] = b'\x1bI';
-    fn decode(&mut self, r: &mut BytesMut) -> io::Result<Option<&[u8]>> {
-    }
-}
-
-struct EraseEOP;
-impl IbmMessage for EraseEOP {
-    const PREFIX [u8; 2] = b'\x1bJ';
-    fn decode(&mut self, r: &mut BytesMut) -> io::Result<Option<&[u8]>> {
-    }
-}
-
-struct EraseInput;
-impl IbmMessage for EraseInput {
-    const PREFIX [u8; 2] = b'\x1bK';
-    fn decode(&mut self, r: &mut BytesMut) -> io::Result<Option<&[u8]>> {
-    }
-}
-
-struct Delete;
-impl IbmMessage for Delete {
-    const PREFIX [u8; 2] = b'\x1bQ';
-    fn decode(&mut self, r: &mut BytesMut) -> io::Result<Option<&[u8]>> {
-    }
-}
-
-struct DeleteLine;
-impl IbmMessage for DeleteLine {
-    const PREFIX [u8; 2] = b'\x1bO';
-    fn decode(&mut self, r: &mut BytesMut) -> io::Result<Option<&[u8]>> {
-    }
-}
-
-struct InsertCharacter {
-    insert: u8
-};
-impl IbmMessage for InsertCharacter {
-    const PREFIX [u8; 2] = b'\x1bP';
-    fn decode(&mut self, r: &mut BytesMut) -> io::Result<Option<&[u8]>> {
-    }
-}
-
-struct InsertKey;
-impl IbmMessage for InsertKey {
-    const PREFIX [u8; 4] = b'\x1bP \x08';
-    fn decode(&mut self, r: &mut BytesMut) -> io::Result<Option<&[u8]>> {
-    }
-}
-
-struct InsertLine;
-impl IbmMessage for InsertLine {
-    const PREFIX [u8; 2] = b'\x1bN';
-    fn decode(&mut self, r: &mut BytesMut) -> io::Result<Option<&[u8]>> {
-    }
-}
-
-struct DisplayHost;
-impl IbmMessage for DisplayHost {
-    const PREFIX [u8; 3] = b'\x1b#;';
-    fn decode(&mut self, r: &mut BytesMut) -> io::Result<Option<&[u8]>> {
-    }
-}
-
-struct WriteHost;
-impl IbmMessage for WriteHost {
-    const PREFIX [u8; 2] = b'\x1b=';
-    fn decode(&mut self, r: &mut BytesMut) -> io::Result<Option<&[u8]>> {
-    }
-}
-
-struct SetFieldAttributeResponse;
-impl IbmMessage for SetFieldAttributeResponse {
-    const PREFIX [u8; 2] = b'\x1b3';
-    fn decode(&mut self, r: &mut BytesMut) -> io::Result<Option<&[u8]>> {
-    }
-}
-
-struct SelectActivePartitionResponse;
-impl IbmMessage for SelectActivePartitionResponse {
-    const PREFIX [u8; 3] = b'\x1b!q';
-    fn decode(&mut self, r: &mut BytesMut) -> io::Result<Option<&[u8]>> {
-    }
-}
-
-struct SelectHostPartitionResponse;
-impl IbmMessage for SelectHostPartitionResponse {
-    const PREFIX [u8; 3] = b'\x1b q';
-    fn decode(&mut self, r: &mut BytesMut) -> io::Result<Option<&[u8]>> {
-    }
-}
-
-struct JumpPartitionResponse;
-impl IbmMessage for JumpPartitionResponse {
-    const PREFIX [u8; 3] = b'\x1b"A';
-    fn decode(&mut self, r: &mut BytesMut) -> io::Result<Option<&[u8]>> {
-    }
-}
-
-struct SendLineResponse;
-impl IbmMessage for SendLineResponse {
-    const PREFIX [u8; 3] = b'\x1b!8';
-    fn decode(&mut self, r: &mut BytesMut) -> io::Result<Option<&[u8]>> {
-    }
-}
-
-struct SendPageResponse;
-impl IbmMessage for SendPageResponse {
-    const PREFIX [u8; 2] = b'\x1b8';
-    fn decode(&mut self, r: &mut BytesMut) -> io::Result<Option<&[u8]>> {
-    }
-}
-
-struct Read;
-impl IbmMessage for Read {
-    const PREFIX [u8; 3] = b'\x1b 8';
-    fn decode(&mut self, r: &mut BytesMut) -> io::Result<Option<&[u8]>> {
-    }
-}
-
-struct SendResponse;
-impl IbmMessage for SendResponse {
-    const PREFIX [u8; 3] = b'\x1b 8';
-    fn decode(&mut self, r: &mut BytesMut) -> io::Result<Option<&[u8]>> {
-    }
-}
-
-struct PrintLineKeyAttention;
-impl IbmMessage for PrintLineKeyAttention {
-    const PREFIX [u8; 2] = b'\x1bU';
-    fn decode(&mut self, r: &mut BytesMut) -> io::Result<Option<&[u8]>> {
-    }
-}
-
-struct PrMsgKeyAttention;
-impl IbmMessage for PrMsgKeyAttention {
-    const PREFIX [u8; 2] = b'\x1bV';
-    fn decode(&mut self, r: &mut BytesMut) -> io::Result<Option<&[u8]>> {
-    }
-}
-
-struct PrintKeyAttention;
-impl IbmMessage for PrintKeyAttention {
-    const PREFIX [u8; 2] = b'\x1bW';
-    fn decode(&mut self, r: &mut BytesMut) -> io::Result<Option<&[u8]>> {
-    }
-}
-struct FunctionKeyAID1;
-impl IbmMessage for ConfigFunctionKeyAID1 {
-    const PREFIX [u8; 2] = b'\x1ba';
-
-}
-struct FunctionKeyAID13;
-impl IbmMessage for ConfigFunctionKeyAID13 {
-    const PREFIX [u8; 3] = b'\x1b!a';
-
-}
-struct FunctionKeyAID25;
-impl IbmMessage for ConfigFunctionKeyAID25 {
-    const PREFIX [u8; 3] = b'\x1b"a';
-
-}
-struct FunctionKeyAID2;
-impl IbmMessage for ConfigFunctionKeyAID2 {
-    const PREFIX [u8; 2] = b'\x1bb';
-
-}
-struct FunctionKeyAID14;
-impl IbmMessage for ConfigFunctionKeyAID14 {
-    const PREFIX [u8; 3] = b'\x1b!b';
-
-}
-struct FunctionKeyAID26;
-impl IbmMessage for ConfigFunctionKeyAID26 {
-    const PREFIX [u8; 3] = b'\x1b"b';
-
-}
-struct FunctionKeyAID3;
-impl IbmMessage for ConfigFunctionKeyAID3 {
-    const PREFIX [u8; 2] = b'\x1bc';
-
-}
-struct FunctionKeyAID15;
-impl IbmMessage for ConfigFunctionKeyAID15 {
-    const PREFIX [u8; 3] = b'\x1b!c';
-
-}
-struct FunctionKeyAID27;
-impl IbmMessage for ConfigFunctionKeyAID27 {
-    const PREFIX [u8; 3] = b'\x1b"c';
-
-}
-struct FunctionKeyAID4;
-impl IbmMessage for ConfigFunctionKeyAID4 {
-    const PREFIX [u8; 2] = b'\x1bd';
-
-}
-struct FunctionKeyAID16;
-impl IbmMessage for ConfigFunctionKeyAID16 {
-    const PREFIX [u8; 3] = b'\x1b!d';
-
-}
-struct FunctionKeyAID28;
-impl IbmMessage for ConfigFunctionKeyAID28 {
-    const PREFIX [u8; 3] = b'\x1b"d';
-
-}
-struct FunctionKeyAID5;
-impl IbmMessage for ConfigFunctionKeyAID5 {
-    const PREFIX [u8; 2] = b'\x1be';
-
-}
-struct FunctionKeyAID17;
-impl IbmMessage for ConfigFunctionKeyAID17 {
-    const PREFIX [u8; 3] = b'\x1b!e';
-
-}
-struct FunctionKeyAID29;
-impl IbmMessage for ConfigFunctionKeyAID29 {
-    const PREFIX [u8; 3] = b'\x1b"e';
-
-}
-struct FunctionKeyAID6;
-impl IbmMessage for ConfigFunctionKeyAID6 {
-    const PREFIX [u8; 2] = b'\x1bf';
-
-}
-struct FunctionKeyAID18;
-impl IbmMessage for ConfigFunctionKeyAID18 {
-    const PREFIX [u8; 3] = b'\x1b!f';
-
-}
-struct FunctionKeyAID30;
-impl IbmMessage for ConfigFunctionKeyAID30 {
-    const PREFIX [u8; 3] = b'\x1b"f';
-
-}
-struct FunctionKeyAID7;
-impl IbmMessage for ConfigFunctionKeyAID7 {
-    const PREFIX [u8; 2] = b'\x1bg';
-
-}
-struct FunctionKeyAID19;
-impl IbmMessage for ConfigFunctionKeyAID19 {
-    const PREFIX [u8; 3] = b'\x1b!g';
-
-}
-struct FunctionKeyAID31;
-impl IbmMessage for ConfigFunctionKeyAID31 {
-    const PREFIX [u8; 3] = b'\x1b"g';
-
-}
-struct FunctionKeyAID8;
-impl IbmMessage for ConfigFunctionKeyAID8 {
-    const PREFIX [u8; 2] = b'\x1bh';
-
-}
-struct FunctionKeyAID20;
-impl IbmMessage for ConfigFunctionKeyAID20 {
-    const PREFIX [u8; 3] = b'\x1b!h';
-
-}
-struct FunctionKeyAID32;
-impl IbmMessage for ConfigFunctionKeyAID32 {
-    const PREFIX [u8; 3] = b'\x1b"h';
-
-}
-struct FunctionKeyAID9;
-impl IbmMessage for ConfigFunctionKeyAID9 {
-    const PREFIX [u8; 2] = b'\x1bi';
-
-}
-struct FunctionKeyAID21;
-impl IbmMessage for ConfigFunctionKeyAID21 {
-    const PREFIX [u8; 3] = b'\x1b!i';
-
-}
-struct FunctionKeyAID33;
-impl IbmMessage for ConfigFunctionKeyAID33 {
-    const PREFIX [u8; 3] = b'\x1b"i';
-
-}
-struct FunctionKeyAID10;
-impl IbmMessage for ConfigFunctionKeyAID10 {
-    const PREFIX [u8; 2] = b'\x1bj';
-
-}
-struct FunctionKeyAID22;
-impl IbmMessage for ConfigFunctionKeyAID22 {
-    const PREFIX [u8; 3] = b'\x1b!j';
-
-}
-struct FunctionKeyAID34;
-impl IbmMessage for ConfigFunctionKeyAID34 {
-    const PREFIX [u8; 3] = b'\x1b"j';
-
-}
-struct FunctionKeyAID11;
-impl IbmMessage for ConfigFunctionKeyAID11 {
-    const PREFIX [u8; 2] = b'\x1bk';
-
-}
-struct FunctionKeyAID23;
-impl IbmMessage for ConfigFunctionKeyAID23 {
-    const PREFIX [u8; 3] = b'\x1b!k';
-
-}
-struct FunctionKeyAID35;
-impl IbmMessage for ConfigFunctionKeyAID35 {
-    const PREFIX [u8; 3] = b'\x1b"k';
-
-}
-struct FunctionKeyAID12;
-impl IbmMessage for ConfigFunctionKeyAID12 {
-    const PREFIX [u8; 2] = b'\x1bl';
-
-}
-struct FunctionKeyAID24;
-impl IbmMessage for ConfigFunctionKeyAID24 {
-    const PREFIX [u8; 3] = b'\x1b!l';
-
-}
-struct FunctionKeyAID36;
-impl IbmMessage for ConfigFunctionKeyAID36 {
-    const PREFIX [u8; 3] = b'\x1b"l';
-
-}
-struct PA1AID;
-impl IbmMessage for PA1AID {
-    const PREFIX [u8; 3] = b'\x1b!m';
-
-}
-struct PA2AID;
-impl IbmMessage for PA2AID {
-    const PREFIX [u8; 3] = b'\x1b!n';
-
-}
-struct PA3AID;
-impl IbmMessage for PA3AID {
-    const PREFIX [u8; 3] = b'\x1b!o';
-
+    #[3]
+    0 reserved
+    #[1..=2]
+    error: CommandError
+}
+
+enum StatusPrinting {
+    Idle = 0,
+    Printing = 1
+}
+
+enum DTR {
+    Ready = 0,
+    Unready = 1
+}
+
+enum ConnectionMode {
+    Local = 0,
+    Online = 1
+}
+struct ReadStatusParam2 {
+    #[6..=7] type: ParameterType
+    #[5]
+    printing: StatusPrinting,
+    #4
+    0 reserved
+    #3
+    dtr: DTR,
+    #2
+    0 reserved
+    #1
+    mode: ConnectionMode
+}
+
+enum Partition {
+    A,
+    B,
+    C
+}
+
+enum IbmMessage {
+    Character(u8),
+    Escape(&[u8]),
+    SwitchCharbank(bank: Charbank, charset: Charset),
+    SetBufferAddress (row: u16, column: u16),
+    SetCursorAddress (row: u16, column: u16),
+    SetBufferExtendedAddress (row: u16, column: u16 )
+    SetCursorExtendedAddress (row: u16, column: u16),
+    InsertCharacter (insert: u8),
+    PrintShiftKeyAttention,
+    ResetKey,
+    CursorHome,
+    CursorUp,
+    CursorDown,
+    CursorRight,
+    CursorLeft,
+    WriteSendMark,
+    BackTab,
+    SetTab,
+    ClearTab,
+    ClearAllTab,
+    Clear,
+    ClearAll,
+    EraseEOL,
+    EraseEOP,
+    EraseInput,
+    NextLine,
+    Index,
+    ReverseIndex,
+    Delete,
+    DeleteLine,
+    InsertKey,
+    InsertLine,
+    Cancel,
+    DisplayHost,
+    SetFieldAttribute(
+        display: AttributeDisplay,
+        intensity: AttributeIntensity,
+        blink: AttributeBlink,
+        underline: AttributeUnderline,
+        video: AttributeVideo,
+        numeric: bool, protected: bool, modified_tag: bool),
+    SelectActivePartition(Parition),
+    SelectHostPartition,
+    JumpPartition,
+    SendLine,
+    SendPage,
+    SendMessage,
+    PrintLineKeyAttention,
+    PrMsgKeyAttention,
+    PrintKeyAttention,
+    FunctionKeyAttention(key: FunctionKey)
+    PA1Attention,
+    PA2Attention,
+    PA3Attention;
+    ReadModel (
+        keyboard: ModelKeyboard,
+        communication: ModelCommunication
+    ),
+    ExtendedReadModel (
+        type: ModelType
+        logic_card: ModelLogicCard,
+        keyboard: ModelKeyboard,
+        cartridge: ModelCartridge,
+        communication: ModelCommuication,
+        microcode_version: u8
+    ),
+    ReadStatus (
+        buffer_overrun: bool,
+        parity_error: bool,
+        command_error: CommandError,
+        printing: PrintStatus,
+        dtr_off: DTR,
+        local: ConnectionMode
+    ),
+    ReadTerminalID (id: &[u8]),
+    ReadControl1 (mode: ConfigOperatingMode, machine: ConfigMachineMode),
+    ReadControl2(
+        forcing_insert_line: ConfigForcingInsert,
+        enter_key: ConfigEnterKeyFunc,
+        crt_saver: ConfigCRTSaver,
+        operator_transparent: ConfigOperatorTransparentMode,
+        return_key: ConfigReturnKeyChar,
+    ),
+    ReadControl3 (
+        scroll_temporary: ConfigScroll,
+        line_wrap: ConfigLineWrap,
+        auto_lf: ConfigAutoLF,
+        ascii_lf_char: ConfigAsciiLFChar,
+        scroll_permanent: ConfigScroll,
+        insert: ConfigInsertType,
+        tab_key: ConfigTabKeyFunc,
+        return_key_func: ConfigReturnKeyFunc,
+    ),
+    ReadControl4 (
+        send_key: ConfigSendFunc,
+        null_suppress: ConfigNullSuppress,
+        lock_keyboard: LockKeyboardMDT,
+        send_data: ConfigSendDataFormat,
+    ),
+    ReadControl5 (
+        line_speed: ConfigLineSpeed,
+        interface: ConfigLineInterface,
+        word_length: ConfigWordLength,
+        parity: ConfigParity,
+        line_control: ConfigLineControl,
+        outbound_pacing: ConfigPacing,
+        inbound_pacing: ConfigPacing,
+        break: ConfigBreakSignal,
+    ),
+    ReadControl6 (
+        line_speed: ConfigLineSpeed,
+        interface: ConfigLineInterface,
+        word_length: ConfigWordLength,
+        parity: ConfigParity,
+        outbound_pacing: ConfigPacing,
+        inbound_pacing: ConfigPacing,
+        inbound_passthrough: ConfigInboundPassthrough
+    ),
+    ReadControl7 (
+        print_screen: bool,
+        no_time_fill_char: bool,
+        crlf_line_end: bool,
+        null_suppression: bool,
+        print_eol: bool,
+        printer_charset: ConfigPrinterCharset,
+        monitor_dtr: ConfigPrinterMonitor
+    )
 }

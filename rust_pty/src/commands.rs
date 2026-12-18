@@ -9,11 +9,16 @@ enum LTA {
     DC3 = 0x13,
 }
 
+enum ParameterType {
+    Intermediate = 1,
+    Final = 3
+}
+
 enum OpSpec {
-    Replace = 0xc0,
-    Or = 0xc1,
-    And = 0xc2,
-    Del = 0xdf,
+    Replace = 0x60,
+    Or = 0x61,
+    And = 0x62,
+    Del = 0x7f,
 }
 
 enum C0 {
@@ -51,7 +56,6 @@ enum C0 {
     US = 0x1f,
     SP = 0x20
 }
-
 
 enum ConfigMachineMode {
     IBM3151 = 0,
@@ -130,8 +134,8 @@ enum ConfigReturnKeyChar {
 struct SetControl2 {
     forcing_insert_line: ConfigForcingInsert,
     enter_key: ConfigEnterKeyFunc,
-    Configcrt_saver: ConfigCRTSaver,
-    Configoperator_transparent: ConfigOperatorTransparentMode,
+    crt_saver: ConfigCRTSaver,
+    operator_transparent: ConfigOperatorTransparentMode,
     return_key: ConfigReturnKeyChar,
     op: OpSpec
 }
@@ -172,7 +176,7 @@ enum ConfigAsciiLFChar {
     NL
 }
 
-enum ConfigInsertType {
+enum InsertMode {
     Mode,
     Character
 }
@@ -193,7 +197,7 @@ struct SetControl3 {
     auto_lf: ConfigAutoLF,
     ascii_lf_char: ConfigAsciiLFChar,
     scroll_permanent: ConfigScroll,
-    insert: ConfigInsertType,
+    insert: InsertMode,
     tab_key: ConfigTabKeyFunc,
     return_key_func: ConfigReturnKeyFunc,
     op: OpSpec
@@ -205,6 +209,7 @@ impl IbmCommand for SetControl3 {
         t.write(&PREFIX)
     }
 }
+
 struct ReadControl3;
 impl IbmCommand for ReadControl3 {
     const PREFIX [u8; 3] = b'\x1b"7';
@@ -230,6 +235,7 @@ enum ConfigSendDataFormat{
     Text,
     AID
 }
+
 struct SetControl4 {
     send_key: ConfigSendFunc,
     null_suppress: ConfigNullSuppress,
@@ -243,6 +249,7 @@ impl IbmCommand for SetControl4 {
         t.write(&PREFIX)
     }
 }
+
 struct ReadControl4;
 impl IbmCommand for ReadControl4 {
     const PREFIX [u8; 3] = b'\x1b#7';
@@ -251,12 +258,12 @@ impl IbmCommand for ReadControl4 {
     }
 }
 
-enum ConfigStopBits {
+enum LineStopBits {
     One = 0,
     Two = 2
 }
 
-enum ConfigLineSpeed {
+enum LineSpeed {
     B50 = 0,
     B75 = 1,
     B110 = 2,
@@ -275,17 +282,17 @@ enum ConfigLineSpeed {
     B38400 = 16
 }
 
-enum ConfigLineInterface {
+enum LineInterface {
     RS232 = 1,
     RS422 = 0
 }
 
-enum ConfigWordLength {
+enum LineWordLength {
     Seven = 0,
     Eight = 1
 }
 
-enum ConfigParity {
+enum LineParity {
     Odd = 3,
     Even = 4,
     None = 0,
@@ -293,37 +300,30 @@ enum ConfigParity {
     Space= 1
 }
 
-enum ConfigLineControl {
+enum LineControl {
     PRTS = 1,
-    ConfigCRTS = 0,
+    CRTS = 0,
     IPRTS = 2
 }
 
-enum ConfigBreakSignal {
+enum LineBreakSignal {
     MS500 = 1,
     MS170 = 0
 }
 
-enum ConfigLTA {
-    ETX = 0,
-    CR = 1,
-    EOT = 2,
-    DC3 = 3,
-}
-
-enum ConfigPacing {
+enum LinePacing {
     Enabled = 1,
     Disabled = 0
 }
 
 struct SetControl5 {
-    line_speed: ConfigLineSpeed,
-    interface: ConfigLineInterface,
-    word_length: ConfigWordLength,
-    parity: ConfigParity,
-    line_control: ConfigLineControl,
-    break: ConfigBreakSignal,
-    turnaround: ConfigLTA
+    line_speed: LineSpeed,
+    interface: LineInterface,
+    word_length: LineWordLength,
+    parity: LineParity,
+    line_control: LineControl,
+    break: LineBreakSignal,
+    turnaround: LTA
     op: OpSpec
 }
 impl IbmCommand for SetControl5 {
@@ -332,6 +332,7 @@ impl IbmCommand for SetControl5 {
         t.write(&PREFIX)
     }
 }
+
 struct ReadControl5;
 impl IbmCommand for ReadControl5 {
     const PREFIX [u8; 3] = b'\x1b$7';
@@ -344,13 +345,14 @@ enum ConfigInboundPassthrough {
     Disabled = 0,
     Enabled = 1
 }
+
 struct SetControl6 {
-    line_speed: ConfigLineSpeed,
-    interface: ConfigLineInterface,
-    word_length: ConfigWordLength,
-    parity: ConfigParity,
-    outbound_pacing: ConfigPacing,
-    inbound_pacing: ConfigPacing,
+    line_speed: LineSpeed,
+    interface: LineInterface,
+    word_length: LineWordLength,
+    parity: LineParity,
+    outbound_pacing: LinePacing,
+    inbound_pacing: LinePacing,
     inbound_passthrough: ConfigInboundPassthrough,
     op: OpSpec
 };
@@ -360,6 +362,7 @@ impl IbmCommand for SetControl6 {
         t.write(&PREFIX)
     }
 }
+
 struct ReadControl6;
 impl IbmCommand for ReadControl6 {
     const PREFIX [u8; 3] = b'\x1b%7';
@@ -377,6 +380,7 @@ enum ConfigPrinterMonitor {
     NoMonitor = 1,
     Monitor = 5
 }
+
 struct SetControl7 {
     printer_charset: ConfigPrinterCharset,
     monitor_dtr: ConfigPrinterMonitor,
@@ -388,6 +392,7 @@ impl IbmCommand for SetControl7 {
         t.write(&PREFIX)
     }
 }
+
 struct ReadControl7;
 impl IbmCommand for ReadControl7 {
     const PREFIX [u8; 3] = b'\x1b&7';
@@ -395,6 +400,7 @@ impl IbmCommand for ReadControl7 {
         t.write(&PREFIX)
     }
 }
+
 struct EnablePrintKeyAttention;
 impl IbmCommand for EnablePrintKeyAttention {
     const PREFIX [u8; 3] = b'\x1b):';
@@ -402,6 +408,7 @@ impl IbmCommand for EnablePrintKeyAttention {
         t.write(&PREFIX)
     }
 }
+
 struct DisablePrintKeyAttention;
 impl IbmCommand for DisablePrintKeyAttention {
     const PREFIX [u8; 3] = b'\x1b);';
@@ -409,6 +416,7 @@ impl IbmCommand for DisablePrintKeyAttention {
         t.write(&PREFIX)
     }
 }
+
 struct EnableResetKeyAttention;
 impl IbmCommand for EnableResetKeyAttention {
     const PREFIX [u8; 3] = b'\x1b(:';
@@ -416,6 +424,7 @@ impl IbmCommand for EnableResetKeyAttention {
         t.write(&PREFIX)
     }
 }
+
 struct DisableResetKeyAttention;
 impl IbmCommand for DisableResetKeyAttention {
     const PREFIX [u8; 3] = b'\x1b(;';
@@ -423,6 +432,7 @@ impl IbmCommand for DisableResetKeyAttention {
         t.write(&PREFIX)
     }
 }
+
 struct KeyboardLock;
 impl IbmCommand for KeyboardLock {
     const PREFIX [u8; 2] = b'\x1b:';
@@ -430,6 +440,7 @@ impl IbmCommand for KeyboardLock {
         t.write(&PREFIX)
     }
 }
+
 struct KeyboardUnlock;
 impl IbmCommand for KeyboardUnlock {
     const PREFIX [u8; 2] = b'\x1b;';
@@ -437,6 +448,7 @@ impl IbmCommand for KeyboardUnlock {
         t.write(&PREFIX)
     }
 }
+
 struct ResetKeyboardLock;
 impl IbmCommand for ResetKeyboardLock {
     const PREFIX [u8; 3] = b'\x1b!S';
@@ -451,6 +463,7 @@ struct ReadModel;impl IbmCommand for ReadModel {
         t.write(&PREFIX)
     }
 }
+
 struct ReadModelExtended;
 impl IbmCommand for ReadModelExtended {
     const PREFIX [u8; 3] = b'\x1b"6';
@@ -458,6 +471,7 @@ impl IbmCommand for ReadModelExtended {
         t.write(&PREFIX)
     }
 }
+
 struct ReadStatus;
 impl IbmCommand for ReadStatus {
     const PREFIX [u8; 2] = b'\x1b6';
@@ -465,6 +479,7 @@ impl IbmCommand for ReadStatus {
         t.write(&PREFIX)
     }
 }
+
 struct ReadTerminalId;
 impl IbmCommand for ReadTerminalId {
     const PREFIX [u8; 3] = b'\x1b!6';
@@ -472,6 +487,7 @@ impl IbmCommand for ReadTerminalId {
         t.write(&PREFIX)
     }
 }
+
 struct Cancel;
 impl IbmCommand for Cancel {
     const PREFIX [u8; 2] = b'\x1bS';
@@ -479,6 +495,7 @@ impl IbmCommand for Cancel {
         t.write(&PREFIX)
     }
 }
+
 struct ResetialState;
 impl IbmCommand for ResetToInitialState {
     const PREFIX [u8; 3] = b'\x1b S';
@@ -486,6 +503,7 @@ impl IbmCommand for ResetToInitialState {
         t.write(&PREFIX)
     }
 }
+
 struct Curso
 impl IbmCommand for CursorHome {
     const PREFIX [u8; 2] = b'\x1bH';
@@ -493,6 +511,7 @@ impl IbmCommand for CursorHome {
         t.write(&PREFIX)
     }
 }
+
 struct CursorUp;
 impl IbmCommand for CursorUp {
     const PREFIX [u8; 2] = b'\x1bA';
@@ -500,6 +519,7 @@ impl IbmCommand for CursorUp {
         t.write(&PREFIX)
     }
 }
+
 struct CursorDown;
 impl IbmCommand for CursorDown {
     const PREFIX [u8; 2] = b'\x1bB';
@@ -507,6 +527,7 @@ impl IbmCommand for CursorDown {
         t.write(&PREFIX)
     }
 }
+
 struct CursorRight;
 impl IbmCommand for CursorRight {
     const PREFIX [u8; 2] = b'\x1bC';
@@ -514,6 +535,7 @@ impl IbmCommand for CursorRight {
         t.write(&PREFIX)
     }
 }
+
 struct CursorLeft;
 impl IbmCommand for CursorLeft {
     const PREFIX [u8; 2] = b'\x1bD';
@@ -521,6 +543,7 @@ impl IbmCommand for CursorLeft {
         t.write(&PREFIX)
     }
 }
+
 struct Index;
 impl IbmCommand for Index {
     const PREFIX [u8; 3] = b'\x1b M';
@@ -528,6 +551,7 @@ impl IbmCommand for Index {
         t.write(&PREFIX)
     }
 }
+
 struct ReverseIndex;
 impl IbmCommand for ReverseIndex {
     const PREFIX [u8; 3] = b'\x1b!M';
@@ -535,6 +559,7 @@ impl IbmCommand for ReverseIndex {
         t.write(&PREFIX)
     }
 }
+
 struct InsertCursor;
 impl IbmCommand for InsertCursor {
     const PREFIX [u8; 2] = b'\x1bZ';
@@ -542,6 +567,7 @@ impl IbmCommand for InsertCursor {
         t.write(&PREFIX)
     }
 }
+
 struct NextLine;
 impl IbmCommand for NextLine {
     const PREFIX [u8; 2] = b'\x1bM';
@@ -549,6 +575,7 @@ impl IbmCommand for NextLine {
         t.write(&PREFIX)
     }
 }
+
 struct ReadCursorAddress;
 impl IbmCommand for ReadCursorAddress {
     const PREFIX [u8; 2] = b'\x1b5';
@@ -556,6 +583,7 @@ impl IbmCommand for ReadCursorAddress {
         t.write(&PREFIX)
     }
 }
+
 struct ResetBufferAddressMode;
 impl IbmCommand for ResetBufferAddressMode {
     const PREFIX [u8; 3] = b'\x1b Z';
@@ -563,6 +591,7 @@ impl IbmCommand for ResetBufferAddressMode {
         t.write(&PREFIX)
     }
 }
+
 struct SetBufferAddress {
     row: u16,
     column: u16
@@ -584,6 +613,7 @@ impl IbmCommand for SetCursorAddress {
         t.write(&PREFIX)
     }
 }
+
 struct SetBufferExtendedAddress {
     row: u16,
     column: u16
@@ -594,6 +624,7 @@ impl IbmCommand for SetBufferExtendedAddress {
         t.write(&PREFIX)
     }
 }
+
 struct SetCursorExtendedAddress {
     row: u16,
     column: u16
@@ -604,6 +635,7 @@ impl IbmCommand for SetCursorExtendedAddress {
         t.write(&PREFIX)
     }
 }
+
 struct SetColumnTab;
 impl IbmCommand for SetColumnTab {
     const PREFIX [u8; 2] = b'\x1b0';
@@ -611,6 +643,7 @@ impl IbmCommand for SetColumnTab {
         t.write(&PREFIX)
     }
 }
+
 struct ClearColumnTab;
 impl IbmCommand for ClearColumnTab {
     const PREFIX [u8; 2] = b'\x1b1';
@@ -618,6 +651,7 @@ impl IbmCommand for ClearColumnTab {
         t.write(&PREFIX)
     }
 }
+
 struct ClearAllColumnTab;
 impl IbmCommand for ClearAllColumnTab {
     const PREFIX [u8; 3] = b'\x1b 1';
@@ -625,6 +659,7 @@ impl IbmCommand for ClearAllColumnTab {
         t.write(&PREFIX)
     }
 }
+
 struct BackTab;
 impl IbmCommand for BackTab {
     const PREFIX [u8; 2] = b'\x1b2';
@@ -632,6 +667,7 @@ impl IbmCommand for BackTab {
         t.write(&PREFIX)
     }
 }
+
 struct ClearAll;
 impl IbmCommand for ClearAll {
     const PREFIX [u8; 3] = b'\x1b!L';
@@ -639,6 +675,7 @@ impl IbmCommand for ClearAll {
         t.write(&PREFIX)
     }
 }
+
 struct ClearPage;
 impl IbmCommand for ClearPage {
     const PREFIX [u8; 2] = b'\x1bL';
@@ -646,6 +683,7 @@ impl IbmCommand for ClearPage {
         t.write(&PREFIX)
     }
 }
+
 struct EraseEOL;
 impl IbmCommand for EraseEOL {
     const PREFIX [u8; 2] = b'\x1bI';
@@ -653,6 +691,7 @@ impl IbmCommand for EraseEOL {
         t.write(&PREFIX)
     }
 }
+
 struct EraseEOP;
 impl IbmCommand for EraseEOP {
     const PREFIX [u8; 2] = b'\x1bJ';
@@ -660,6 +699,7 @@ impl IbmCommand for EraseEOP {
         t.write(&PREFIX)
     }
 }
+
 struct EraseInput;
 impl IbmCommand for EraseInput {
     const PREFIX [u8; 2] = b'\x1bK';
@@ -667,6 +707,7 @@ impl IbmCommand for EraseInput {
         t.write(&PREFIX)
     }
 }
+
 struct DeleteCharacter;
 impl IbmCommand for DeleteCharacter {
     const PREFIX [u8; 2] = b'\x1bQ';
@@ -674,6 +715,7 @@ impl IbmCommand for DeleteCharacter {
         t.write(&PREFIX)
     }
 }
+
 struct DeleteLine;
 impl IbmCommand for DeleteLine {
     const PREFIX [u8; 2] = b'\x1bO';
@@ -681,6 +723,7 @@ impl IbmCommand for DeleteLine {
         t.write(&PREFIX)
     }
 }
+
 struct InsertCharacter {
     insert: u8
 };
@@ -690,6 +733,7 @@ impl IbmCommand for InsertCharacter {
         t.write(&PREFIX)
     }
 }
+
 struct InsertLine;
 impl IbmCommand for InsertLine {
     const PREFIX [u8; 2] = b'\x1bN';
@@ -697,6 +741,7 @@ impl IbmCommand for InsertLine {
         t.write(&PREFIX)
     }
 }
+
 struct DisplayHostMessage {
     message: &[u8]
 };
@@ -706,6 +751,7 @@ impl IbmCommand for DisplayHostMessage {
         t.write(&PREFIX)
     }
 }
+
 struct WriteHostMessage;
 impl IbmCommand for WriteHostMessage {
     const PREFIX [u8; 2] = b'\x1b=';
@@ -713,6 +759,7 @@ impl IbmCommand for WriteHostMessage {
         t.write(&PREFIX)
     }
 }
+
 struct WriteSendMark;
 impl IbmCommand for WriteSendMark {
     const PREFIX [u8; 2] = b'\x1bE';
@@ -721,45 +768,84 @@ impl IbmCommand for WriteSendMark {
     }
 }
 
+#[bitenum(u1, exhaustive = true)]
 enum AttributeDisplay {
     Normal = 0,
-    None = 1
+    Hidden = 1
 }
 
+#[bitenum(u1, exhaustive = true)]
 enum AttributeIntensity {
     Normal = 0,
     High = 1
 }
 
+#[bitenum(u1, exhaustive = true)]
 enum AttributeBlink {
     Off = 0,
     On = 1
 }
 
+#[bitenum(u1, exhaustive = true)]
 enum AttributeUnderline {
     Off = 0,
     On = 1
 }
 
+#[bitenum(u1, exhaustive = true)]
 enum AttributeVideo {
     Normal = 0,
     Reverse = 1
 }
 
+#[bitenum(u1, exhaustive = true)]
 enum FieldNumeric {
     No = 0,
     Yes = 1
 }
 
+#[bitenum(u1, exhaustive = true)]
 enum FieldProtected {
     Unprotected = 0,
     Protected = 1
 }
 
+#[bitenum(u1, exhaustive = true)]
 enum FieldModified {
     NotModified = 0,
     Modified = 1
 }
+
+#bitfield(u8)
+struct SetAttributeParam {
+    #[6..=7]
+    type: ParameterType
+    #[5]
+    display: AttributeDisplay,
+    #[4]
+    intensity: AttributeIntensity,
+    #[3]
+    blink: AttributeBlink,
+    #[2]
+    underline: AttributeUnderline,
+    #[1]
+    video: AttributeVideo
+}
+
+#bitfield(u8)
+struct SetFieldAttributeParam {
+    #[6..=7]
+    type: ParameterType
+    #[5] 0 reserved
+    #4
+    numeric: bool,
+    #[3] 0 reserved
+    #[2]
+    protected: bool,
+    #[1]
+    modified_tag: bool
+}
+
 struct SetFieldAttribute {
     display: AttributeDisplay,
     intensity: AttributeIntensity,
@@ -792,6 +878,7 @@ impl IbmCommand for SetCharacterAttribute {
         t.write(&PREFIX)
     }
 }
+
 struct EnableDefaultField;
 impl IbmCommand for EnableDefaultField {
     const PREFIX [u8; 3] = b'\x1b\':';
@@ -799,6 +886,7 @@ impl IbmCommand for EnableDefaultField {
         t.write(&PREFIX)
     }
 }
+
 struct DisableDefaultField;
 impl IbmCommand for DisableDefaultField {
     const PREFIX [u8; 3] = b'\x1b\';';
@@ -806,6 +894,7 @@ impl IbmCommand for DisableDefaultField {
         t.write(&PREFIX)
     }
 }
+
 struct EnableFieldAttributeVisible;
 impl IbmCommand for EnableFieldAttributeVisible {
     const PREFIX [u8; 3] = b'\x1b,:';
@@ -813,6 +902,7 @@ impl IbmCommand for EnableFieldAttributeVisible {
         t.write(&PREFIX)
     }
 }
+
 struct DisableFieldAttributeVisible;
 impl IbmCommand for DisableFieldAttributeVisible {
     const PREFIX [u8; 3] = b'\x1b,;';
@@ -820,6 +910,7 @@ impl IbmCommand for DisableFieldAttributeVisible {
         t.write(&PREFIX)
     }
 }
+
 struct EnableHostProtect;
 impl IbmCommand for EnableHostProtect {
     const PREFIX [u8; 3] = b'\x1b&:';
@@ -827,6 +918,7 @@ impl IbmCommand for EnableHostProtect {
         t.write(&PREFIX)
     }
 }
+
 struct DisableHostProtect;
 impl IbmCommand for DisableHostProtect {
     const PREFIX [u8; 3] = b'\x1b&;';
@@ -834,6 +926,7 @@ impl IbmCommand for DisableHostProtect {
         t.write(&PREFIX)
     }
 }
+
 struct EnableReadUnprotectedField;
 impl IbmCommand for EnableReadUnprotectedField {
     const PREFIX [u8; 3] = b'\x1b%:';
@@ -841,6 +934,7 @@ impl IbmCommand for EnableReadUnprotectedField {
         t.write(&PREFIX)
     }
 }
+
 struct DisableReadUnprotectedField;
 impl IbmCommand for DisableReadUnprotectedField {
     const PREFIX [u8; 3] = b'\x1b%;';
@@ -848,6 +942,7 @@ impl IbmCommand for DisableReadUnprotectedField {
         t.write(&PREFIX)
     }
 }
+
 struct EnableWriteNull;
 impl IbmCommand for EnableWriteNull {
     const PREFIX [u8; 3] = b'\x1b":';
@@ -855,6 +950,7 @@ impl IbmCommand for EnableWriteNull {
         t.write(&PREFIX)
     }
 }
+
 struct DisableWriteNull;
 impl IbmCommand for DisableWriteNull {
     const PREFIX [u8; 3] = b'\x1b";';
@@ -862,6 +958,7 @@ impl IbmCommand for DisableWriteNull {
         t.write(&PREFIX)
     }
 }
+
 struct CreateViewport24x80;
 impl IbmCommand for CreateViewport24x80 {
     const PREFIX [u8; 8] = b'\x1b r!!8"P';
@@ -869,6 +966,7 @@ impl IbmCommand for CreateViewport24x80 {
         t.write(&PREFIX)
     }
 }
+
 struct CreateViewport25x80;
 impl IbmCommand for CreateViewport25x80 {
     const PREFIX [u8; 8] = b'\x1b r!!9"P';
@@ -876,6 +974,7 @@ impl IbmCommand for CreateViewport25x80 {
         t.write(&PREFIX)
     }
 }
+
 struct CreateViewport24x132;
 impl IbmCommand for CreateViewport24x132 {
     const PREFIX [u8; 8] = b'\x1b r!!8$D';
@@ -883,6 +982,7 @@ impl IbmCommand for CreateViewport24x132 {
         t.write(&PREFIX)
     }
 }
+
 struct CreateViewport25x132;
 impl IbmCommand for CreateViewport25x132 {
     const PREFIX [u8; 8] = b'\x1b r!!9$D';
@@ -890,6 +990,7 @@ impl IbmCommand for CreateViewport25x132 {
         t.write(&PREFIX)
     }
 }
+
 struct CreateDoubleViewport {
     height: (u8, u8)
 };
@@ -899,6 +1000,7 @@ impl IbmCommand for CreateDoubleViewport {
         t.write(&PREFIX)
     }
 }
+
 struct CreateTripleViewport {
     height: (u8, u8, u8)
 };
@@ -908,6 +1010,7 @@ impl IbmCommand for CreateTripleViewport {
         t.write(&PREFIX)
     }
 }
+
 struct SelectActivePartitionA;
 impl IbmCommand for SelectActivePartitionA {
     const PREFIX [u8; 4] = b'\x1b!qA';
@@ -915,6 +1018,7 @@ impl IbmCommand for SelectActivePartitionA {
         t.write(&PREFIX)
     }
 }
+
 struct SelectActivePartitionB;
 impl IbmCommand for SelectActivePartitionB {
     const PREFIX [u8; 3] = b'\x1b!qB';
@@ -922,6 +1026,7 @@ impl IbmCommand for SelectActivePartitionB {
         t.write(&PREFIX)
     }
 }
+
 struct SelectActivePartitionC;
 impl IbmCommand for SelectActivePartitionC {
     const PREFIX [u8; 3] = b'\x1b!qC';
@@ -929,6 +1034,7 @@ impl IbmCommand for SelectActivePartitionC {
         t.write(&PREFIX)
     }
 }
+
 struct SelectHostPartitionA;
 impl IbmCommand for SelectHostPartitionA {
     const PREFIX [u8; 3] = b'\x1bqA';
@@ -936,6 +1042,7 @@ impl IbmCommand for SelectHostPartitionA {
         t.write(&PREFIX)
     }
 }
+
 struct SelectHostPartitionB;
 impl IbmCommand for SelectHostPartitionB {
     const PREFIX [u8; 3] = b'\x1bqB';
@@ -943,6 +1050,7 @@ impl IbmCommand for SelectHostPartitionB {
         t.write(&PREFIX)
     }
 }
+
 struct SelectHostPartitionC;
 impl IbmCommand for SelectHostPartitionC {
     const PREFIX [u8; 3] = b'\x1bqC';
@@ -950,6 +1058,7 @@ impl IbmCommand for SelectHostPartitionC {
         t.write(&PREFIX)
     }
 }
+
 struct JumpPartition;
 impl IbmCommand for JumpPartition {
     const PREFIX [u8; 3] = b'\x1b"A';
@@ -957,6 +1066,7 @@ impl IbmCommand for JumpPartition {
         t.write(&PREFIX)
     }
 }
+
 struct EnablePartitionSeparator;
 impl IbmCommand for EnablePartitionSeparator {
     const PREFIX [u8; 3] = b'\x1b+:';
@@ -964,6 +1074,7 @@ impl IbmCommand for EnablePartitionSeparator {
         t.write(&PREFIX)
     }
 }
+
 struct DisablePartitionSeparator;
 impl IbmCommand for DisablePartitionSeparator {
     const PREFIX [u8; 3] = b'\x1b+;';
@@ -971,6 +1082,7 @@ impl IbmCommand for DisablePartitionSeparator {
         t.write(&PREFIX)
     }
 }
+
 struct EnableOIADivider;
 impl IbmCommand for EnableOIADivider {
     const PREFIX [u8; 3] = b'\x1b*:';
@@ -978,6 +1090,7 @@ impl IbmCommand for EnableOIADivider {
         t.write(&PREFIX)
     }
 }
+
 struct DisableOIADivider;
 impl IbmCommand for DisableOIADivider {
     const PREFIX [u8; 3] = b'\x1b*;';
@@ -985,6 +1098,7 @@ impl IbmCommand for DisableOIADivider {
         t.write(&PREFIX)
     }
 }
+
 struct DisplayMachineStatus;
 impl IbmCommand for DisplayMachineStatus {
     const PREFIX [u8; 3] = b'\x1b#:';
@@ -992,6 +1106,7 @@ impl IbmCommand for DisplayMachineStatus {
         t.write(&PREFIX)
     }
 }
+
 struct ReadLine;
 impl IbmCommand for ReadLine {
     const PREFIX [u8; 3] = b'\x1b!8';
@@ -999,6 +1114,7 @@ impl IbmCommand for ReadLine {
         t.write(&PREFIX)
     }
 }
+
 struct ReadPage;
 impl IbmCommand for ReadPage {
     const PREFIX [u8; 2] = b'\x1b8';
@@ -1006,6 +1122,7 @@ impl IbmCommand for ReadPage {
         t.write(&PREFIX)
     }
 }
+
 struct ReadMessage;
 impl IbmCommand for ReadMessage {
     const PREFIX [u8; 3] = b'\x1b 8';
@@ -1013,6 +1130,7 @@ impl IbmCommand for ReadMessage {
         t.write(&PREFIX)
     }
 }
+
 struct ReadAll;
 impl IbmCommand for ReadAll {
     const PREFIX [u8; 3] = b'\x1b#8';
@@ -1020,6 +1138,7 @@ impl IbmCommand for ReadAll {
         t.write(&PREFIX)
     }
 }
+
 struct PrintLine;
 impl IbmCommand for PrintLine {
     const PREFIX [u8; 2] = b'\x1bU';
@@ -1027,6 +1146,7 @@ impl IbmCommand for PrintLine {
         t.write(&PREFIX)
     }
 }
+
 struct PrintScreen;
 impl IbmCommand for PrintScreen {
     const PREFIX [u8; 3] = b'\x1b W';
@@ -1034,6 +1154,7 @@ impl IbmCommand for PrintScreen {
         t.write(&PREFIX)
     }
 }
+
 struct PrintMessage;
 impl IbmCommand for PrintMessage {
     const PREFIX [u8; 2] = b'\x1bV';
@@ -1041,6 +1162,7 @@ impl IbmCommand for PrintMessage {
         t.write(&PREFIX)
     }
 }
+
 struct PrintViewport;
 impl IbmCommand for PrintViewport {
     const PREFIX [u8; 2] = b'\x1bW';
@@ -1049,7 +1171,7 @@ impl IbmCommand for PrintViewport {
     }
 }
 
-enum ConfigFunctionKeyLoad {
+enum FunctionKey {
     F1 = 1,
     F2 = 2,
     F3 = 3,
@@ -1081,43 +1203,47 @@ enum ConfigFunctionKeyLoad {
     F30 = 30,
     F31 = 31,
     F32 = 32,
-    F33 = 64,
-    F34 = 96,
-    F35 = 128,
-    F36 = 160
+    F33 = 33,
+    F34 = 34,
+    F35 = 35,
+    F36 = 36
 }
 
 enum ConfigFunctionKeyType {
     AID = 0,
     Text = 1
 }
+
 struct LoadProgrammableFunctionKey {
-    key: ConfigFunctionKeyLoad,
+    key: FunctionKey,
     type: ConfigFunctionKeyType,
     text: &[u8]
 };
-impl IbmCommand for ConfigLoadProgrammableFunctionKey {
+impl IbmCommand for LoadProgrammableFunctionKey {
     const PREFIX [u8; 3] = b'\x1b!=';
     fn encode(&self, &t: Write) -> io::Result<usize> {
         t.write(&PREFIX)
     }
 }
+
 struct SetAllDefaultFunctionKeys;
-impl IbmCommand for ConfigSetAllDefaultFunctionKeys {
+impl IbmCommand for SetAllDefaultFunctionKeys {
     const PREFIX [u8; 3] = b'\x1b t';
     fn encode(&self, &t: Write) -> io::Result<usize> {
         t.write(&PREFIX)
     }
 }
+
 struct SetDefaultFunctionKey {
-    key: ConfigFunctionKeyLoad
+    key: FunctionKey
 }
-impl IbmCommand for ConfigSetDefaultFunctionKey {
+impl IbmCommand for SetDefaultFunctionKey {
     const PREFIX [u8; 2] = b'\x1bt';
     fn encode(&self, &t: Write) -> io::Result<usize> {
         t.write(&PREFIX)
     }
 }
+
 struct SelectCharacterSetG0Ascii;
 impl IbmCommand for SelectCharacterSetG0Ascii {
     const PREFIX [u8; 3] = b'\x1b<@';
@@ -1125,6 +1251,7 @@ impl IbmCommand for SelectCharacterSetG0Ascii {
         t.write(&PREFIX)
     }
 }
+
 struct SelectCharacterSetG1Ascii;
 impl IbmCommand for SelectCharacterSetG1Ascii {
     const PREFIX [u8; 3] = b'\x1b>@';
@@ -1132,6 +1259,7 @@ impl IbmCommand for SelectCharacterSetG1Ascii {
         t.write(&PREFIX)
     }
 }
+
 struct SelectCharacterSetG0Special;
 impl IbmCommand for SelectCharacterSetG0Special {
     const PREFIX [u8; 3] = b'\x1b<A';
@@ -1139,6 +1267,7 @@ impl IbmCommand for SelectCharacterSetG0Special {
         t.write(&PREFIX)
     }
 }
+
 struct SelectCharacterSetG1Special;
 impl IbmCommand for SelectCharacterSetG1Special {
     const PREFIX [u8; 3] = b'\x1b>A';
@@ -1146,6 +1275,7 @@ impl IbmCommand for SelectCharacterSetG1Special {
         t.write(&PREFIX)
     }
 }
+
 struct SelectCharacterSetG0Extra;
 impl IbmCommand for SelectCharacterSetG0Extra {
     const PREFIX [u8; 3] = b'\x1b<;
@@ -1153,6 +1283,7 @@ impl IbmCommand for SelectCharacterSetG0Extra {
         t.write(&PREFIX)
     }
 }
+
 struct SelectCharacterSetG1Extra;
 impl IbmCommand for SelectCharacterSetG1Extra {
     const PREFIX [u8; 3] = b'\x1b>;
@@ -1160,6 +1291,7 @@ impl IbmCommand for SelectCharacterSetG1Extra {
         t.write(&PREFIX)
     }
 }
+
 struct BeginOutboundTrace;
 impl IbmCommand for BeginOutboundTrace {
     const PREFIX [u8; 3] = b'\x1b :';
@@ -1167,6 +1299,7 @@ impl IbmCommand for BeginOutboundTrace {
         t.write(&PREFIX)
     }
 }
+
 struct EndOutboundTrace;
 impl IbmCommand for EndOutboundTrace {
     const PREFIX [u8; 3] = b'\x1b ;';
@@ -1174,6 +1307,7 @@ impl IbmCommand for EndOutboundTrace {
         t.write(&PREFIX)
     }
 }
+
 struct MandatoryDisconnect;
 impl IbmCommand for MandatoryDisconnect {
     const PREFIX [u8; 2] = b'\x10\x04';
@@ -1181,6 +1315,7 @@ impl IbmCommand for MandatoryDisconnect {
         t.write(&PREFIX)
     }
 }
+
 struct EnterTransparentMode;
 impl IbmCommand for EnterTransparentMode {
     const PREFIX [u8; 2] = b'\x10\x02';
@@ -1188,6 +1323,7 @@ impl IbmCommand for EnterTransparentMode {
         t.write(&PREFIX)
     }
 }
+
 struct ExitTransparentMode;
 impl IbmCommand for ExitTransparentMode {
     const PREFIX [u8; 2] = b'\x10\x03';
@@ -1195,6 +1331,7 @@ impl IbmCommand for ExitTransparentMode {
         t.write(&PREFIX)
     }
 }
+
 struct BeginPassThrough;
 impl IbmCommand for BeginPassThrough {
     const PREFIX [u8; 2] = b'\x10\x12';
@@ -1202,6 +1339,7 @@ impl IbmCommand for BeginPassThrough {
         t.write(&PREFIX)
     }
 }
+
 struct EndPassThrough;
 impl IbmCommand for EndPassThrough {
     const PREFIX [u8; 2] = b'\x10\x14';
