@@ -1,137 +1,53 @@
 use tokio_util::bytes::{Buf, BufMut, BytesMut};
 use tokio::io;
+use std::io::Write;
 use tokio_util::codec::{Decoder, Encoder, FramedWrite, FramedRead};
+use crate::data::*;
+use std::slice;
 
-enum LTA {
-    ETX = 0x03,
-    CR = 0x0d,
-    EOT = 0x04,
-    DC3 = 0x13,
+pub trait IbmCommand {
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize>;
 }
 
-enum ParameterType {
-    Intermediate = 1,
-    Final = 3
-}
+// impl IbmCommand for C0 {
+//     fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+//          let byte = *self as u8;
+//          t.write(slice::from_ref(&byte))
+//     }
+// }
 
-enum OpSpec {
-    Replace = 0x60,
-    Or = 0x61,
-    And = 0x62,
-    Del = 0x7f,
-}
-
-enum C0 {
-    NUL = 0x00,
-    SOH = 0x01,
-    STX = 0x02,
-    ETX = 0x03,
-    EOT = 0x04,
-    ENQ = 0x05,
-    ACK = 0x06,
-    BEL = 0x07,
-    BS = 0x08,
-    HT = 0x09,
-    LF = 0x0a,
-    VT = 0x0b,
-    FF = 0x0c,
-    CR = 0x0d,
-    SO = 0x0e,
-    SI = 0x0f,
-    DLE = 0x10,
-    DC1 = 0x11,
-    DC2 = 0x12,
-    DC3 = 0x13,
-    DC4 = 0x14,
-    NAK = 0x15,
-    SYN = 0x16,
-    ETB = 0x17,
-    CAN = 0x18,
-    EM = 0x19,
-    SUB = 0x1a,
-    ESC = 0x1b,
-    FS = 0x1c,
-    GS = 0x1d,
-    RS = 0x1e,
-    US = 0x1f,
-    SP = 0x20
-}
-
-enum ConfigMachineMode {
-    IBM3151 = 0,
-    IBM3101 = 1,
-    ADM_3A = 2,
-    ADM_5 = 3,
-    ADDS_VP_A2 = 4,
-    HZ_1500 = 5,
-    TVI_910 = 6,
-    TVI_925 = 7,
-    TVI_920 = 15,
-    VT220_C7 = 47,
-    VT220_C8 = 55,
-    VT100 = 63,
-    VT52 = 71,
-    SYSATTACH = 120
-}
-
-enum ConfigOperatingMode {
-    Block = 2,
-    Echo = 0,
-    Character = 1,
-    SysAttach =3
-}
-
-struct SetControl1 {
+pub struct SetControl1 {
     mode: ConfigOperatingMode,
     machine: ConfigMachineMode,
     op: OpSpec
-};
+}
+
+impl SetControl1 {
+    const PREFIX: &[u8;3] = b"\x1b 9";
+}
 impl IbmCommand for SetControl1 {
-    const PREFIX [u8;3] = b'\x1b 9';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        Ok(0)
+        // t.write(Self::PREFIX)
     }
 }
 
-struct ReadControl1;
+pub struct ReadControl1;
+impl ReadControl1 {
+    const PREFIX: &[u8;3] = b"\x1b 7";
+}
 impl IbmCommand for ReadControl1 {
-    const PREFIX [u8;3] = b'\x1b 7';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-enum ConfigForcingInsertLine {
-    Enabled = 1,
-    Disabled = 0
+pub enum ConfigForcingInsert {
+    None,
+    Force
 }
 
-enum ConfigForcingInsertChar {
-    Enabled = 1,
-    Disabled = 0
-}
-
-enum ConfigEnterKeyFunc {
-    Send = 0,
-    Return = 1
-}
-
-enum ConfigCRTSaver {
-    Enabled,
-    Disabled
-}
-
-enum ConfigOperatorTransparentMode {
-    Enabled,
-    Disabled
-}
-
-enum ConfigReturnKeyChar {
-    CR,
-    CRLF
-}
-
-struct SetControl2 {
+pub struct SetControl2 {
     forcing_insert_line: ConfigForcingInsert,
     enter_key: ConfigEnterKeyFunc,
     crt_saver: ConfigCRTSaver,
@@ -140,58 +56,26 @@ struct SetControl2 {
     op: OpSpec
 }
 
+impl SetControl2 {
+    const PREFIX: &[u8; 3] = b"\x1b!9";
+}
 impl IbmCommand for SetControl2 {
-    const PREFIX [u8; 3] = b'\x1b!9';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        Ok(0)
     }
 }
 
-struct ReadControl2;
+pub struct ReadControl2;
+impl ReadControl2 {
+    const PREFIX: &[u8; 3] = b"\x1b!7";
+}
 impl IbmCommand for ReadControl2 {
-    const PREFIX [u8; 3] = b'\x1b!7';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-enum ConfigScroll {
-    None = 0,
-    Jump = 1,
-    Smooth = 2
-}
-
-enum ConfigLineWrap {
-    Off,
-    On
-}
-
-enum ConfigAutoLF {
-    Off,
-    On
-}
-
-enum ConfigAsciiLFChar {
-    LF,
-    NL
-}
-
-enum InsertMode {
-    Mode,
-    Character
-}
-
-enum ConfigTabKeyFunc {
-    Field,
-    Column
-}
-
-enum ConfigReturnKeyFunc {
-    Field,
-    Newline
-}
-
-struct SetControl3 {
+pub struct SetControl3 {
     scroll_temporary: ConfigScroll,
     line_wrap: ConfigLineWrap,
     auto_lf: ConfigAutoLF,
@@ -201,152 +85,85 @@ struct SetControl3 {
     tab_key: ConfigTabKeyFunc,
     return_key_func: ConfigReturnKeyFunc,
     op: OpSpec
-};
+}
 
+impl SetControl3 {
+    const PREFIX: &[u8; 3] = b"\x1b\"9";
+}
 impl IbmCommand for SetControl3 {
-    const PREFIX [u8; 3] = b'\x1b"9';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        Ok(0)
     }
 }
 
-struct ReadControl3;
+pub struct ReadControl3;
+impl ReadControl3 {
+    const PREFIX: &[u8; 3] = b"\x1b\"7";
+}
 impl IbmCommand for ReadControl3 {
-    const PREFIX [u8; 3] = b'\x1b"7';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-enum ConfigSendFunc {
-    Send,
-    SendLine
-}
-
-enum ConfigNullSuppress {
-    Off,
-    On
-}
-enum LockKeyboardMDT{
-    Off,
-    On
-}
-enum ConfigSendDataFormat{
-    Text,
-    AID
-}
-
-struct SetControl4 {
+pub struct SetControl4 {
     send_key: ConfigSendFunc,
     null_suppress: ConfigNullSuppress,
     lock_keyboard: LockKeyboardMDT,
     send_data: ConfigSendDataFormat,
     op: OpSpec
-};
+}
+
+impl SetControl4 {
+    const PREFIX: &[u8; 3] = b"\x1b#9";
+}
+
 impl IbmCommand for SetControl4 {
-    const PREFIX [u8; 3] = b'\x1b#9';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        Ok(0)
     }
 }
 
-struct ReadControl4;
+pub struct ReadControl4;
+impl ReadControl4 {
+    const PREFIX: &[u8; 3] = b"\x1b#7";
+}
 impl IbmCommand for ReadControl4 {
-    const PREFIX [u8; 3] = b'\x1b#7';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-enum LineStopBits {
-    One = 0,
-    Two = 2
-}
-
-enum LineSpeed {
-    B50 = 0,
-    B75 = 1,
-    B110 = 2,
-    B134 = 3,
-    B150 = 4,
-    B200 = 5,
-    B300 = 6,
-    B600 = 7,
-    B1200 = 8,
-    B1800 = 9,
-    B2400 = 10,
-    B3600 = 11,
-    B4800 = 12,
-    B9600 = 14,
-    B19200 = 15,
-    B38400 = 16
-}
-
-enum LineInterface {
-    RS232 = 1,
-    RS422 = 0
-}
-
-enum LineWordLength {
-    Seven = 0,
-    Eight = 1
-}
-
-enum LineParity {
-    Odd = 3,
-    Even = 4,
-    None = 0,
-    Mark = 2,
-    Space= 1
-}
-
-enum LineControl {
-    PRTS = 1,
-    CRTS = 0,
-    IPRTS = 2
-}
-
-enum LineBreakSignal {
-    MS500 = 1,
-    MS170 = 0
-}
-
-enum LinePacing {
-    Enabled = 1,
-    Disabled = 0
-}
-
-struct SetControl5 {
+pub struct SetControl5 {
     line_speed: LineSpeed,
     interface: LineInterface,
     word_length: LineWordLength,
     parity: LineParity,
     line_control: LineControl,
-    break: LineBreakSignal,
-    turnaround: LTA
+    break_signal: LineBreakSignal,
+    turnaround: LineLTA,
     op: OpSpec
 }
+impl SetControl5 {
+    const PREFIX: &[u8; 3] = b"\x1b$9";
+}
 impl IbmCommand for SetControl5 {
-    const PREFIX [u8; 3] = b'\x1b$9';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        Ok(0)
     }
 }
 
-struct ReadControl5;
+pub struct ReadControl5;
+impl ReadControl5 {
+    const PREFIX: &[u8; 3] = b"\x1b$7";
+}
 impl IbmCommand for ReadControl5 {
-    const PREFIX [u8; 3] = b'\x1b$7';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-enum ConfigInboundPassthrough {
-    Disabled = 0,
-    Enabled = 1
-}
-
-struct SetControl6 {
+pub struct SetControl6 {
     line_speed: LineSpeed,
     interface: LineInterface,
     word_length: LineWordLength,
@@ -355,498 +172,519 @@ struct SetControl6 {
     inbound_pacing: LinePacing,
     inbound_passthrough: ConfigInboundPassthrough,
     op: OpSpec
-};
+}
+impl SetControl6 {
+    const PREFIX: &[u8; 3] = b"\x1b%9";
+}
 impl IbmCommand for SetControl6 {
-    const PREFIX [u8; 3] = b'\x1b%9';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        Ok(0)
     }
 }
 
-struct ReadControl6;
+pub struct ReadControl6;
+impl ReadControl6 {
+    const PREFIX: &[u8; 3] = b"\x1b%7";
+}
 impl IbmCommand for ReadControl6 {
-    const PREFIX [u8; 3] = b'\x1b%7';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-enum ConfigPrinterCharset {
-    National = 0,
-    All = 3
-}
-
-enum ConfigPrinterMonitor {
-    NoMonitor = 1,
-    Monitor = 5
-}
-
-struct SetControl7 {
+pub struct SetControl7 {
     printer_charset: ConfigPrinterCharset,
     monitor_dtr: ConfigPrinterMonitor,
     op: OpSpec
 }
+impl SetControl7 {
+    const PREFIX: &[u8; 3] = b"\x1b&9";
+}
 impl IbmCommand for SetControl7 {
-    const PREFIX [u8; 3] = b'\x1b&9';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        Ok(0)
     }
 }
 
-struct ReadControl7;
+pub struct ReadControl7;
+impl ReadControl7 {
+    const PREFIX: &[u8; 3] = b"\x1b&7";
+}
 impl IbmCommand for ReadControl7 {
-    const PREFIX [u8; 3] = b'\x1b&7';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct EnablePrintKeyAttention;
+pub struct EnablePrintKeyAttention;
+impl EnablePrintKeyAttention {
+    const PREFIX: &[u8; 3] = b"\x1b):";
+}
 impl IbmCommand for EnablePrintKeyAttention {
-    const PREFIX [u8; 3] = b'\x1b):';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct DisablePrintKeyAttention;
+pub struct DisablePrintKeyAttention;
+impl DisablePrintKeyAttention {
+    const PREFIX: &[u8; 3] = b"\x1b);";
+}
 impl IbmCommand for DisablePrintKeyAttention {
-    const PREFIX [u8; 3] = b'\x1b);';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct EnableResetKeyAttention;
+pub struct EnableResetKeyAttention;
+impl EnableResetKeyAttention {
+    const PREFIX: &[u8; 3] = b"\x1b(:";
+}
 impl IbmCommand for EnableResetKeyAttention {
-    const PREFIX [u8; 3] = b'\x1b(:';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct DisableResetKeyAttention;
+pub struct DisableResetKeyAttention;
+impl DisableResetKeyAttention {
+    const PREFIX: &[u8; 3] = b"\x1b(;";
+}
 impl IbmCommand for DisableResetKeyAttention {
-    const PREFIX [u8; 3] = b'\x1b(;';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct KeyboardLock;
+pub struct KeyboardLock;
+impl KeyboardLock {
+    const PREFIX: &[u8; 2] = b"\x1b:";
+}
 impl IbmCommand for KeyboardLock {
-    const PREFIX [u8; 2] = b'\x1b:';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct KeyboardUnlock;
+pub struct KeyboardUnlock;
+impl KeyboardUnlock {
+    const PREFIX: &[u8; 2] = b"\x1b;";
+}
 impl IbmCommand for KeyboardUnlock {
-    const PREFIX [u8; 2] = b'\x1b;';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct ResetKeyboardLock;
+pub struct ResetKeyboardLock;
+impl ResetKeyboardLock {
+    const PREFIX: &[u8; 3] = b"\x1b!S";
+}
 impl IbmCommand for ResetKeyboardLock {
-    const PREFIX [u8; 3] = b'\x1b!S';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct ReadModel;impl IbmCommand for ReadModel {
-    const PREFIX [u8; 3] = b'\x1b 6';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+pub struct ReadModel;
+impl ReadModel {
+    const PREFIX: &[u8; 3] = b"\x1b 6";
+
+}
+impl IbmCommand for ReadModel {
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct ReadModelExtended;
+pub struct ReadModelExtended;
+impl ReadModelExtended {
+    const PREFIX: &[u8; 3] = b"\x1b\"6";
+}
 impl IbmCommand for ReadModelExtended {
-    const PREFIX [u8; 3] = b'\x1b"6';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct ReadStatus;
+pub struct ReadStatus;
+impl ReadStatus {
+    const PREFIX: &[u8; 2] = b"\x1b6";
+}
 impl IbmCommand for ReadStatus {
-    const PREFIX [u8; 2] = b'\x1b6';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct ReadTerminalId;
+pub struct ReadTerminalId;
+impl ReadTerminalId {
+    const PREFIX: &[u8; 3] = b"\x1b!6";
+}
 impl IbmCommand for ReadTerminalId {
-    const PREFIX [u8; 3] = b'\x1b!6';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct Cancel;
+pub struct Cancel;
+impl Cancel {
+    const PREFIX: &[u8; 2] = b"\x1bS";
+}
 impl IbmCommand for Cancel {
-    const PREFIX [u8; 2] = b'\x1bS';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct ResetialState;
+pub struct ResetToInitialState;
+impl ResetToInitialState {
+    const PREFIX: &[u8; 3] = b"\x1b S";
+}
 impl IbmCommand for ResetToInitialState {
-    const PREFIX [u8; 3] = b'\x1b S';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct Curso
+pub struct CursorHome;
+impl CursorHome {
+    const PREFIX: &[u8; 2] = b"\x1bH";
+}
 impl IbmCommand for CursorHome {
-    const PREFIX [u8; 2] = b'\x1bH';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct CursorUp;
+pub struct CursorUp;
+impl CursorUp {
+    const PREFIX: &[u8; 2] = b"\x1bA";
+}
 impl IbmCommand for CursorUp {
-    const PREFIX [u8; 2] = b'\x1bA';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct CursorDown;
+pub struct CursorDown;
+impl CursorDown {
+    const PREFIX: &[u8; 2] = b"\x1bB";
+}
 impl IbmCommand for CursorDown {
-    const PREFIX [u8; 2] = b'\x1bB';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct CursorRight;
+pub struct CursorRight;
+impl CursorRight {
+    const PREFIX: &[u8; 2] = b"\x1bC";
+}
 impl IbmCommand for CursorRight {
-    const PREFIX [u8; 2] = b'\x1bC';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct CursorLeft;
+pub struct CursorLeft;
+impl CursorLeft {
+    const PREFIX: &[u8; 2] = b"\x1bD";
+}
 impl IbmCommand for CursorLeft {
-    const PREFIX [u8; 2] = b'\x1bD';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct Index;
+pub struct Index;
+impl Index {
+    const PREFIX: &[u8; 3] = b"\x1b M";
+}
 impl IbmCommand for Index {
-    const PREFIX [u8; 3] = b'\x1b M';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct ReverseIndex;
+pub struct ReverseIndex;
+impl ReverseIndex {
+    const PREFIX: &[u8; 3] = b"\x1b!M";
+}
 impl IbmCommand for ReverseIndex {
-    const PREFIX [u8; 3] = b'\x1b!M';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct InsertCursor;
+pub struct InsertCursor;
+impl InsertCursor {
+    const PREFIX: &[u8; 2] = b"\x1bZ";
+}
 impl IbmCommand for InsertCursor {
-    const PREFIX [u8; 2] = b'\x1bZ';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct NextLine;
+pub struct NextLine;
+impl NextLine {
+    const PREFIX: &[u8; 2] = b"\x1bM";
+}
 impl IbmCommand for NextLine {
-    const PREFIX [u8; 2] = b'\x1bM';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct ReadCursorAddress;
+pub struct ReadCursorAddress;
+impl ReadCursorAddress {
+    const PREFIX: &[u8; 2] = b"\x1b5";
+}
 impl IbmCommand for ReadCursorAddress {
-    const PREFIX [u8; 2] = b'\x1b5';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct ResetBufferAddressMode;
+pub struct ResetBufferAddressMode;
+impl ResetBufferAddressMode {
+    const PREFIX: &[u8; 3] = b"\x1b Z";
+}
 impl IbmCommand for ResetBufferAddressMode {
-    const PREFIX [u8; 3] = b'\x1b Z';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct SetBufferAddress {
+pub struct SetBufferAddress {
     row: u16,
     column: u16
-};
+}
+
+impl SetBufferAddress {
+    const PREFIX: &[u8; 2] = b"\x1bX";
+}
 impl IbmCommand for SetBufferAddress {
-    const PREFIX [u8; 2] = b'\x1bX';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        // t.write(Self::PREFIX);
+        Ok(0)
     }
 }
 
-struct SetCursorAddress {
+pub struct SetCursorAddress {
     row: u16,
     column: u16
-};
+}
+impl SetCursorAddress {
+    const PREFIX: &[u8; 2] = b"\x1bY";
+}
 impl IbmCommand for SetCursorAddress {
-    const PREFIX [u8; 2] = b'\x1bY';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        // t.write(Self::PREFIX)
+        Ok(0)
     }
 }
 
-struct SetBufferExtendedAddress {
+pub struct SetBufferExtendedAddress {
     row: u16,
     column: u16
-};
+}
+impl SetBufferExtendedAddress {
+    const PREFIX: &[u8; 2] = b"\x1bx";
+}
 impl IbmCommand for SetBufferExtendedAddress {
-    const PREFIX [u8; 2] = b'\x1bx';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        // t.write(Self::PREFIX)
+        Ok(0)
     }
 }
 
-struct SetCursorExtendedAddress {
+pub struct SetCursorExtendedAddress {
     row: u16,
     column: u16
-};
+}
+impl SetCursorExtendedAddress {
+    const PREFIX: &[u8; 2] = b"\x1by";
+}
 impl IbmCommand for SetCursorExtendedAddress {
-    const PREFIX [u8; 2] = b'\x1by';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        // t.write(Self::PREFIX)
+        Ok(0)
     }
 }
 
-struct SetColumnTab;
+pub struct SetColumnTab;
+impl SetColumnTab {
+    const PREFIX: &[u8; 2] = b"\x1b0";
+}
 impl IbmCommand for SetColumnTab {
-    const PREFIX [u8; 2] = b'\x1b0';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct ClearColumnTab;
+pub struct ClearColumnTab;
+impl ClearColumnTab {
+    const PREFIX: &[u8; 2] = b"\x1b1";
+}
 impl IbmCommand for ClearColumnTab {
-    const PREFIX [u8; 2] = b'\x1b1';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct ClearAllColumnTab;
+pub struct ClearAllColumnTab;
+impl ClearAllColumnTab {
+    const PREFIX: &[u8; 3] = b"\x1b 1";
+}
 impl IbmCommand for ClearAllColumnTab {
-    const PREFIX [u8; 3] = b'\x1b 1';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct BackTab;
+pub struct BackTab;
+impl BackTab {
+    const PREFIX: &[u8; 2] = b"\x1b2";
+}
 impl IbmCommand for BackTab {
-    const PREFIX [u8; 2] = b'\x1b2';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct ClearAll;
+pub struct ClearAll;
+impl ClearAll {
+    const PREFIX: &[u8; 3] = b"\x1b!L";
+}
 impl IbmCommand for ClearAll {
-    const PREFIX [u8; 3] = b'\x1b!L';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct ClearPage;
+pub struct ClearPage;
+impl ClearPage {
+    const PREFIX: &[u8; 2] = b"\x1bL";
+}
 impl IbmCommand for ClearPage {
-    const PREFIX [u8; 2] = b'\x1bL';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct EraseEOL;
+pub struct EraseEOL;
+impl EraseEOL {
+    const PREFIX: &[u8; 2] = b"\x1bI";
+}
 impl IbmCommand for EraseEOL {
-    const PREFIX [u8; 2] = b'\x1bI';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct EraseEOP;
+pub struct EraseEOP;
+impl EraseEOP {
+    const PREFIX: &[u8; 2] = b"\x1bJ";
+}
 impl IbmCommand for EraseEOP {
-    const PREFIX [u8; 2] = b'\x1bJ';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct EraseInput;
+pub struct EraseInput;
+impl EraseInput {
+    const PREFIX: &[u8; 2] = b"\x1bK";
+}
 impl IbmCommand for EraseInput {
-    const PREFIX [u8; 2] = b'\x1bK';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct DeleteCharacter;
+pub struct DeleteCharacter;
+impl DeleteCharacter {
+    const PREFIX: &[u8; 2] = b"\x1bQ";
+}
 impl IbmCommand for DeleteCharacter {
-    const PREFIX [u8; 2] = b'\x1bQ';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct DeleteLine;
+pub struct DeleteLine;
+impl DeleteLine {
+    const PREFIX: &[u8; 2] = b"\x1bO";
+}
 impl IbmCommand for DeleteLine {
-    const PREFIX [u8; 2] = b'\x1bO';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct InsertCharacter {
+pub struct InsertCharacter {
     insert: u8
-};
+}
+impl InsertCharacter {
+    const PREFIX: &[u8; 2] = b"\x1bP";
+}
 impl IbmCommand for InsertCharacter {
-    const PREFIX [u8; 2] = b'\x1bP';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)?;
+        t.write(slice::from_ref(&self.insert))
     }
 }
 
-struct InsertLine;
+pub struct InsertLine;
+impl InsertLine {
+    const PREFIX: &[u8; 2] = b"\x1bN";
+}
 impl IbmCommand for InsertLine {
-    const PREFIX [u8; 2] = b'\x1bN';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct DisplayHostMessage {
-    message: &[u8]
-};
+pub struct DisplayHostMessage {
+    message: [u8]
+}
+impl DisplayHostMessage {
+    const PREFIX: &[u8; 3] = b"\x1b#;";
+}
 impl IbmCommand for DisplayHostMessage {
-    const PREFIX [u8; 3] = b'\x1b#;';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct WriteHostMessage;
+pub struct WriteHostMessage {
+    message: [u8]
+}
+impl WriteHostMessage {
+    const PREFIX: &[u8; 2] = b"\x1b=";
+}
 impl IbmCommand for WriteHostMessage {
-    const PREFIX [u8; 2] = b'\x1b=';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)?;
+        t.write(&self.message)?;
+        t.write(Self::PREFIX)
     }
 }
 
-struct WriteSendMark;
+pub struct WriteSendMark;
+impl WriteSendMark {
+    const PREFIX: &[u8; 2] = b"\x1bE";
+}
 impl IbmCommand for WriteSendMark {
-    const PREFIX [u8; 2] = b'\x1bE';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-#[bitenum(u1, exhaustive = true)]
-enum AttributeDisplay {
-    Normal = 0,
-    Hidden = 1
-}
 
-#[bitenum(u1, exhaustive = true)]
-enum AttributeIntensity {
-    Normal = 0,
-    High = 1
-}
-
-#[bitenum(u1, exhaustive = true)]
-enum AttributeBlink {
-    Off = 0,
-    On = 1
-}
-
-#[bitenum(u1, exhaustive = true)]
-enum AttributeUnderline {
-    Off = 0,
-    On = 1
-}
-
-#[bitenum(u1, exhaustive = true)]
-enum AttributeVideo {
-    Normal = 0,
-    Reverse = 1
-}
-
-#[bitenum(u1, exhaustive = true)]
-enum FieldNumeric {
-    No = 0,
-    Yes = 1
-}
-
-#[bitenum(u1, exhaustive = true)]
-enum FieldProtected {
-    Unprotected = 0,
-    Protected = 1
-}
-
-#[bitenum(u1, exhaustive = true)]
-enum FieldModified {
-    NotModified = 0,
-    Modified = 1
-}
-
-#bitfield(u8)
-struct SetAttributeParam {
-    #[6..=7]
-    type: ParameterType
-    #[5]
-    display: AttributeDisplay,
-    #[4]
-    intensity: AttributeIntensity,
-    #[3]
-    blink: AttributeBlink,
-    #[2]
-    underline: AttributeUnderline,
-    #[1]
-    video: AttributeVideo
-}
-
-#bitfield(u8)
-struct SetFieldAttributeParam {
-    #[6..=7]
-    type: ParameterType
-    #[5] 0 reserved
-    #4
-    numeric: bool,
-    #[3] 0 reserved
-    #[2]
-    protected: bool,
-    #[1]
-    modified_tag: bool
-}
-
-struct SetFieldAttribute {
+pub struct SetFieldAttribute {
     display: AttributeDisplay,
     intensity: AttributeIntensity,
     blink: AttributeBlink,
@@ -856,505 +694,563 @@ struct SetFieldAttribute {
     protected:  FieldProtected,
     modified: FieldModified,
     op: OpSpec
-};
+}
+impl SetFieldAttribute {
+    const PREFIX: &[u8; 2] = b"\x1b3";
+}
 impl IbmCommand for SetFieldAttribute {
-    const PREFIX [u8; 2] = b'\x1b3';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        // t.write(Self::PREFIX)
+        Ok(0)
     }
 }
 
-struct SetCharacterAttribute {
+pub struct SetCharacterAttribute {
     display: AttributeDisplay,
     intensity: AttributeIntensity,
     blink: AttributeBlink,
     underline: AttributeUnderline,
     video: AttributeVideo,
     op: OpSpec
-};
+}
+impl SetCharacterAttribute {
+    const PREFIX: &[u8; 2] = b"\x1b4";
+}
 impl IbmCommand for SetCharacterAttribute {
-    const PREFIX [u8; 2] = b'\x1b4';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        // t.write(Self::PREFIX)?;
+        Ok(0)
     }
 }
 
-struct EnableDefaultField;
+pub struct EnableDefaultField;
+impl EnableDefaultField {
+    const PREFIX: &[u8; 3] = b"\x1b':";
+}
 impl IbmCommand for EnableDefaultField {
-    const PREFIX [u8; 3] = b'\x1b\':';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct DisableDefaultField;
+pub struct DisableDefaultField;
+impl DisableDefaultField {
+    const PREFIX: &[u8; 3] = b"\x1b';";
+}
 impl IbmCommand for DisableDefaultField {
-    const PREFIX [u8; 3] = b'\x1b\';';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct EnableFieldAttributeVisible;
+pub struct EnableFieldAttributeVisible;
+impl EnableFieldAttributeVisible {
+    const PREFIX: &[u8; 3] = b"\x1b,:";
+}
 impl IbmCommand for EnableFieldAttributeVisible {
-    const PREFIX [u8; 3] = b'\x1b,:';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct DisableFieldAttributeVisible;
+pub struct DisableFieldAttributeVisible;
+impl DisableFieldAttributeVisible {
+    const PREFIX: &[u8; 3] = b"\x1b,;";
+}
 impl IbmCommand for DisableFieldAttributeVisible {
-    const PREFIX [u8; 3] = b'\x1b,;';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct EnableHostProtect;
+pub struct EnableHostProtect;
+impl EnableHostProtect {
+    const PREFIX: &[u8; 3] = b"\x1b&:";
+}
 impl IbmCommand for EnableHostProtect {
-    const PREFIX [u8; 3] = b'\x1b&:';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct DisableHostProtect;
+pub struct DisableHostProtect;
+impl DisableHostProtect {
+    const PREFIX: &[u8; 3] = b"\x1b&;";
+}
 impl IbmCommand for DisableHostProtect {
-    const PREFIX [u8; 3] = b'\x1b&;';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct EnableReadUnprotectedField;
+pub struct EnableReadUnprotectedField;
+impl EnableReadUnprotectedField {
+    const PREFIX: &[u8; 3] = b"\x1b%:";
+}
 impl IbmCommand for EnableReadUnprotectedField {
-    const PREFIX [u8; 3] = b'\x1b%:';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct DisableReadUnprotectedField;
+pub struct DisableReadUnprotectedField;
+impl DisableReadUnprotectedField {
+    const PREFIX: &[u8; 3] = b"\x1b%;";
+}
 impl IbmCommand for DisableReadUnprotectedField {
-    const PREFIX [u8; 3] = b'\x1b%;';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct EnableWriteNull;
+pub struct EnableWriteNull;
+impl EnableWriteNull {
+    const PREFIX: &[u8; 3] = b"\x1b\":";
+}
 impl IbmCommand for EnableWriteNull {
-    const PREFIX [u8; 3] = b'\x1b":';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct DisableWriteNull;
+pub struct DisableWriteNull;
+impl DisableWriteNull {
+    const PREFIX: &[u8; 3] = b"\x1b\";";
+}
 impl IbmCommand for DisableWriteNull {
-    const PREFIX [u8; 3] = b'\x1b";';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct CreateViewport24x80;
+pub struct CreateViewport24x80;
+impl CreateViewport24x80 {
+    const PREFIX: &[u8; 8] = b"\x1b r!!8\"P";
+}
 impl IbmCommand for CreateViewport24x80 {
-    const PREFIX [u8; 8] = b'\x1b r!!8"P';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct CreateViewport25x80;
+pub struct CreateViewport25x80;
+impl CreateViewport25x80 {
+    const PREFIX: &[u8; 8] = b"\x1b r!!9\"P";
+}
 impl IbmCommand for CreateViewport25x80 {
-    const PREFIX [u8; 8] = b'\x1b r!!9"P';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct CreateViewport24x132;
+pub struct CreateViewport24x132;
+impl CreateViewport24x132 {
+    const PREFIX: &[u8; 8] = b"\x1b r!!8$D";
+}
 impl IbmCommand for CreateViewport24x132 {
-    const PREFIX [u8; 8] = b'\x1b r!!8$D';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct CreateViewport25x132;
+pub struct CreateViewport25x132;
+impl CreateViewport25x132 {
+    const PREFIX: &[u8; 8] = b"\x1b r!!9$D";
+}
 impl IbmCommand for CreateViewport25x132 {
-    const PREFIX [u8; 8] = b'\x1b r!!9$D';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct CreateDoubleViewport {
+pub struct CreateDoubleViewport {
     height: (u8, u8)
-};
+}
+impl CreateDoubleViewport {
+    const PREFIX: &[u8; 5] = b"\x1b r\"!";
+}
 impl IbmCommand for CreateDoubleViewport {
-     const PREFIX [u8; 5] = b'\x1b r"!';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct CreateTripleViewport {
+pub struct CreateTripleViewport {
     height: (u8, u8, u8)
-};
+}
+impl CreateTripleViewport {
+    const PREFIX: &[u8; 5] = b"\x1b r#!";
+}
 impl IbmCommand for CreateTripleViewport {
-    const PREFIX [u8; 5] = b'\x1b r#!';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct SelectActivePartitionA;
+pub struct SelectActivePartitionA;
+impl SelectActivePartitionA {
+    const PREFIX: &[u8; 4] = b"\x1b!qA";
+}
 impl IbmCommand for SelectActivePartitionA {
-    const PREFIX [u8; 4] = b'\x1b!qA';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct SelectActivePartitionB;
+pub struct SelectActivePartitionB;
+impl SelectActivePartitionB {
+    const PREFIX: &[u8; 4] = b"\x1b!qB";
+}
 impl IbmCommand for SelectActivePartitionB {
-    const PREFIX [u8; 3] = b'\x1b!qB';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct SelectActivePartitionC;
+pub struct SelectActivePartitionC;
+impl SelectActivePartitionC {
+    const PREFIX: &[u8; 4] = b"\x1b!qC";
+}
 impl IbmCommand for SelectActivePartitionC {
-    const PREFIX [u8; 3] = b'\x1b!qC';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct SelectHostPartitionA;
+pub struct SelectHostPartitionA;
+impl SelectHostPartitionA {
+    const PREFIX: &[u8; 3] = b"\x1bqA";
+}
 impl IbmCommand for SelectHostPartitionA {
-    const PREFIX [u8; 3] = b'\x1bqA';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct SelectHostPartitionB;
+pub struct SelectHostPartitionB;
+impl SelectHostPartitionB {
+    const PREFIX: &[u8; 3] = b"\x1bqB";
+}
 impl IbmCommand for SelectHostPartitionB {
-    const PREFIX [u8; 3] = b'\x1bqB';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct SelectHostPartitionC;
+pub struct SelectHostPartitionC;
+impl SelectHostPartitionC {
+    const PREFIX: &[u8; 3] = b"\x1bqC";
+}
 impl IbmCommand for SelectHostPartitionC {
-    const PREFIX [u8; 3] = b'\x1bqC';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct JumpPartition;
+pub struct JumpPartition;
+impl JumpPartition {
+    const PREFIX: &[u8; 3] = b"\x1b\"A";
+}
 impl IbmCommand for JumpPartition {
-    const PREFIX [u8; 3] = b'\x1b"A';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct EnablePartitionSeparator;
+pub struct EnablePartitionSeparator;
+impl EnablePartitionSeparator {
+    const PREFIX: &[u8; 3] = b"\x1b+:";
+}
 impl IbmCommand for EnablePartitionSeparator {
-    const PREFIX [u8; 3] = b'\x1b+:';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct DisablePartitionSeparator;
+pub struct DisablePartitionSeparator;
+impl DisablePartitionSeparator {
+    const PREFIX: &[u8; 3] = b"\x1b+;";
+}
 impl IbmCommand for DisablePartitionSeparator {
-    const PREFIX [u8; 3] = b'\x1b+;';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct EnableOIADivider;
+pub struct EnableOIADivider;
+impl EnableOIADivider {
+    const PREFIX: &[u8; 3] = b"\x1b*:";
+}
 impl IbmCommand for EnableOIADivider {
-    const PREFIX [u8; 3] = b'\x1b*:';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct DisableOIADivider;
+pub struct DisableOIADivider;
+impl DisableOIADivider {
+    const PREFIX: &[u8; 3] = b"\x1b*;";
+}
 impl IbmCommand for DisableOIADivider {
-    const PREFIX [u8; 3] = b'\x1b*;';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct DisplayMachineStatus;
+pub struct DisplayMachineStatus;
+impl DisplayMachineStatus {
+    const PREFIX: &[u8; 3] = b"\x1b#:";
+}
 impl IbmCommand for DisplayMachineStatus {
-    const PREFIX [u8; 3] = b'\x1b#:';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct ReadLine;
+pub struct ReadLine;
+impl ReadLine {
+    const PREFIX: &[u8; 3] = b"\x1b!8";
+}
 impl IbmCommand for ReadLine {
-    const PREFIX [u8; 3] = b'\x1b!8';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct ReadPage;
+pub struct ReadPage;
+impl ReadPage {
+    const PREFIX: &[u8; 2] = b"\x1b8";
+}
 impl IbmCommand for ReadPage {
-    const PREFIX [u8; 2] = b'\x1b8';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct ReadMessage;
+pub struct ReadMessage;
+impl ReadMessage {
+    const PREFIX: &[u8; 3] = b"\x1b 8";
+}
 impl IbmCommand for ReadMessage {
-    const PREFIX [u8; 3] = b'\x1b 8';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct ReadAll;
+pub struct ReadAll;
+impl ReadAll {
+    const PREFIX: &[u8; 3] = b"\x1b#8";
+}
 impl IbmCommand for ReadAll {
-    const PREFIX [u8; 3] = b'\x1b#8';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct PrintLine;
+pub struct PrintLine;
+impl PrintLine {
+    const PREFIX: &[u8; 2] = b"\x1bU";
+}
 impl IbmCommand for PrintLine {
-    const PREFIX [u8; 2] = b'\x1bU';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct PrintScreen;
+pub struct PrintScreen;
+impl PrintScreen {
+    const PREFIX: &[u8; 3] = b"\x1b W";
+}
 impl IbmCommand for PrintScreen {
-    const PREFIX [u8; 3] = b'\x1b W';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct PrintMessage;
+pub struct PrintMessage;
+impl PrintMessage {
+    const PREFIX: &[u8; 2] = b"\x1bV";
+}
 impl IbmCommand for PrintMessage {
-    const PREFIX [u8; 2] = b'\x1bV';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct PrintViewport;
+pub struct PrintViewport;
+impl PrintViewport {
+    const PREFIX: &[u8; 2] = b"\x1bW";
+}
 impl IbmCommand for PrintViewport {
-    const PREFIX [u8; 2] = b'\x1bW';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-enum FunctionKey {
-    F1 = 1,
-    F2 = 2,
-    F3 = 3,
-    F4 = 4,
-    F5 = 5,
-    F6 = 6,
-    F7 = 7,
-    F8 = 8,
-    F9 = 9,
-    F10 = 10,
-    F11 = 11
-    F12 = 12,
-    F13 = 13,
-    F14 = 14,
-    F15 = 15,
-    F16 = 16,
-    F17 = 17,
-    F18 = 18,
-    F19 = 19,
-    F20 = 20,
-    F21 = 21,
-    F22 = 22,
-    F23 = 23,
-    F24 = 24,
-    F26 = 26,
-    F27 = 27,
-    F28 = 28,
-    F29 = 29,
-    F30 = 30,
-    F31 = 31,
-    F32 = 32,
-    F33 = 33,
-    F34 = 34,
-    F35 = 35,
-    F36 = 36
-}
-
-enum ConfigFunctionKeyType {
-    AID = 0,
-    Text = 1
-}
-
-struct LoadProgrammableFunctionKey {
+pub struct LoadProgrammableFunctionKey {
     key: FunctionKey,
-    type: ConfigFunctionKeyType,
-    text: &[u8]
-};
+    kind: ConfigFunctionKeyKind,
+    text: [u8]
+}
+impl LoadProgrammableFunctionKey {
+    const PREFIX: &[u8; 3] = b"\x1b!=";
+}
 impl IbmCommand for LoadProgrammableFunctionKey {
-    const PREFIX [u8; 3] = b'\x1b!=';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        // t.write(Self::PREFIX)
+        Ok(0)
     }
 }
 
-struct SetAllDefaultFunctionKeys;
+pub struct SetAllDefaultFunctionKeys;
+impl SetAllDefaultFunctionKeys {
+    const PREFIX: &[u8; 3] = b"\x1b t";
+}
 impl IbmCommand for SetAllDefaultFunctionKeys {
-    const PREFIX [u8; 3] = b'\x1b t';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct SetDefaultFunctionKey {
+pub struct SetDefaultFunctionKey {
     key: FunctionKey
 }
+impl SetDefaultFunctionKey {
+    const PREFIX: &[u8; 2] = b"\x1bt";
+}
 impl IbmCommand for SetDefaultFunctionKey {
-    const PREFIX [u8; 2] = b'\x1bt';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        // t.write(Self::PREFIX)
+        Ok(0)
     }
 }
 
-struct SelectCharacterSetG0Ascii;
+pub struct SelectCharacterSetG0Ascii;
+impl SelectCharacterSetG0Ascii {
+    const PREFIX: &[u8; 3] = b"\x1b<@";
+}
 impl IbmCommand for SelectCharacterSetG0Ascii {
-    const PREFIX [u8; 3] = b'\x1b<@';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct SelectCharacterSetG1Ascii;
+pub struct SelectCharacterSetG1Ascii;
+impl SelectCharacterSetG1Ascii {
+    const PREFIX: &[u8; 3] = b"\x1b>@";
+}
 impl IbmCommand for SelectCharacterSetG1Ascii {
-    const PREFIX [u8; 3] = b'\x1b>@';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct SelectCharacterSetG0Special;
+pub struct SelectCharacterSetG0Special;
+impl SelectCharacterSetG0Special {
+    const PREFIX: &[u8; 3] = b"\x1b<A";
+}
 impl IbmCommand for SelectCharacterSetG0Special {
-    const PREFIX [u8; 3] = b'\x1b<A';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct SelectCharacterSetG1Special;
+pub struct SelectCharacterSetG1Special;
+impl SelectCharacterSetG1Special {
+    const PREFIX: &[u8; 3] = b"\x1b>A";
+}
 impl IbmCommand for SelectCharacterSetG1Special {
-    const PREFIX [u8; 3] = b'\x1b>A';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct SelectCharacterSetG0Extra;
+pub struct SelectCharacterSetG0Extra;
+impl SelectCharacterSetG0Extra {
+    const PREFIX: &[u8; 3] = b"\x1b<B";
+}
 impl IbmCommand for SelectCharacterSetG0Extra {
-    const PREFIX [u8; 3] = b'\x1b<;
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct SelectCharacterSetG1Extra;
+pub struct SelectCharacterSetG1Extra;
+impl SelectCharacterSetG1Extra {
+    const PREFIX: &[u8; 3] = b"\x1b>B";
+}
 impl IbmCommand for SelectCharacterSetG1Extra {
-    const PREFIX [u8; 3] = b'\x1b>;
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct BeginOutboundTrace;
+pub struct BeginOutboundTrace;
+impl BeginOutboundTrace {
+    const PREFIX: &[u8; 3] = b"\x1b :";
+}
 impl IbmCommand for BeginOutboundTrace {
-    const PREFIX [u8; 3] = b'\x1b :';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct EndOutboundTrace;
+pub struct EndOutboundTrace;
+impl EndOutboundTrace {
+    const PREFIX: &[u8; 3] = b"\x1b ;";
+}
 impl IbmCommand for EndOutboundTrace {
-    const PREFIX [u8; 3] = b'\x1b ;';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct MandatoryDisconnect;
+pub struct MandatoryDisconnect;
+impl MandatoryDisconnect {
+    const PREFIX: &[u8; 2] = b"\x10\x04";
+}
 impl IbmCommand for MandatoryDisconnect {
-    const PREFIX [u8; 2] = b'\x10\x04';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct EnterTransparentMode;
+pub struct EnterTransparentMode;
+impl EnterTransparentMode {
+    const PREFIX: &[u8; 2] = b"\x10\x02";
+}
 impl IbmCommand for EnterTransparentMode {
-    const PREFIX [u8; 2] = b'\x10\x02';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct ExitTransparentMode;
+pub struct ExitTransparentMode;
+impl ExitTransparentMode {
+    const PREFIX: &[u8; 2] = b"\x10\x03";
+}
 impl IbmCommand for ExitTransparentMode {
-    const PREFIX [u8; 2] = b'\x10\x03';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct BeginPassThrough;
+pub struct BeginPassThrough;
+impl BeginPassThrough {
+    const PREFIX: &[u8; 2] = b"\x10\x12";
+}
 impl IbmCommand for BeginPassThrough {
-    const PREFIX [u8; 2] = b'\x10\x12';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
 
-struct EndPassThrough;
+pub struct EndPassThrough;
+impl EndPassThrough {
+    const PREFIX: &[u8; 2] = b"\x10\x14";
+}
 impl IbmCommand for EndPassThrough {
-    const PREFIX [u8; 2] = b'\x10\x14';
-    fn encode(&self, &t: Write) -> io::Result<usize> {
-        t.write(&PREFIX)
-    }
-}
-
-trait IbmCommand {
-    fn encode(&self, t: Write) -> Result<usize, Error>;
-}
-
-impl IbmComand for C0 {
-    fn encode(&self, t: Write) -> Result<usize, Error> {
-         let byte = self as u8; 2
-         t.write(slice.from_ref(byte))
+    fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
+        t.write(Self::PREFIX)
     }
 }
