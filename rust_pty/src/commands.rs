@@ -134,16 +134,6 @@ impl IbmCommand for ReadControl4 {
     }
 }
 
-pub struct SetControl5 {
-    line_speed: LineSpeed,
-    interface: LineInterface,
-    word_length: LineWordLength,
-    parity: LineParity,
-    line_control: LineControl,
-    break_signal: LineBreakSignal,
-    turnaround: LineLTA,
-    op: OpSpec
-}
 impl SetControl5 {
     const PREFIX: &[u8; 3] = b"\x1b$9";
 }
@@ -457,10 +447,6 @@ impl IbmCommand for ResetBufferAddressMode {
     }
 }
 
-pub struct SetBufferAddress {
-    row: u16,
-    column: u16
-}
 
 impl SetBufferAddress {
     const PREFIX: &[u8; 2] = b"\x1bX";
@@ -472,10 +458,6 @@ impl IbmCommand for SetBufferAddress {
     }
 }
 
-pub struct SetCursorAddress {
-    row: u16,
-    column: u16
-}
 impl SetCursorAddress {
     const PREFIX: &[u8; 2] = b"\x1bY";
 }
@@ -486,10 +468,6 @@ impl IbmCommand for SetCursorAddress {
     }
 }
 
-pub struct SetBufferExtendedAddress {
-    row: u16,
-    column: u16
-}
 impl SetBufferExtendedAddress {
     const PREFIX: &[u8; 2] = b"\x1bx";
 }
@@ -659,17 +637,13 @@ impl IbmCommand for DisplayHostMessage {
     }
 }
 
-pub struct WriteHostMessage {
-    message: [u8]
-}
+pub struct ToStatusLine;
 impl WriteHostMessage {
     const PREFIX: &[u8; 2] = b"\x1b=";
 }
-impl IbmCommand for WriteHostMessage {
+impl IbmCommand for ToStatusLine {
     fn encode<W: Write>(&self, t: &mut W) -> io::Result<usize> {
         t.write(Self::PREFIX)?;
-        t.write(&self.message)?;
-        t.write(Self::PREFIX)
     }
 }
 

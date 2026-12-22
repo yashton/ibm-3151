@@ -1,6 +1,7 @@
 use bitbybit::*;
 use arbitrary_int::*;
 
+#[repr(u8)]
 pub enum Charset {
     ASCII = 64,
     ISO = 65,
@@ -12,19 +13,13 @@ pub enum Charbank {
     G1
 }
 
-pub enum LTA {
-    ETX = 0x03,
-    CR = 0x0d,
-    EOT = 0x04,
-    DC3 = 0x13,
-}
-
 #[bitenum(u2, exhaustive = false)]
 pub enum Parameter {
     Intermediate = 1,
     Final = 3
 }
 
+#[repr(u8)]
 pub enum OpSpec {
     Replace = 0x60,
     Or = 0x61,
@@ -32,6 +27,7 @@ pub enum OpSpec {
     Del = 0x7f,
 }
 
+#[repr(u8)]
 pub enum C0 {
     NUL = 0x00,
     SOH = 0x01,
@@ -70,7 +66,9 @@ pub enum C0 {
 
 #[allow(non_camel_case_types)]
 #[bitenum(u7, exhaustive = false)]
+#[derive(Default)]
 pub enum ConfigMachineMode {
+    #[default]
     IBM3151 = 0,
     IBM3101 = 1,
     ADM_3A = 2,
@@ -88,124 +86,170 @@ pub enum ConfigMachineMode {
 }
 
 #[bitenum(u2, exhaustive = true)]
+#[derive(Default)]
 pub enum ConfigOperatingMode {
+    #[default]
     Block = 2,
     Echo = 0,
     Character = 1,
     SysAttach = 3
 }
 
-
 #[bitenum(u1, exhaustive = true)]
+#[derive(Default)]
 pub enum ConfigForcingInsertLine {
-    Enabled = 1,
-    Disabled = 0
+    #[default]
+    Disabled = 0,
+    Enabled = 1
 }
 
 #[bitenum(u1, exhaustive = true)]
+#[derive(Default)]
 pub enum ConfigForcingInsertChar {
-    Enabled = 1,
-    Disabled = 0
+    #[default]
+    Disabled = 0,
+    Enabled = 1
 }
 
 #[bitenum(u1, exhaustive = true)]
+#[derive(Default)]
 pub enum ConfigEnterKeyFunc {
-    Send = 0,
-    Return = 1
+    #[default]
+    Return = 1,
+    Send = 0
 }
 
 #[bitenum(u1, exhaustive = true)]
+#[derive(Default)]
 pub enum ConfigCRTSaver {
+    #[default]
     Enabled = 1,
     Disabled = 0
 }
 
 #[bitenum(u1, exhaustive = true)]
-pub enum ConfigOperatorTransparentMode {
-    Enabled,
-    Disabled
+#[derive(Default)]
+pub enum ConfigOperatorFieldAttribute {
+    #[default]
+    Disabled = 1,
+    Reserved = 0
 }
 
 #[bitenum(u1, exhaustive = true)]
+#[derive(Default)]
+pub enum ConfigOperatorTransparentMode {
+    #[default]
+    Enabled = 0,
+    Disabled = 1
+}
+
+#[bitenum(u1, exhaustive = true)]
+#[derive(Default)]
 pub enum ConfigReturnKeyChar {
+    #[default]
     CR,
     CRLF
 }
 
 #[bitenum(u2, exhaustive = true)]
+#[derive(Default)]
 pub enum ConfigScroll {
     None = 0,
+    #[default]
     Jump = 1,
     Smooth = 2,
-    Unused = 3
+    Unused = 3 // Smooth slow?
 }
 
 #[bitenum(u1, exhaustive = true)]
+#[derive(Default)]
 pub enum ConfigLineWrap {
     Off = 0,
+    #[default]
     On = 1
 }
 
 #[bitenum(u1, exhaustive = true)]
+#[derive(Default)]
 pub enum ConfigAutoLF {
+    #[default]
     On = 1,
     Off = 0
 }
 
 #[bitenum(u1, exhaustive = true)]
+#[derive(Default)]
 pub enum ConfigAsciiLFChar {
+    #[default]
     LF,
     NL
 }
 
 #[bitenum(u1, exhaustive = true)]
+#[derive(Default)]
 pub enum InsertMode {
+    #[default]
     Mode = 0,
     Character = 1
 }
 
 #[bitenum(u1, exhaustive = true)]
+#[derive(Default)]
 pub enum ConfigTabKeyFunc {
+    #[default]
     Field = 0,
     Column = 1
 }
 
 #[bitenum(u1, exhaustive = true)]
+#[derive(Default)]
 pub enum ConfigReturnKeyFunc {
+    #[default]
     Field = 0,
     Newline = 1
 }
 
 #[bitenum(u1, exhaustive = true)]
+#[derive(Default)]
 pub enum ConfigSendFunc {
+    #[default]
     Send = 0,
     SendLine = 1
 }
 
 #[bitenum(u1, exhaustive = true)]
+#[derive(Default)]
 pub enum ConfigNullSuppress {
+    #[default]
     On = 1,
     Off = 0
 }
 #[bitenum(u1, exhaustive = true)]
+#[derive(Default)]
 pub enum LockKeyboardMDT{
+    #[default]
     Off = 0,
     On = 1
 }
 #[bitenum(u1, exhaustive = true)]
+#[derive(Default)]
 pub enum ConfigSendDataFormat{
+    #[default]
     Text = 0,
     AID = 1
 }
 
 
 #[bitenum(u1, exhaustive = true)]
+#[derive(Default)]
 pub enum LineStopBits {
+    #[default]
     One = 0,
     Two = 1
 }
 
 #[bitenum(u5, exhaustive = false)]
+#[derive(Default)]
 pub enum LineSpeed {
     B50 = 0,
     B75 = 1,
@@ -220,25 +264,32 @@ pub enum LineSpeed {
     B2400 = 10,
     B3600 = 11,
     B4800 = 12,
+    #[default]
     B9600 = 14,
     B19200 = 15,
     B38400 = 16
 }
 
 #[bitenum(u1, exhaustive = true)]
+#[derive(Default)]
 pub enum LineInterface {
+    #[default]
     RS232 = 1,
     RS422 = 0
 }
 
 #[bitenum(u1, exhaustive = true)]
+#[derive(Default)]
 pub enum LineWordLength {
+    #[default]
     Seven = 0,
     Eight = 1
 }
 
 #[bitenum(u3, exhaustive = false)]
+#[derive(Default)]
 pub enum LineParity {
+    #[default]
     Odd = 3,
     Even = 4,
     None = 0,
@@ -247,26 +298,34 @@ pub enum LineParity {
 }
 
 #[bitenum(u2, exhaustive = false)]
+#[derive(Default)]
 pub enum LineControl {
+    #[default]
     PRTS = 1,
     CRTS = 0,
     IPRTS = 2
 }
 
 #[bitenum(u1, exhaustive = true)]
+#[derive(Default)]
 pub enum LineBreakSignal {
+    #[default]
     MS500 = 1,
     MS170 = 0
 }
 
 #[bitenum(u1, exhaustive = true)]
+#[derive(Default)]
 pub enum LinePacing {
+    #[default]
     Enabled = 1,
     Disabled = 0
 }
 
 #[bitenum(u2, exhaustive = true)]
+#[derive(Default)]
 pub enum LineLTA {
+    #[default]
     ETX = 0,
     CR = 1,
     EOT = 2,
@@ -274,13 +333,17 @@ pub enum LineLTA {
 }
 
 #[bitenum(u1, exhaustive = true)]
+#[derive(Default)]
 pub enum ConfigInboundPassthrough {
+    #[default]
     Disabled = 0,
     Enabled = 1
 }
 
 #[bitenum(u2, exhaustive = false)]
+#[derive(Default)]
 pub enum ConfigPrinterCharset {
+    #[default]
     National = 0,
     All = 3
 }
@@ -292,82 +355,185 @@ pub enum ConfigPrinterMonitor {
 }
 
 #[bitenum(u1, exhaustive = true)]
+#[derive(Default)]
 pub enum AttributeDisplay {
-    Normal = 0,
+    #[default]
+    Visible = 0,
     Hidden = 1
 }
 
 #[bitenum(u1, exhaustive = true)]
+#[derive(Default)]
 pub enum AttributeIntensity {
+    #[default]
     Normal = 0,
     High = 1
 }
 
 #[bitenum(u1, exhaustive = true)]
+#[derive(Default)]
 pub enum AttributeBlink {
+    #[default]
     Off = 0,
     On = 1
 }
 
 #[bitenum(u1, exhaustive = true)]
+#[derive(Default)]
 pub enum AttributeUnderline {
+    #[default]
     Off = 0,
     On = 1
 }
 
 #[bitenum(u1, exhaustive = true)]
+#[derive(Default)]
 pub enum AttributeVideo {
+    #[default]
     Normal = 0,
     Reverse = 1
 }
 
 #[bitenum(u1, exhaustive = true)]
+#[derive(Default)]
 pub enum FieldNumeric {
+    #[default]
     No = 0,
     Yes = 1
 }
 
 #[bitenum(u1, exhaustive = true)]
+#[derive(Default)]
 pub enum FieldProtected {
+    #[default]
     Unprotected = 0,
     Protected = 1
 }
 
 #[bitenum(u1, exhaustive = true)]
+#[derive(Default)]
 pub enum FieldModified {
+    #[default]
     NotModified = 0,
     Modified = 1
 }
 
-// #[bitfield(u8)]
-// pub struct SetAttributeParam {
-//     #[bits(6..=7, rw)]
-//     parameter: Parameter,
-//     #[bit(5,rw)]
-//     visible: AttributeDisplay,
-//     #[bit(4,rw)]
-//     intensity: AttributeIntensity,
-//     #[bit(3,rw)]
-//     blink: AttributeBlink,
-//     #[bit(2,rw)]
-//     underline: AttributeUnderline,
-//     #[bit(1,rw)]
-//     video: AttributeVideo
-// }
+#[bitfield(u8, default=0x40)]
+pub struct AttributeParam {
+    #[bits(5..=6, w)]
+    parameter: Parameter,
+    #[bit(4, rw)]
+    display: AttributeDisplay,
+    #[bit(3, rw)]
+    intensity: AttributeIntensity,
+    #[bit(2, rw)]
+    blink: AttributeBlink,
+    #[bit(1, rw)]
+    underline: AttributeUnderline,
+    #[bit(0, rw)]
+    video: AttributeVideo
+}
 
-// #[bitfield(u8)]
-// pub struct SetFieldAttributeParam {
-//     #[bits(6..=7, rw)]
-//     parameter: Parameter,
-//     #[bit(4, rw)]
-//     numeric: bool,
-//     #[bit(2,rw)]
-//     protected: bool,
-//     #[bit(1,rw)]
-//     modified_tag: bool
-// }
+impl AttributeParam {
+    pub fn set(display: AttributeDisplay,
+            intensity: AttributeIntensity,
+            blink: AttributeBlink,
+            underline: AttributeUnderline,
+            video: AttributeVideo) -> AttributeParam {
+        AttributeParam::builder()
+            .with_parameter(Parameter::Final)
+            .with_display(display)
+            .with_intensity(intensity)
+            .with_blink(blink)
+            .with_underline(underline)
+            .with_video(video)
+            .build()
+    }
+    pub fn set_mask(display: Option<AttributeDisplay>,
+                intensity: Option<AttributeIntensity>,
+                blink: Option<AttributeBlink>,
+                underline: Option<AttributeUnderline>,
+                video: Option<AttributeVideo>) -> (AttributeParam, OpSpec) {
+        let param = AttributeParam::builder()
+            .with_parameter(Parameter::Intermediate)
+            .with_display(display.unwrap_or(AttributeDisplay::Visible))
+            .with_intensity(intensity.unwrap_or(AttributeIntensity::Normal))
+            .with_blink(blink.unwrap_or(AttributeBlink::Off))
+            .with_underline(underline.unwrap_or(AttributeUnderline::Off))
+            .with_video(video.unwrap_or(AttributeVideo::Normal))
+            .build();
+        (param, OpSpec::Or)
+    }
+    pub fn clear_mask(display: Option<AttributeDisplay>,
+            intensity: Option<AttributeIntensity>,
+            blink: Option<AttributeBlink>,
+            underline: Option<AttributeUnderline>,
+            video: Option<AttributeVideo>) -> (AttributeParam, OpSpec) {
+        let param = AttributeParam::builder()
+             .with_parameter(Parameter::Intermediate)
+             .with_display(display.unwrap_or(AttributeDisplay::Hidden))
+             .with_intensity(intensity.unwrap_or(AttributeIntensity::High))
+             .with_blink(blink.unwrap_or(AttributeBlink::On))
+             .with_underline(underline.unwrap_or(AttributeUnderline::On))
+             .with_video(video.unwrap_or(AttributeVideo::Reverse))
+             .build();
+        (param, OpSpec::And)
+    }
+    pub fn update_display(display: AttributeDisplay) -> (AttributeParam, OpSpec) {
+        match display {
+            AttributeDisplay::Visible =>
+                Self::clear_mask(Some(display), None, None, None, None),
+            AttributeDisplay::Hidden =>
+                Self::set_mask(Some(display), None, None, None, None)
+        }
+    }
+    pub fn update_intensity(intensity: AttributeIntensity) -> (AttributeParam, OpSpec) {
+        match intensity {
+            AttributeIntensity::Normal =>
+                Self::clear_mask(None, Some(intensity), None, None, None),
+            AttributeIntensity::High =>
+                Self::set_mask(None, Some(intensity), None, None, None)
+        }
+    }
+    pub fn update_blink(blink: AttributeBlink) -> (AttributeParam, OpSpec) {
+        match blink {
+            AttributeBlink::Off=>
+                Self::clear_mask(None, None, Some(blink), None, None),
+            AttributeBlink::On=>
+                Self::set_mask(None, None, Some(blink), None, None)
+        }
+    }
+    pub fn update_underline(underline: AttributeUnderline) -> (AttributeParam, OpSpec) {
+        match underline {
+            AttributeUnderline::Off=>
+                Self::clear_mask(None, None, None, Some(underline), None),
+            AttributeUnderline::On =>
+                Self::set_mask(None, None, None, Some(underline), None)
+        }
+    }
+    pub fn update_video(video: AttributeVideo) -> (AttributeParam, OpSpec) {
+        match video{
+            AttributeVideo::Normal=>
+                Self::clear_mask(None, None, None, None, Some(video)),
+            AttributeVideo::Reverse =>
+                Self::set_mask(None, None, None, None, Some(video))
+        }
+    }
+}
 
-#[bitenum(u10, exhaustive = false)]
+#[bitfield(u8)]
+pub struct FieldAttributeParam {
+    #[bits(5..=6, w)]
+    parameter: Parameter,
+    #[bit(3, rw)]
+    numeric: bool,
+    #[bit(1,rw)]
+    protected: bool,
+    #[bit(0,rw)]
+    modified_tag: bool
+}
+
+#[bitenum(u10, exhaustive=false)]
 pub enum FunctionKey {
     F1 = 1,
     F2 = 2,
@@ -401,17 +567,38 @@ pub enum FunctionKey {
     F30 = 30,
     F31 = 31,
     F32 = 32,
-    F33 = 33,
-    F34 = 34,
-    F35 = 35,
-    F36 = 36
+    F33 = 64,
+    F34 = 96,
+    F35 = 128,
+    F36 = 160
 }
 
 #[bitenum(u1, exhaustive = true)]
-pub enum ConfigFunctionKeyKind {
+#[derive(Default)]
+pub enum FunctionKeyFormat{
+    #[default]
     AID = 0,
     Text = 1
 }
+
+#[bitfield(u8, default=0x4)]
+pub struct FunctionKeyFormatParam {
+    #[bits(5..=6, w)]
+    param_fn: Parameter,
+    #[bit(0, w)]
+    format: FunctionKeyFormat
+}
+
+#[bitfield(u16, default = 0x40)]
+pub struct FunctionKeyParam {
+    #[bits(13..=14, w)]
+    param_fn: Parameter,
+    #[bits(5..=6, w)]
+    param_fnx: Parameter,
+    #[bits([0..=4, 7..=12], w)]
+    key: FunctionKey
+}
+
 #[bitenum(u2, exhaustive = true)]
 pub enum CommandError {
     Fine = 0,
@@ -420,16 +607,17 @@ pub enum CommandError {
     Undef2 = 3
 }
 
-// #[bitfield(u8)]
-// pub struct ReadStatusParam1 {
-//     #[bits(6..=7, rw)] kind: Result<Parameter, UInt<u8, 2>>,
-//     #[bit(5, rw)]
-//     buffer_overrun: bool,
-//     #[bit(4, rw)]
-//     parity_error: bool,
-//     #[bits(1..=2, rw)]
-//     error: Result<CommandError, UInt<u8, 2>>
-// }
+#[bitfield(u8)]
+pub struct ReadStatusParam1 {
+    #[bits(5..=6, w)]
+    kind: Parameter,
+    #[bit(4, r)]
+    buffer_overrun: bool,
+    #[bit(3, r)]
+    parity_error: bool,
+    #[bits(0..=1, r)]
+    error: CommandError
+}
 
 #[bitenum(u1, exhaustive = true)]
 pub enum PrintStatus {
@@ -493,4 +681,45 @@ pub enum ModelLogicCard {
 pub enum ModelKeyboard {
     NumericKey = 0,
     WithoutNumericKey = 1
+}
+
+fn decode_address_part(a: u8) -> u8 {
+    a - 0x20 + 1
+}
+
+pub fn decode_address(d: [u8; 2]) -> [u8; 2] {
+    [decode_address_part(d[0]), decode_address_part(d[1])]
+}
+
+fn encode_address_part(a: u8) -> u8 {
+    a - 1 + 0x20
+}
+pub fn encode_address(row: u8, column: u8) -> [u8; 2] {
+    [encode_address_part(row),  encode_address_part(column)]
+}
+
+fn encode_extended_address_part(a: u8) -> [u8; 2] {
+    let off = a - 1;
+    let pl = (off % 32) + 0x20;
+    let ph = (off / 32) + 0x20;
+    [ph, pl]
+}
+
+pub fn encode_extended_address(row: u8, column: u8) -> [u8; 4] {
+    let [prh, prl] = encode_extended_address_part(row);
+    let [pch, pcl] = encode_extended_address_part(column);
+    [prh, prl, pch, pcl + 0x20]
+
+}
+fn decode_extended_address_part(a: [u8; 2]) -> u8 {
+    let ph = a[0];
+    let pl = a[1];
+    (ph-0x20)*32 + (pl - 0x20) + 1
+}
+
+pub fn decode_extended_address(d: [u8; 4]) -> [u8; 2] {
+    let pr: [u8; 2] = [d[0], d[1]];
+    let pc: [u8; 2] = [d[2], d[3] - 0x20];
+    [decode_extended_address_part(pr),
+     decode_extended_address_part(pc)]
 }

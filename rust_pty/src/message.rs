@@ -6,12 +6,20 @@ use crate::data::FunctionKey::*;
 use crate::message::IbmMessage::*;
 use arbitrary_int::*;
 
-pub struct MessageCodec {
-    lta: u8,
-    insert_mode: InsertMode
-}
+pub struct MessageCodec<const INSERT: bool, const LTA: u8>;
 
-impl Decoder for MessageCodec {
+pub trait LTAMessageCodec<const INSERT: bool>{}
+
+const ETX: u8 = 0x03;
+const EOT: u8 = 0x04;
+const DC3: u8 = 0x13;
+const CR: u8 = 0x0D;
+impl<const INSERT: bool> LTAMessageCodec<INSERT> for MessageCodec<INSERT, ETX> {}
+impl<const INSERT: bool> LTAMessageCodec<INSERT> for MessageCodec<INSERT, EOT> {}
+impl<const INSERT: bool> LTAMessageCodec<INSERT> for MessageCodec<INSERT, DC3> {}
+impl<const INSERT: bool> LTAMessageCodec<INSERT> for MessageCodec<INSERT, CR> {}
+
+impl<const INSERT: bool, const LTA: u8> Decoder for MessageCodec<INSERT, LTA> {
     type Item = IbmMessage;
     type Error = io::Error;
     fn decode(&mut self, buf: &mut BytesMut) -> Result<Option<Self::Item>, Self::Error> {
@@ -27,7 +35,11 @@ impl Decoder for MessageCodec {
     }
 }
 
-impl MessageCodec {
+impl<const INSERT: bool, const LTA: u8> MessageCodec<INSERT, LTA> {
+    fn new() -> Self where Self: LTAMessageCodec<INSERT> {
+        Self
+    }
+
     fn decode_finish(&self, buf: &mut BytesMut, clear: usize, msg: IbmMessage) -> io::Result<Option<IbmMessage>> {
         buf.advance(clear);
         buf.reserve(1);
@@ -110,24 +122,21 @@ impl MessageCodec {
     }
 
     fn decode_insert(&self, buf: &mut BytesMut) -> io::Result<Option<IbmMessage>> {
-        match self.insert_mode {
-            InsertMode::Mode => {
-                if buf.len() < 3 {
-                    buf.reserve(3);
-                    Ok(None)
-                } else {
-                    self.decode_finish(buf, 3, InsertCharacter(buf[2]))
-                }
-            },
-            InsertMode::Character => {
-                if buf.len() < 4 {
-                    buf.reserve(4);
-                    Ok(None)
-                } else if buf[2] == b' ' && buf[3] == b'\x08' {
-                    self.decode_finish(buf, 4, InsertKey)
-                } else {
-                    self.decode_finish(buf, 1, Character(buf[0]))
-                }
+        if INSERT {
+            if buf.len() < 3 {
+                buf.reserve(3);
+                Ok(None)
+            } else {
+                self.decode_finish(buf, 3, InsertCharacter(buf[2]))
+            }
+        } else {
+            if buf.len() < 4 {
+                buf.reserve(4);
+                Ok(None)
+            } else if buf[2] == b' ' && buf[3] == b'\x08' {
+                self.decode_finish(buf, 4, InsertKey)
+            } else {
+                self.decode_finish(buf, 1, Character(buf[0]))
             }
         }
     }
@@ -176,7 +185,7 @@ impl MessageCodec {
             return Ok(None)
         }
 
-        if buf[len] == self.lta as u8 {
+        if buf[len] == LTA {
             self.decode_finish(buf, len+1, wrap)
         } else {
             self.decode_finish(buf, 1, Character(buf[0]))
@@ -433,7 +442,7 @@ impl MessageCodec {
             return Ok(None)
         }
 
-        if buf[7] == self.lta {
+        if buf[7] == LTA {
             buf.advance(8);
             buf.reserve(1);
             Ok(None)
@@ -448,7 +457,7 @@ impl MessageCodec {
             return Ok(None)
         }
 
-        if buf[7] == self.lta {
+        if buf[7] == LTA {
             buf.advance(8);
             buf.reserve(1);
             Ok(None)
@@ -463,7 +472,7 @@ impl MessageCodec {
             return Ok(None)
         }
 
-        if buf[7] == self.lta {
+        if buf[7] == LTA {
             buf.advance(8);
             buf.reserve(1);
             Ok(None)
@@ -548,7 +557,7 @@ pub enum IbmMessage {
         dtr_off: DTR,
         local: ConnectionMode
     },
-    ReadTerminalID([u8; 21]),
+    ReadTerminalID([u8; 20]),
     ReadControl1 {mode: ConfigOperatingMode, machine: ConfigMachineMode},
     ReadControl2{
         forcing_insert_line: ConfigForcingInsertLine,
