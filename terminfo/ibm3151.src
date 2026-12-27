@@ -25,6 +25,10 @@ ibm3151|IBM 3151 display,
 	clear_all_tabs=\E 1,
 	set_tab=\E0,
 	tab=^I,
+# User is able to enter the escape codes, no dedicated key
+	key_catab=\E 1,
+	key_ctab=\E1,
+	key_stab=\E0,
 # Cursor control
 ## Original 80 wide version
 ##	cursor_address=\EY%p1%' '%+%c%p2%' '%+%c,
