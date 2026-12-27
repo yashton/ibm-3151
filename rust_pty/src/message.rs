@@ -1,4 +1,5 @@
 use std::io::Write;
+use std::slice::from_ref;
 
 use crate::data::FunctionKey::*;
 use crate::data::*;
@@ -16,6 +17,7 @@ pub const ETX: u8 = 0x03;
 pub const EOT: u8 = 0x04;
 pub const DC3: u8 = 0x13;
 pub const CR: u8 = 0x0D;
+
 impl<const INSERT: bool> LTAMessageCodec<INSERT> for MessageCodec<INSERT, ETX> {}
 impl<const INSERT: bool> LTAMessageCodec<INSERT> for MessageCodec<INSERT, EOT> {}
 impl<const INSERT: bool> LTAMessageCodec<INSERT> for MessageCodec<INSERT, DC3> {}
@@ -529,8 +531,99 @@ impl<const INSERT: bool, const LTA: u8> MessageCodec<INSERT, LTA> {
     }
 
     fn write_out<T: Write>(&self, item: IbmMessage, w: &mut T) -> io::Result<usize> {
-        match self {
-            _ => w.write(&item.prefix()),
+        use IbmMessage::*;
+        let prefix_len = w.write(&item.prefix())?;
+        match item {
+            Character(c) => {
+                let char_len = w.write(from_ref(&c))?;
+                Ok(prefix_len + char_len)
+            }
+            SetCharbank { bank, charset } => {
+                let mut param_len = w.write(from_ref(&(bank as u8)))?;
+                param_len += w.write(from_ref(&(charset as u8)))?;
+                Ok(prefix_len + param_len)
+            }
+            SetBufferAddress { .. } => {
+                let param_len = 0;
+                Ok(prefix_len + param_len)
+            }
+            SetCursorAddress { .. } => {
+                let param_len = 0;
+                Ok(prefix_len + param_len)
+            }
+            SetBufferExtendedAddress { .. } => {
+                let param_len = 0;
+                Ok(prefix_len + param_len)
+            }
+            SetCursorExtendedAddress { .. } => {
+                let param_len = 0;
+                Ok(prefix_len + param_len)
+            }
+            InsertCharacter(c) => {
+                let param_len = w.write(from_ref(&c))?;
+                Ok(prefix_len + param_len)
+            }
+            ReadControl1 { .. } => {
+                let param_len = 0;
+                Ok(prefix_len + param_len)
+            }
+            ReadControl2 { .. } => {
+                let param_len = 0;
+                Ok(prefix_len + param_len)
+            }
+            ReadControl3 { .. } => {
+                let param_len = 0;
+                Ok(prefix_len + param_len)
+            }
+            ReadControl4 { .. } => {
+                let param_len = 0;
+                Ok(prefix_len + param_len)
+            }
+            ReadControl5 { .. } => {
+                let param_len = 0;
+                Ok(prefix_len + param_len)
+            }
+            ReadControl6 { .. } => {
+                let param_len = 0;
+                Ok(prefix_len + param_len)
+            }
+            ReadControl7 { .. } => {
+                let param_len = 0;
+                Ok(prefix_len + param_len)
+            }
+            ReadStatus { .. } => {
+                let param_len = 0;
+                Ok(prefix_len + param_len)
+            }
+            ReadTerminalId { .. } => {
+                let param_len = 0;
+                Ok(prefix_len + param_len)
+            }
+            SetFieldAttribute { .. } => {
+                let param_len = 0;
+                Ok(prefix_len + param_len)
+            }
+            SetCharacterAttribute { .. } => {
+                let param_len = 0;
+                Ok(prefix_len + param_len)
+            }
+            SelectActivePartition(_) => {
+                let param_len = 0;
+                Ok(prefix_len + param_len)
+            }
+            FunctionKeyAttention(_) => {
+                let param_len = 0;
+                Ok(prefix_len + param_len)
+            }
+            ReadModel { .. } => {
+                let param_len = 0;
+                Ok(prefix_len + param_len)
+            }
+            ExtendedReadModel { .. } => {
+                let param_len = 0;
+                Ok(prefix_len + param_len)
+            }
+            _ => Ok(prefix_len),
         }
     }
 }
@@ -545,7 +638,6 @@ impl IbmMessage {
             Self::SetBufferExtendedAddress { .. } => b"\x1bx",
             Self::SetCursorExtendedAddress { .. } => b"\x1by",
             Self::InsertCharacter(_) => b"\x1bP",
-            Self::InsertKey => b"\x1bP \x08",
             Self::ReadControl1 { .. } => b"\x1b 7",
             Self::ReadControl2 { .. } => b"\x1b!7",
             Self::ReadControl3 { .. } => b"\x1b\"7",
@@ -555,6 +647,13 @@ impl IbmMessage {
             Self::ReadControl7 { .. } => b"\x1b&7",
             Self::ReadStatus { .. } => b"\x1b6",
             Self::ReadTerminalId { .. } => b"\x1b!6",
+            Self::SetFieldAttribute { .. } => b"\x1b3",
+            Self::SetCharacterAttribute { .. } => b"\x1b4",
+            Self::SelectActivePartition(_) => b"\x1b!q",
+            Self::FunctionKeyAttention(_) => b"\x1b",
+            Self::ReadModel { .. } => b"\x1b 6",
+            Self::ExtendedReadModel { .. } => b"\x1b\"6",
+            Self::InsertKey => b"\x1bP \x08",
             Self::Cancel => b"\x1bS",
             Self::CursorHome => b"\x1bH",
             Self::CursorUp => b"\x1bA",
@@ -578,8 +677,6 @@ impl IbmMessage {
             Self::InsertLine => b"\x1bN",
             Self::DisplayHostMessage => b"\x1b#,",
             Self::WriteSendMark => b"\x1bE",
-            Self::SetFieldAttribute { .. } => b"\x1b3",
-            Self::SetCharacterAttribute { .. } => b"\x1b4",
             Self::DisplayMachineStatus => b"\x1b#:",
             Self::SendLine => b"\x1b!8",
             Self::SendPage => b"\x1b8",
@@ -589,14 +686,10 @@ impl IbmMessage {
             Self::PrintMsgAttention => b"\x1bV",
             Self::PrintAttention => b"\x1bW",
             Self::ResetKey => b"\x1b !z",
-            Self::SelectActivePartition(_) => b"\x1b!q",
             Self::SelectHostPartition => b"\x1b q",
-            Self::FunctionKeyAttention(_) => b"\x1b",
             Self::PA1Attention => b"\x1b!m",
             Self::PA2Attention => b"\x1b!n",
             Self::PA3Attention => b"\x1b!o",
-            Self::ReadModel { .. } => b"\x1b 6",
-            Self::ExtendedReadModel { .. } => b"\x1b\"6",
             Self::Jump => b"\x1b\"a",
             // Self::MandatoryDisconnect => b"\x10\x04",
             // Self::EnterTransparentMode => b"\x10\x02",
@@ -764,4 +857,9 @@ pub enum IbmMessage {
         printer_charset: ConfigPrinterCharset,
         monitor_dtr: ConfigPrinterMonitor,
     },
+    // MandatoryDisconnect,
+    // EnterTransparentMode,
+    // ExitTransparentMode,
+    // BeginPassThrough,
+    // EndPassThrough,
 }
