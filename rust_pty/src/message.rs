@@ -1,19 +1,21 @@
-use tokio_util::bytes::{Buf, BufMut, BytesMut};
-use tokio::io;
-use tokio_util::codec::{Decoder, Encoder, FramedWrite, FramedRead};
-use crate::data::*;
+use std::io::Write;
+
 use crate::data::FunctionKey::*;
+use crate::data::*;
 use crate::message::IbmMessage::*;
 use arbitrary_int::*;
+use tokio::io;
+use tokio_util::bytes::{Buf, BufMut, BytesMut};
+use tokio_util::codec::{Decoder, Encoder};
 
 pub struct MessageCodec<const INSERT: bool, const LTA: u8>;
 
-pub trait LTAMessageCodec<const INSERT: bool>{}
+pub trait LTAMessageCodec<const INSERT: bool> {}
 
-const ETX: u8 = 0x03;
-const EOT: u8 = 0x04;
-const DC3: u8 = 0x13;
-const CR: u8 = 0x0D;
+pub const ETX: u8 = 0x03;
+pub const EOT: u8 = 0x04;
+pub const DC3: u8 = 0x13;
+pub const CR: u8 = 0x0D;
 impl<const INSERT: bool> LTAMessageCodec<INSERT> for MessageCodec<INSERT, ETX> {}
 impl<const INSERT: bool> LTAMessageCodec<INSERT> for MessageCodec<INSERT, EOT> {}
 impl<const INSERT: bool> LTAMessageCodec<INSERT> for MessageCodec<INSERT, DC3> {}
@@ -25,22 +27,38 @@ impl<const INSERT: bool, const LTA: u8> Decoder for MessageCodec<INSERT, LTA> {
     fn decode(&mut self, buf: &mut BytesMut) -> Result<Option<Self::Item>, Self::Error> {
         if buf.len() == 0 {
             buf.reserve(1);
-            return Ok(None)
+            return Ok(None);
         }
 
         match buf[0] {
             b'\x1b' => self.decode_escape(buf),
-            _ => self.decode_finish(buf, 1, Character(buf[0]))
+            _ => self.decode_finish(buf, 1, Character(buf[0])),
         }
     }
 }
 
+impl<const INSERT: bool, const LTA: u8> Encoder<IbmMessage> for MessageCodec<INSERT, LTA> {
+    type Error = std::io::Error;
+
+    fn encode(&mut self, item: IbmMessage, dst: &mut BytesMut) -> Result<(), Self::Error> {
+        self.write_out(item, &mut dst.writer()).map(|_| ())
+    }
+}
+
 impl<const INSERT: bool, const LTA: u8> MessageCodec<INSERT, LTA> {
-    fn new() -> Self where Self: LTAMessageCodec<INSERT> {
+    pub fn new() -> Self
+    where
+        Self: LTAMessageCodec<INSERT>,
+    {
         Self
     }
 
-    fn decode_finish(&self, buf: &mut BytesMut, clear: usize, msg: IbmMessage) -> io::Result<Option<IbmMessage>> {
+    fn decode_finish(
+        &self,
+        buf: &mut BytesMut,
+        clear: usize,
+        msg: IbmMessage,
+    ) -> io::Result<Option<IbmMessage>> {
         buf.advance(clear);
         buf.reserve(1);
         Ok(Some(msg))
@@ -49,7 +67,7 @@ impl<const INSERT: bool, const LTA: u8> MessageCodec<INSERT, LTA> {
     fn decode_escape(&self, buf: &mut BytesMut) -> io::Result<Option<IbmMessage>> {
         if buf.len() == 1 {
             buf.reserve(2);
-            return Ok(None)
+            return Ok(None);
         }
         match buf[1] {
             b'0' => self.decode_finish(buf, 2, SetTab),
@@ -103,7 +121,7 @@ impl<const INSERT: bool, const LTA: u8> MessageCodec<INSERT, LTA> {
             b'$' => self.decode_escape_dollar(buf),
             b'>' => self.decode_charset(Charbank::G0, buf),
             b'<' => self.decode_charset(Charbank::G1, buf),
-            _ => self.decode_finish(buf, 1, Character(buf[0]))
+            _ => self.decode_finish(buf, 1, Character(buf[0])),
         }
     }
 
@@ -113,10 +131,31 @@ impl<const INSERT: bool, const LTA: u8> MessageCodec<INSERT, LTA> {
             Ok(None)
         } else {
             match buf[2] {
-                b'@' => self.decode_finish(buf, 3, SetCharbank { bank, charset: Charset::ASCII}),
-                b'A' => self.decode_finish(buf, 3, SetCharbank { bank, charset: Charset::Graphics}),
-                b'B' => self.decode_finish(buf, 3, SetCharbank { bank, charset: Charset::ISO}),
-                _ => self.decode_finish(buf, 1, Character(buf[0]))
+                b'@' => self.decode_finish(
+                    buf,
+                    3,
+                    SetCharbank {
+                        bank,
+                        charset: Charset::ASCII,
+                    },
+                ),
+                b'A' => self.decode_finish(
+                    buf,
+                    3,
+                    SetCharbank {
+                        bank,
+                        charset: Charset::Graphics,
+                    },
+                ),
+                b'B' => self.decode_finish(
+                    buf,
+                    3,
+                    SetCharbank {
+                        bank,
+                        charset: Charset::ISO,
+                    },
+                ),
+                _ => self.decode_finish(buf, 1, Character(buf[0])),
             }
         }
     }
@@ -179,20 +218,30 @@ impl<const INSERT: bool, const LTA: u8> MessageCodec<INSERT, LTA> {
         }
     }
 
-    fn decode_lta_attn(&self, buf: &mut BytesMut, len: usize, wrap: IbmMessage) -> io::Result<Option<IbmMessage>> {
-        if buf.len() < len+1 {
-            buf.reserve(len+1);
-            return Ok(None)
+    fn decode_lta_attn(
+        &self,
+        buf: &mut BytesMut,
+        len: usize,
+        wrap: IbmMessage,
+    ) -> io::Result<Option<IbmMessage>> {
+        if buf.len() < len + 1 {
+            buf.reserve(len + 1);
+            return Ok(None);
         }
 
         if buf[len] == LTA {
-            self.decode_finish(buf, len+1, wrap)
+            self.decode_finish(buf, len + 1, wrap)
         } else {
             self.decode_finish(buf, 1, Character(buf[0]))
         }
     }
 
-    fn decode_func_key(&self, buf: &mut BytesMut, len: usize, wrap: FunctionKey) -> io::Result<Option<IbmMessage>> {
+    fn decode_func_key(
+        &self,
+        buf: &mut BytesMut,
+        len: usize,
+        wrap: FunctionKey,
+    ) -> io::Result<Option<IbmMessage>> {
         self.decode_lta_attn(buf, len, FunctionKeyAttention(wrap))
     }
 
@@ -268,61 +317,60 @@ impl<const INSERT: bool, const LTA: u8> MessageCodec<INSERT, LTA> {
         Ok(None)
     }
 
-
     fn decode_escape_hash(&self, buf: &mut BytesMut) -> io::Result<Option<IbmMessage>> {
         if buf.len() < 3 {
             buf.reserve(3);
-            return Ok(None)
+            return Ok(None);
         }
 
         match buf[2] {
             b';' => self.decode_finish(buf, 3, DisplayHostMessage),
             b':' => self.decode_finish(buf, 3, DisplayMachineStatus),
             b'7' => self.decode_control4(buf),
-            _ => self.decode_finish(buf, 1, Character(buf[0]))
+            _ => self.decode_finish(buf, 1, Character(buf[0])),
         }
     }
 
     fn decode_escape_dollar(&self, buf: &mut BytesMut) -> io::Result<Option<IbmMessage>> {
         if buf.len() < 3 {
             buf.reserve(3);
-            return Ok(None)
+            return Ok(None);
         }
 
         match buf[2] {
             b'7' => self.decode_control5(buf),
-            _ => self.decode_finish(buf, 1, Character(buf[0]))
+            _ => self.decode_finish(buf, 1, Character(buf[0])),
         }
     }
 
     fn decode_escape_percent(&self, buf: &mut BytesMut) -> io::Result<Option<IbmMessage>> {
         if buf.len() < 3 {
             buf.reserve(3);
-            return Ok(None)
+            return Ok(None);
         }
 
         match buf[2] {
             b'7' => self.decode_control6(buf),
-            _ => self.decode_finish(buf, 1, Character(buf[0]))
+            _ => self.decode_finish(buf, 1, Character(buf[0])),
         }
     }
 
     fn decode_escape_ampersand(&self, buf: &mut BytesMut) -> io::Result<Option<IbmMessage>> {
         if buf.len() < 3 {
             buf.reserve(3);
-            return Ok(None)
+            return Ok(None);
         }
 
         match buf[2] {
             b'7' => self.decode_control7(buf),
-            _ => self.decode_finish(buf, 1, Character(buf[0]))
+            _ => self.decode_finish(buf, 1, Character(buf[0])),
         }
     }
 
     fn decode_escape_exclamation(&self, buf: &mut BytesMut) -> io::Result<Option<IbmMessage>> {
         if buf.len() < 3 {
             buf.reserve(3);
-            return Ok(None)
+            return Ok(None);
         }
 
         match buf[2] {
@@ -348,14 +396,14 @@ impl<const INSERT: bool, const LTA: u8> MessageCodec<INSERT, LTA> {
             b'o' => self.decode_lta_attn(buf, 3, PA3Attention),
             b'q' => self.decode_active_partition(buf),
             b'z' => self.decode_finish(buf, 3, ResetKey),
-            _ => self.decode_finish(buf, 1, Character(buf[0]))
+            _ => self.decode_finish(buf, 1, Character(buf[0])),
         }
     }
 
     fn decode_escape_dquote(&self, buf: &mut BytesMut) -> io::Result<Option<IbmMessage>> {
         if buf.len() < 3 {
             buf.reserve(3);
-            return Ok(None)
+            return Ok(None);
         }
 
         match buf[2] {
@@ -374,14 +422,14 @@ impl<const INSERT: bool, const LTA: u8> MessageCodec<INSERT, LTA> {
             b'j' => self.decode_func_key(buf, 3, F34),
             b'k' => self.decode_func_key(buf, 3, F35),
             b'l' => self.decode_func_key(buf, 3, F36),
-            _ => self.decode_finish(buf, 1, Character(buf[0]))
+            _ => self.decode_finish(buf, 1, Character(buf[0])),
         }
     }
 
     fn decode_escape_space(&self, buf: &mut BytesMut) -> io::Result<Option<IbmMessage>> {
         if buf.len() < 3 {
             buf.reserve(3);
-            return Ok(None)
+            return Ok(None);
         }
 
         match buf[2] {
@@ -423,7 +471,6 @@ impl<const INSERT: bool, const LTA: u8> MessageCodec<INSERT, LTA> {
             buf.advance(6);
             Ok(None)
         }
-
     }
 
     fn decode_control4(&self, buf: &mut BytesMut) -> io::Result<Option<IbmMessage>> {
@@ -439,7 +486,7 @@ impl<const INSERT: bool, const LTA: u8> MessageCodec<INSERT, LTA> {
     fn decode_control5(&self, buf: &mut BytesMut) -> io::Result<Option<IbmMessage>> {
         if buf.len() < 8 {
             buf.reserve(8);
-            return Ok(None)
+            return Ok(None);
         }
 
         if buf[7] == LTA {
@@ -454,7 +501,7 @@ impl<const INSERT: bool, const LTA: u8> MessageCodec<INSERT, LTA> {
     fn decode_control6(&self, buf: &mut BytesMut) -> io::Result<Option<IbmMessage>> {
         if buf.len() < 8 {
             buf.reserve(8);
-            return Ok(None)
+            return Ok(None);
         }
 
         if buf[7] == LTA {
@@ -469,7 +516,7 @@ impl<const INSERT: bool, const LTA: u8> MessageCodec<INSERT, LTA> {
     fn decode_control7(&self, buf: &mut BytesMut) -> io::Result<Option<IbmMessage>> {
         if buf.len() < 8 {
             buf.reserve(8);
-            return Ok(None)
+            return Ok(None);
         }
 
         if buf[7] == LTA {
@@ -480,15 +527,109 @@ impl<const INSERT: bool, const LTA: u8> MessageCodec<INSERT, LTA> {
             self.decode_finish(buf, 1, Character(buf[0]))
         }
     }
+
+    fn write_out<T: Write>(&self, item: IbmMessage, w: &mut T) -> io::Result<usize> {
+        match self {
+            _ => w.write(&item.prefix()),
+        }
+    }
 }
 
+impl IbmMessage {
+    const fn prefix(&self) -> &[u8] {
+        match self {
+            Self::Character(_) => b"",
+            Self::SetCharbank { .. } => b"\x1b",
+            Self::SetBufferAddress { .. } => b"\x1bX",
+            Self::SetCursorAddress { .. } => b"\x1bY",
+            Self::SetBufferExtendedAddress { .. } => b"\x1bx",
+            Self::SetCursorExtendedAddress { .. } => b"\x1by",
+            Self::InsertCharacter(_) => b"\x1bP",
+            Self::InsertKey => b"\x1bP \x08",
+            Self::ReadControl1 { .. } => b"\x1b 7",
+            Self::ReadControl2 { .. } => b"\x1b!7",
+            Self::ReadControl3 { .. } => b"\x1b\"7",
+            Self::ReadControl4 { .. } => b"\x1b#7",
+            Self::ReadControl5 { .. } => b"\x1b$7",
+            Self::ReadControl6 { .. } => b"\x1b%7",
+            Self::ReadControl7 { .. } => b"\x1b&7",
+            Self::ReadStatus { .. } => b"\x1b6",
+            Self::ReadTerminalId { .. } => b"\x1b!6",
+            Self::Cancel => b"\x1bS",
+            Self::CursorHome => b"\x1bH",
+            Self::CursorUp => b"\x1bA",
+            Self::CursorDown => b"\x1bB",
+            Self::CursorRight => b"\x1bC",
+            Self::CursorLeft => b"\x1bD",
+            Self::Index => b"\x1b M",
+            Self::ReverseIndex => b"\x1b!M",
+            Self::NextLine => b"\x1bM",
+            Self::SetTab => b"\x1b0",
+            Self::ClearTab => b"\x1b1",
+            Self::ClearAllTabs => b"\x1b 1",
+            Self::BackTab => b"\x1b2",
+            Self::ClearAll => b"\x1b!L",
+            Self::Clear => b"\x1bL",
+            Self::EraseEOL => b"\x1bI",
+            Self::EraseEOP => b"\x1bJ",
+            Self::EraseInput => b"\x1bK",
+            Self::Delete => b"\x1bQ",
+            Self::DeleteLine => b"\x1bO",
+            Self::InsertLine => b"\x1bN",
+            Self::DisplayHostMessage => b"\x1b#,",
+            Self::WriteSendMark => b"\x1bE",
+            Self::SetFieldAttribute { .. } => b"\x1b3",
+            Self::SetCharacterAttribute { .. } => b"\x1b4",
+            Self::DisplayMachineStatus => b"\x1b#:",
+            Self::SendLine => b"\x1b!8",
+            Self::SendPage => b"\x1b8",
+            Self::SendMessage => b"\x1b 8",
+            Self::PrintLineAttention => b"\x1bU",
+            Self::PrintShiftKeyAttention => b"\x1b W",
+            Self::PrintMsgAttention => b"\x1bV",
+            Self::PrintAttention => b"\x1bW",
+            Self::ResetKey => b"\x1b !z",
+            Self::SelectActivePartition(_) => b"\x1b!q",
+            Self::SelectHostPartition => b"\x1b q",
+            Self::FunctionKeyAttention(_) => b"\x1b",
+            Self::PA1Attention => b"\x1b!m",
+            Self::PA2Attention => b"\x1b!n",
+            Self::PA3Attention => b"\x1b!o",
+            Self::ReadModel { .. } => b"\x1b 6",
+            Self::ExtendedReadModel { .. } => b"\x1b\"6",
+            Self::Jump => b"\x1b\"a",
+            // Self::MandatoryDisconnect => b"\x10\x04",
+            // Self::EnterTransparentMode => b"\x10\x02",
+            // Self::ExitTransparentMode => b"\x10\x03",
+            // Self::BeginPassThrough => b"\x10\x12",
+            // Self::EndPassThrough => b"\x10\x14",
+        }
+    }
+}
+
+#[derive(Debug)]
 pub enum IbmMessage {
     Character(u8),
-    SetCharbank{bank: Charbank, charset: Charset},
-    SetBufferAddress {row: u16, column: u16},
-    SetCursorAddress {row: u16, column: u16},
-    SetBufferExtendedAddress {row: u16, column: u16},
-    SetCursorExtendedAddress {row: u16, column: u16},
+    SetCharbank {
+        bank: Charbank,
+        charset: Charset,
+    },
+    SetBufferAddress {
+        row: u16,
+        column: u16,
+    },
+    SetCursorAddress {
+        row: u16,
+        column: u16,
+    },
+    SetBufferExtendedAddress {
+        row: u16,
+        column: u16,
+    },
+    SetCursorExtendedAddress {
+        row: u16,
+        column: u16,
+    },
     InsertCharacter(u8),
     PrintShiftKeyAttention,
     ResetKey,
@@ -517,13 +658,23 @@ pub enum IbmMessage {
     Cancel,
     DisplayHostMessage,
     DisplayMachineStatus,
-    SetFieldAttribute{
+    SetFieldAttribute {
         display: AttributeDisplay,
         intensity: AttributeIntensity,
         blink: AttributeBlink,
         underline: AttributeUnderline,
         video: AttributeVideo,
-        numeric: bool, protected: bool, modified_tag: bool},
+        numeric: bool,
+        protected: bool,
+        modified_tag: bool,
+    },
+    SetCharacterAttribute {
+        display: AttributeDisplay,
+        intensity: AttributeIntensity,
+        blink: AttributeBlink,
+        underline: AttributeUnderline,
+        video: AttributeVideo,
+    },
     SelectActivePartition(Partition),
     SelectHostPartition,
     Jump,
@@ -539,7 +690,7 @@ pub enum IbmMessage {
     PA3Attention,
     ReadModel {
         keyboard: ModelKeyboard,
-        communication: ModelCommunication
+        communication: ModelCommunication,
     },
     ExtendedReadModel {
         model: ModelNumber,
@@ -547,7 +698,7 @@ pub enum IbmMessage {
         keyboard: ModelKeyboard,
         cartridge: ModelCartridge,
         communication: ModelCommunication,
-        microcode_version: u4
+        microcode_version: u4,
     },
     ReadStatus {
         buffer_overrun: bool,
@@ -555,11 +706,14 @@ pub enum IbmMessage {
         command_error: CommandError,
         printing: PrintStatus,
         dtr_off: DTR,
-        local: ConnectionMode
+        local: ConnectionMode,
     },
-    ReadTerminalID([u8; 20]),
-    ReadControl1 {mode: ConfigOperatingMode, machine: ConfigMachineMode},
-    ReadControl2{
+    ReadTerminalId([u8; 20]),
+    ReadControl1 {
+        mode: ConfigOperatingMode,
+        machine: ConfigMachineMode,
+    },
+    ReadControl2 {
         forcing_insert_line: ConfigForcingInsertLine,
         enter_key: ConfigEnterKeyFunc,
         crt_saver: ConfigCRTSaver,
@@ -599,7 +753,7 @@ pub enum IbmMessage {
         parity: LineParity,
         outbound_pacing: LinePacing,
         inbound_pacing: LinePacing,
-        inbound_passthrough: ConfigInboundPassthrough
+        inbound_passthrough: ConfigInboundPassthrough,
     },
     ReadControl7 {
         print_screen: bool,
@@ -608,6 +762,6 @@ pub enum IbmMessage {
         null_suppression: bool,
         print_eol: bool,
         printer_charset: ConfigPrinterCharset,
-        monitor_dtr: ConfigPrinterMonitor
-    }
+        monitor_dtr: ConfigPrinterMonitor,
+    },
 }
