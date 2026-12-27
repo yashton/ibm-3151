@@ -51,7 +51,7 @@ impl<T: Debug> Encoder<T> for FormatSink {
     type Error = io::Error;
 
     fn encode(&mut self, item: T, dst: &mut BytesMut) -> Result<(), Self::Error> {
-        dst.write_str(&format!("{item:?}"))
+        dst.write_str(&format!("{item:?}\n"))
             .map_err(|e| io::Error::new(std::io::ErrorKind::InvalidData, e))
     }
 }

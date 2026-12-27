@@ -3,7 +3,7 @@ use bounded_str::*;
 use std::io::Write;
 use std::slice;
 use tokio::io;
-use tokio_util::bytes::{BufMut, BytesMut};
+use tokio_util::bytes::{Buf, BufMut, BytesMut};
 use tokio_util::codec::{Decoder, Encoder};
 
 #[derive(Debug)]
@@ -233,13 +233,13 @@ impl IbmCommand {
     fn write_out<T: Write>(&self, w: &mut T) -> io::Result<usize> {
         match self {
             Self::Character(c) => w.write(slice::from_ref(&c)),
-            Self::SetControl1 { .. } => todo!(),
-            Self::SetControl2 { .. } => todo!(),
-            Self::SetControl3 { .. } => todo!(),
-            Self::SetControl4 { .. } => todo!(),
-            Self::SetControl5 { .. } => todo!(),
-            Self::SetControl6 { .. } => todo!(),
-            Self::SetControl7 { .. } => todo!(),
+            // Self::SetControl1 { .. } => todo!(),
+            // Self::SetControl2 { .. } => todo!(),
+            // Self::SetControl3 { .. } => todo!(),
+            // Self::SetControl4 { .. } => todo!(),
+            // Self::SetControl5 { .. } => todo!(),
+            // Self::SetControl6 { .. } => todo!(),
+            // Self::SetControl7 { .. } => todo!(),
             Self::SetBufferAddress { row, column } => {
                 if *row >= 96 {
                     Self::SetBufferExtendedAddress {
@@ -534,6 +534,14 @@ impl Decoder for CommandCodec {
     type Error = std::io::Error;
 
     fn decode(&mut self, src: &mut BytesMut) -> Result<Option<Self::Item>, Self::Error> {
-        todo!()
+        if src.len() > 0 {
+            let result = Some(IbmCommand::Character(src[0]));
+            src.advance(1);
+            src.reserve(1);
+            Ok(result)
+        } else {
+            src.reserve(1);
+            Ok(None)
+        }
     }
 }
