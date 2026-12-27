@@ -141,7 +141,7 @@ ibm3151|IBM 3151 display,
 	prtr_on=^P^R,
 	print_screen=\E W,
 # Initialization, reset terminal and set the required options using set control sequences
-	reset_2string=\E S$<1000>\E 9@\E!99Z\E"9.O\E#9E,
+	reset_2string=\E S$<1000>\E 9@\E!99Z\E"9\054O\E#9E,
 # Clears all, sets tab stops every 8
 	init_2string=\E!L\EY (\E0\EY 0\E0\EY 8\E0\EY @\E0\EY H\E0\EY P\E0\EY X\E0\EY `\E0\EY h\E0\EH\E>A\E<@,
 ## This is the current values from querying the system.
@@ -465,15 +465,15 @@ ibm3151+etx|IBM 3151 display using ETX as LTA,
 ibm3151+attn|IBM 3151 display with print and reset attention,
     init_3string=\E)\072\E(\072,
 # Print
-	key_print=\EW^C,
+	key_print=\EW\r,
 # Trace (Ctrl + Print)
-	key_sprint=\E W^C,
+	key_sprint=\E W\r,
 # Print Line
-	key_f40=\EU^C,
+	key_f40=\EU\r,
 # Print Msg
-	key_f41=\EV^C,
+	key_f41=\EV\r,
 # Reset key
-	key_cancel=\E!z^C,
+	key_cancel=\E!z\r,
 	use=ibm3151,
 
 ibm3151+attn+eot|IBM 3151 display with print and reset attention using EOT as LTA,
@@ -492,4 +492,4 @@ ibm3151+attn+etx|IBM 3151 display with print and reset attention using ETX as LT
 	key_f40=\EU^C,
 	key_f41=\EV^C,
 	key_cancel=\E!z^C,
-	use=ETX +etx,
+	use=ibm3151+etx,
