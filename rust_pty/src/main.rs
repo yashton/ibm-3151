@@ -87,6 +87,10 @@ impl<T: AsyncReadExt + std::marker::Unpin> SplitStream<T> {
 
 #[tokio::main]
 async fn main() -> rust_pty::error::Result<ExitCode> {
+    main_nolog().await
+}
+
+async fn main_log() -> rust_pty::error::Result<ExitCode> {
     let cmd_logfile = "ibm_cmd.log";
     let msg_logfile = "ibm_msg.log";
 
@@ -143,6 +147,40 @@ async fn main() -> rust_pty::error::Result<ExitCode> {
     // Write to stdout
     let mut stdout = io::stdout();
     tokio::spawn(async move { io::copy(&mut tty_out, &mut stdout).await });
+
+    let child_status = child.wait().await?;
+
+    // Reset the tty to the original termios settings
+    if let Some(orig) = orig_termios {
+        termios::tcsetattr(&io::stdin(), termios::OptionalActions::Now, &orig)?;
+    }
+
+    match child_status {
+        ExitStatus::Exited(code) => Ok(ExitCode::from(code as u8)),
+        ExitStatus::Signaled(_) => Ok(ExitCode::FAILURE),
+    }
+}
+
+async fn main_nolog() -> rust_pty::error::Result<ExitCode> {
+    // IBM is the controlling terminal
+    let orig_termios: Option<Termios> = configure_ibm(&io::stdin())?;
+
+    // IBM data encoded to UTF8
+    let ibm_src = FramedRead::new(io::stdin(), ibm::IbmCodec::new());
+
+    // Child process is UTF-8
+    let config = PtyConfig::builder()
+        .window_size(80, 24)
+        .new_session(true)
+        .build();
+    let (master, mut child) = UnixPtySystem::spawn_shell(&config).await?;
+    let (pty_sink, pty_src) = Framed::new(master, Utf8Codec).split();
+
+    // Write to pty
+    tokio::spawn(ibm_src.forward(pty_sink));
+
+    let ibm_sink = FramedWrite::new(io::stdout(), ibm::IbmCodec::new());
+    tokio::spawn(pty_src.forward(ibm_sink));
 
     let child_status = child.wait().await?;
 

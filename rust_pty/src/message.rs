@@ -214,7 +214,7 @@ impl<const INSERT: bool, const LTA: u8> MessageCodec<INSERT, LTA> {
             // let msg = SetCharacterAttribute(pa1.display, pa1.intensity, pa1.blink,
             //                           pa1.underline, pa1.video);
             // self.decode_finish(buf, 3, msg)
-            buf.advance(4);
+            buf.advance(3);
             buf.reserve(1);
             Ok(None)
         }
@@ -248,51 +248,92 @@ impl<const INSERT: bool, const LTA: u8> MessageCodec<INSERT, LTA> {
     }
 
     fn decode_buffer_address(&self, buf: &mut BytesMut) -> io::Result<Option<IbmMessage>> {
-        buf.advance(4);
-        buf.reserve(1);
-        Ok(None)
+        if buf.len() >= 4 {
+            buf.advance(4);
+            buf.reserve(1);
+            Ok(None)
+        } else {
+            buf.reserve(4);
+            Ok(None)
+        }
     }
 
     fn decode_cursor_address(&self, buf: &mut BytesMut) -> io::Result<Option<IbmMessage>> {
-        buf.advance(4);
-        buf.reserve(1);
-        Ok(None)
+        if buf.len() >= 4 {
+            buf.advance(4);
+            buf.reserve(1);
+            Ok(None)
+        } else {
+            buf.reserve(4);
+            Ok(None)
+        }
     }
     fn decode_extended_buffer_address(&self, buf: &mut BytesMut) -> io::Result<Option<IbmMessage>> {
-        buf.advance(6);
-        buf.reserve(1);
-        Ok(None)
+        if buf.len() >= 6 {
+            buf.advance(6);
+            buf.reserve(1);
+            Ok(None)
+        } else {
+            buf.reserve(6);
+            Ok(None)
+        }
     }
     fn decode_extended_cursor_address(&self, buf: &mut BytesMut) -> io::Result<Option<IbmMessage>> {
-        buf.advance(6);
-        buf.reserve(1);
-        Ok(None)
+        if buf.len() >= 6 {
+            buf.advance(6);
+            buf.reserve(1);
+            Ok(None)
+        } else {
+            buf.reserve(6);
+            Ok(None)
+        }
     }
 
     fn decode_host_partition(&self, buf: &mut BytesMut) -> io::Result<Option<IbmMessage>> {
-        buf.advance(4);
-        buf.reserve(1);
-        Ok(None)
-        // SelectHostPartition {
+        if buf.len() >= 4 {
+            buf.advance(4);
+            buf.reserve(1);
+            Ok(None)
+        } else {
+            buf.reserve(4);
+            Ok(None)
+        }
     }
 
     fn decode_active_partition(&self, buf: &mut BytesMut) -> io::Result<Option<IbmMessage>> {
-        buf.advance(4);
-        buf.reserve(1);
-        Ok(None)
-        // SelectHostPartition {
+        if buf.len() >= 4 {
+            buf.advance(4);
+            buf.reserve(1);
+            Ok(None)
+        } else {
+            buf.advance(4);
+            buf.reserve(1);
+            Ok(None)
+        }
     }
 
     fn decode_read_model(&self, buf: &mut BytesMut) -> io::Result<Option<IbmMessage>> {
-        buf.advance(5);
-        buf.reserve(1);
-        Ok(None)
+        if buf.len() >= 5 {
+            buf.advance(5);
+            buf.reserve(1);
+            Ok(None)
+        } else {
+            buf.advance(5);
+            buf.reserve(1);
+            Ok(None)
+        }
     }
 
     fn decode_extended_model(&self, buf: &mut BytesMut) -> io::Result<Option<IbmMessage>> {
-        buf.advance(9);
-        buf.reserve(1);
-        Ok(None)
+        if buf.len() >= 9 {
+            buf.advance(9);
+            buf.reserve(1);
+            Ok(None)
+        } else {
+            buf.advance(9);
+            buf.reserve(1);
+            Ok(None)
+        }
     }
 
     fn decode_read_status(&self, buf: &mut BytesMut) -> io::Result<Option<IbmMessage>> {
@@ -310,13 +351,21 @@ impl<const INSERT: bool, const LTA: u8> MessageCodec<INSERT, LTA> {
             //                     pa2.connection);
             // self.decode_finish(buf, 4, msg)
             buf.advance(4);
-            buf.reserve(4);
+            buf.reserve(1);
             Ok(None)
         }
     }
 
     fn decode_terminal_id(&self, buf: &mut BytesMut) -> io::Result<Option<IbmMessage>> {
-        Ok(None)
+        if buf.len() < 3 {
+            buf.reserve(23);
+            Ok(None)
+        } else {
+            // Look for up to 20 characters followed by ESC 6 LTA
+            buf.advance(3);
+            buf.reserve(1);
+            Ok(None)
+        }
     }
 
     fn decode_escape_hash(&self, buf: &mut BytesMut) -> io::Result<Option<IbmMessage>> {
@@ -452,6 +501,7 @@ impl<const INSERT: bool, const LTA: u8> MessageCodec<INSERT, LTA> {
             Ok(None)
         } else {
             buf.advance(6);
+            buf.reserve(1);
             Ok(None)
         }
     }
@@ -461,6 +511,7 @@ impl<const INSERT: bool, const LTA: u8> MessageCodec<INSERT, LTA> {
             Ok(None)
         } else {
             buf.advance(6);
+            buf.reserve(1);
             Ok(None)
         }
     }
@@ -471,6 +522,7 @@ impl<const INSERT: bool, const LTA: u8> MessageCodec<INSERT, LTA> {
             Ok(None)
         } else {
             buf.advance(6);
+            buf.reserve(1);
             Ok(None)
         }
     }
@@ -481,6 +533,7 @@ impl<const INSERT: bool, const LTA: u8> MessageCodec<INSERT, LTA> {
             Ok(None)
         } else {
             buf.advance(5);
+            buf.reserve(1);
             Ok(None)
         }
     }
